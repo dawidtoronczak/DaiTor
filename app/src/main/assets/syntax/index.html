@@ -343,7 +343,37 @@ el("importData").onclick=async()=>{
 render();
 loadBlueprint();
 
-async function loadCorpora(){
+
+let mathTaxonomy=null, mathSeed=null;
+async function loadMathLibrary(){
+ const status=el("mathLibraryStatus");
+ try{
+  const [tr,sr]=await Promise.all([fetch("./math-taxonomy.json",{cache:"no-store"}),fetch("./knowledge-seed.json",{cache:"no-store"})]);
+  if(!tr.ok||!sr.ok)throw new Error("Nie udało się pobrać plików matematycznych.");
+  mathTaxonomy=await tr.json();mathSeed=await sr.json();
+  el("mathDomainList").innerHTML=mathTaxonomy.domains.map(d=>'<article class="item"><div class="tag">'+esc(d.id)+'</div><h3>'+esc(d.label)+'</h3><p>'+esc(d.scope)+'</p></article>').join("");
+  el("mathDomainFilter").innerHTML='<option value="">Wszystkie dziedziny</option>'+mathTaxonomy.domains.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.label)+'</option>').join("");
+  status.textContent="Taksonomia: "+mathTaxonomy.domains.length+" dziedzin · rekordy startowe: "+mathSeed.nodes.length+" · status: "+mathSeed.status+".";
+  renderMathConcepts();
+ }catch(e){status.textContent="Błąd biblioteki matematycznej: "+e.message;}
+}
+function renderMathConcepts(){
+ if(!mathSeed||!mathTaxonomy)return;
+ const q=el("mathSearch").value.toLocaleLowerCase("pl"),domain=el("mathDomainFilter").value;
+ const rows=mathSeed.nodes.filter(n=>(!domain||n.domain_ids.includes(domain))&&[n.title,n.definition,n.formula||"",n.id].join(" ").toLocaleLowerCase("pl").includes(q));
+ el("mathConceptList").innerHTML=rows.map(n=>'<article class="item"><div class="tag">'+esc(n.epistemic_status)+' · '+esc(n.id)+'</div><h3>'+esc(n.title)+'</h3><p>'+esc(n.definition)+'</p><button data-math-detail="'+esc(n.id)+'">Szczegóły</button></article>').join("")||'<p class="muted">Brak wyników.</p>';
+}
+el("mathSearch").addEventListener("input",renderMathConcepts);
+el("mathDomainFilter").addEventListener("change",renderMathConcepts);
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-math-detail]");if(!b||!mathSeed)return;
+ const n=mathSeed.nodes.find(x=>x.id===b.dataset.mathDetail);if(!n)return;
+ const d=mathTaxonomy.domains.find(x=>x.id===n.domain_ids[0]);
+ const p=el("mathConceptDetail");p.hidden=false;
+ p.innerHTML='<div class="tag">'+esc(n.epistemic_status)+' · '+esc(n.version)+'</div><h3>'+esc(n.title)+'</h3><p>'+esc(n.definition)+'</p>'+(n.formula?'<p><b>Wzór:</b> '+esc(n.formula)+'</p>':'')+'<p><b>Dziedzina:</b> '+esc(d?d.label:n.domain_ids.join(", "))+'</p><p><b>Założenia:</b> '+esc(n.assumptions.join("; "))+'</p><p><b>Pochodzenie:</b> '+esc(n.provenance.map(x=>x.claim_scope).join("; "))+'</p>';
+ p.scrollIntoView({behavior:"smooth",block:"start"});
+});
+\nasync function loadCorpora(){
  const status=el("corpusStatus");
  try{
   const response=await fetch("./corpus-registry.json",{cache:"no-store"});
