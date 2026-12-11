@@ -41,6 +41,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  <button data-tab="math">MATH</button>
  <button data-tab="representation">REPRESENTATION</button>
  <button data-tab="translation">TRANSLATION</button>
+ <button data-tab="lab">FUNCTION LAB</button>
  <button data-tab="blueprint">BLUEPRINT</button>
  <button data-tab="atlas">KNOWLEDGE</button>
  <button data-tab="corpora">CORPORA</button>
@@ -252,6 +253,26 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
   <p>Nie zapisujemy tokenów, haseł ani danych logowania w tej warstwie. Eksport kopii SYNTAX nie obejmuje poświadczeń AI. Operacje na bazie wiedzy będą wymagały osobnego zatwierdzenia.</p>
  </div>
 </section>
+<section id="lab">
+ <h2>FUNCTION LAB — wykonanie ciągu</h2>
+ <p class="muted">Wpisz polecenie zgodne z jawną regułą. To laboratorium demonstracyjne, nie swobodny asystent językowy.</p>
+ <div class="panel">
+  <div class="tag">WEJŚCIE → REGUŁA → OPERATOR → WYNIK</div>
+  <label for="pipelineInput">Polecenie</label>
+  <input id="pipelineInput" placeholder="np. dodaj 7 5">
+  <div class="row">
+   <button class="primary" id="runPipeline">Wykonaj</button>
+   <button id="pipelineExample">Wstaw przykład</button>
+  </div>
+  <p class="muted">Przykłady: dodaj 7 5 · odejmij 9 4 · pomnóż 3 4 · podziel 9 3 · xor prawda fałsz</p>
+  <div id="pipelineStatus" class="muted">Ładowanie silników…</div>
+  <div id="pipelineResult"></div>
+ </div>
+ <div class="panel">
+  <div class="tag">ŚLAD WYKONANIA</div>
+  <div id="pipelineTrace" class="muted">Wynik pokaże wybraną regułę, operator, argumenty, status walidacji i pochodzenie.</div>
+ </div>
+</section>
 <section id="backup">
  <h2>BACKUP — bezpieczeństwo danych</h2>
  <div class="panel">
@@ -269,6 +290,9 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 <footer>SYNTAX LIVE · lokalna wersja jednoosobowa · dane przechowywane w tej przeglądarce</footer>
 <script src="representation-engine.js"></script>
 <script src="translation-engine.js"></script>
+<script src="operator-engine.js"></script>
+<script src="sif-engine.js"></script>
+<script src="pipeline-engine.js"></script>
 <script>
 "use strict";
 const KEY="syntax_mobile_01";
@@ -496,6 +520,41 @@ async function loadBlueprint(){
  }catch(e){status.textContent="Nie udało się załadować blueprint.json: "+e.message;}
 }
 
+</script>
+<script>
+(function(){
+ const status=document.getElementById("pipelineStatus");
+ const result=document.getElementById("pipelineResult");
+ const trace=document.getElementById("pipelineTrace");
+ let pipeline=null;
+ function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ async function init(){
+  try{
+   const [rr,or]=await Promise.all([fetch("./pipeline-rules.json",{cache:"no-store"}),fetch("./operator-registry.json",{cache:"no-store"})]);
+   if(!rr.ok||!or.ok)throw new Error("Nie udało się pobrać rejestrów.");
+   const rules=await rr.json(),ops=await or.json();
+   const registry=SyntaxOperatorEngine.createRegistry(ops.operators);
+   pipeline={rules:SyntaxPipelineEngine.compile(rules.rules),registry};
+   status.textContent="Gotowe · "+pipeline.rules.length+" jawnych reguł · "+registry.list().length+" operatorów.";
+  }catch(e){status.textContent="Błąd inicjalizacji: "+e.message;}
+ }
+ function run(){
+  if(!pipeline){status.textContent="Silniki nie są gotowe.";return;}
+  const input=document.getElementById("pipelineInput").value;
+  const r=SyntaxPipelineEngine.evaluate(input,pipeline.rules,pipeline.registry,SyntaxOperatorEngine,SyntaxSIF);
+  if(r.status==="EXECUTED"){
+   result.innerHTML='<h3>Wynik: '+safe(JSON.stringify(r.envelope.output))+'</h3><span class="tag">WYKONANO</span>';
+   trace.innerHTML='<p>Reguła: '+safe(r.rule_id)+'</p><p>Operator: '+safe(r.operator_id)+'</p><p>Argumenty: '+safe(JSON.stringify(r.arguments))+'</p><p>Walidacja: '+safe(r.envelope.validation.status)+'</p><p>Typ wyniku: '+safe(r.envelope.metadata.output_type)+'</p><p>Pochodzenie: '+safe(JSON.stringify(r.envelope.provenance))+'</p>';
+  }else{
+   result.innerHTML='<p class="tag">'+safe(r.status)+'</p><p>'+safe(r.reason||"Nie udało się wykonać polecenia.")+'</p>';
+   trace.textContent=JSON.stringify(r,null,2);
+  }
+ }
+ document.getElementById("runPipeline").addEventListener("click",run);
+ document.getElementById("pipelineInput").addEventListener("keydown",e=>{if(e.key==="Enter")run();});
+ document.getElementById("pipelineExample").addEventListener("click",()=>{document.getElementById("pipelineInput").value="dodaj 7 5";run();});
+ init();
+})();
 </script>
 </body>
 </html>
