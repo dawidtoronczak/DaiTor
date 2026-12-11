@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10151f">
+<title>SYNTAX LIVE</title>
+<style>
+:root{color-scheme:dark;--bg:#10151f;--panel:#192231;--line:#2b3a4e;--txt:#edf3fb;--muted:#9aabc0;--accent:#65d6c4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui, sans-serif}
+header{padding:22px 18px;background:#141d2a;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:25px;letter-spacing:3px}header p{margin:5px 0 0;color:var(--muted)}
+nav{display:flex;gap:7px;overflow:auto;padding:12px;background:#121a26;position:sticky;top:0;z-index:2}
+nav button{white-space:nowrap}button,.btn{border:1px solid var(--line);background:#243247;color:var(--txt);padding:10px 13px;border-radius:9px;font:inherit;cursor:pointer}
+button.active,button.primary{background:#17665f;border-color:#318e82}
+main{max-width:850px;margin:auto;padding:16px}
+section{display:none}section.active{display:block}
+h2{font-size:20px;margin:8px 0 14px}h3{font-size:16px;margin:0 0 8px}
+.panel,.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+input,textarea,select{width:100%;padding:11px;margin:5px 0 12px;border:1px solid var(--line);border-radius:8px;background:#101925;color:var(--txt);font:inherit}
+textarea{min-height:90px;resize:vertical}label{display:block;color:var(--muted);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+small,.muted{color:var(--muted)}.tag{color:var(--accent);font-size:12px;letter-spacing:1px}
+.item p{white-space:pre-wrap;overflow-wrap:anywhere}.item button{margin:4px 4px 0 0}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <h1>SYNTAX <span style="color:var(--accent)">LIVE</span></h1>
+ <p>Środowisko przekształcania idei w modele i projekty.</p>
+</header>
+<nav id="nav">
+ <button class="active" data-tab="mind">MIND</button>
+ <button data-tab="projects">PROJECTS</button>
+ <button data-tab="cores">CORE ATLAS</button>
+ <button data-tab="netu">NETU</button>
+ <button data-tab="human">HUMAN</button>
+ <button data-tab="math">MATH</button>
+ <button data-tab="cosmo">COSMO</button>
+ <button data-tab="backup">BACKUP</button>
+</nav>
+<main>
+<section id="mind" class="active">
+ <h2>MIND — przestrzeń idei</h2>
+ <div class="panel">
+  <label for="ideaTitle">Nazwa idei</label><input id="ideaTitle" placeholder="Co chcesz rozwinąć?">
+  <label for="ideaDesc">Opis / pytanie</label><textarea id="ideaDesc" placeholder="Zapisz myśl, hipotezę lub obserwację..."></textarea>
+  <label for="ideaDomain">Dziedzina</label><input id="ideaDomain" placeholder="np. matematyka, kosmologia, technologia">
+  <button class="primary" id="addIdea">Zapisz ideę</button>
+ </div>
+ <div id="ideas"></div>
+</section>
+<section id="projects">
+ <h2>PROJECT ENGINE</h2>
+ <div class="panel">
+  <label for="projectTitle">Nazwa projektu</label><input id="projectTitle" placeholder="Nazwa projektu">
+  <label for="projectDesc">Cel i opis</label><textarea id="projectDesc"></textarea>
+  <button class="primary" id="addProject">Utwórz projekt</button>
+ </div>
+ <div id="projectsList"></div>
+</section>
+<section id="cores">
+ <h2>CORE ATLAS — mapa źródeł wiedzy</h2>
+ <div class="panel">
+  <label for="coreTitle">Nazwa rdzenia / źródła</label><input id="coreTitle" placeholder="np. Porządek chaldejski">
+  <label for="coreType">Rodzaj</label><select id="coreType"><option>Źródło historyczne</option><option>Tradycja</option><option>Struktura matematyczna</option><option>Symbol</option><option>Obserwacja</option><option>Hipoteza</option><option>Interpretacja</option></select>
+  <label for="coreDesc">Opis, pochodzenie i uwagi</label><textarea id="coreDesc"></textarea>
+  <button class="primary" id="addCore">Dodaj do atlasu</button>
+ </div>
+ <div id="coresList"></div>
+</section>
+<section id="netu">
+ <h2>NETU — siedem perspektyw analizy</h2>
+ <p class="muted">Perspektywy są narzędziami analizy, a nie dowodami same w sobie.</p>
+ <div class="panel">
+  <label for="netuTitle">Przedmiot analizy</label><input id="netuTitle" placeholder="Co analizujemy?">
+  <label for="netuLayer">Perspektywa</label><select id="netuLayer">
+   <option>PHYSICAL — fizyczna</option><option>LOGICAL — logiczna</option><option>MENTAL — poznawcza</option><option>PSYCHOLOGICAL — psychologiczna</option><option>SYMBOLIC — symboliczna</option><option>SPIRITUAL — duchowa</option><option>META — analiza założeń</option>
+  </select>
+  <label for="netuNotes">Wynik / uzasadnienie</label><textarea id="netuNotes"></textarea>
+  <label for="netuStatus">Status poznawczy</label><select id="netuStatus"><option>Do zbadania</option><option>Obserwacja</option><option>Hipoteza</option><option>Potwierdzone źródłem</option><option>Interpretacja</option><option>Odrzucone</option></select>
+  <button class="primary" id="addNetu">Zapisz analizę</button>
+ </div>
+ <div id="netuList"></div>
+</section>
+<section id="human">
+ <h2>HUMAN CORE — pamięć i doświadczenie</h2>
+ <p class="muted">Dane osobiste pozostają lokalne. Nic nie jest automatycznie udostępniane.</p>
+ <div class="panel">
+  <label for="humanTitle">Tytuł zapisu</label><input id="humanTitle" placeholder="Wspomnienie, doświadczenie, refleksja">
+  <label for="humanSpace">Poziom</label><select id="humanSpace"><option>INDIVIDUAL — indywidualny</option><option>RELATIONAL — relacyjny</option><option>COLLECTIVE — zbiorowy</option></select>
+  <label for="humanNotes">Treść</label><textarea id="humanNotes"></textarea>
+  <button class="primary" id="addHuman">Zapisz prywatnie</button>
+ </div>
+ <div id="humanList"></div>
+</section>
+<section id="math">
+ <h2>MATH ENGINE — laboratorium matematyczne</h2>
+ <div class="panel">
+  <h3>Stany ternarne zrównoważone</h3>
+  <p class="muted">Każda pozycja przyjmuje wartość −1, 0 lub +1. Generator pokazuje wszystkie kombinacje dla wybranej liczby pozycji.</p>
+  <label for="ternaryN">Liczba pozycji (1–6)</label><input id="ternaryN" type="number" min="1" max="6" value="3">
+  <button class="primary" id="generateTernary">Generuj kombinacje</button>
+  <p id="ternaryCount"></p><div id="ternaryOutput"></div>
+  <hr>
+  <h3>Wektor i norma euklidesowa</h3>
+  <p class="muted">Wpisz współrzędne oddzielone przecinkami.</p>
+  <input id="vectorInput" value="-1,0,1">
+  <button id="calculateVector">Oblicz normę</button><p id="vectorResult"></p>
+  <hr>
+  <h3>Wyznacznik macierzy 2 × 2</h3>
+  <div class="row"><input id="m11" type="number" value="1" aria-label="a11"><input id="m12" type="number" value="2" aria-label="a12"></div>
+  <div class="row"><input id="m21" type="number" value="3" aria-label="a21"><input id="m22" type="number" value="4" aria-label="a22"></div>
+  <button id="calculateDet">Oblicz wyznacznik</button><p id="detResult"></p>
+ </div>
+</section>
+<section id="cosmo">
+ <h2>COSMO — rejestr modeli i cykli</h2>
+ <p class="muted">Poniższe wartości są średnimi przybliżeniami. Nie zastępują efemeryd ani obliczeń dla konkretnej daty.</p>
+ <div class="item"><b>Miesiąc syderyczny</b><p>27,321661 dnia — obieg względem gwiazd.</p></div>
+ <div class="item"><b>Miesiąc synodyczny</b><p>29,530589 dnia — cykl faz Księżyca.</p></div>
+ <div class="item"><b>12 miesięcy synodycznych</b><p>354,367068 dnia.</p></div>
+ <div class="item"><b>Rok zwrotnikowy</b><p>365,24219 dnia.</p></div>
+ <div class="item"><b>Rok syderyczny</b><p>365,25636 dnia.</p></div>
+ <div class="panel">
+  <label for="cosmoTitle">Nazwa modelu kosmologicznego</label><input id="cosmoTitle" placeholder="Nazwa modelu">
+  <label for="cosmoType">Rodzaj</label><select id="cosmoType"><option>Model fizyczny</option><option>Model matematyczny</option><option>Model historyczny</option><option>Model symboliczny</option><option>Hipoteza</option></select>
+  <label for="cosmoDesc">Założenia i źródła</label><textarea id="cosmoDesc"></textarea>
+  <button class="primary" id="addCosmo">Zapisz model</button>
+ </div>
+ <div id="cosmoList"></div>
+</section>
+<section id="backup">
+ <h2>BACKUP — bezpieczeństwo danych</h2>
+ <div class="panel">
+  <p>Eksportuj dane do pliku JSON. Import zastępuje bieżący zestaw danych po potwierdzeniu.</p>
+  <button class="primary" id="exportData">Eksportuj kopię JSON</button>
+  <hr>
+  <label for="importFile">Wybierz kopię JSON do importu</label><input id="importFile" type="file" accept=".json,application/json">
+  <button id="importData">Importuj kopię</button>
+  <hr>
+  <button id="recoveryExport">Eksportuj surowy zapis odzyskiwania</button>
+  <p id="backupStatus" class="muted"></p>
+ </div>
+</section>
+</main>
+<footer>SYNTAX LIVE · lokalna wersja jednoosobowa · dane przechowywane w tej przeglądarce</footer>
+<script>
+"use strict";
+const KEY="syntax_mobile_01";
+const emptyData=()=>({ideas:[],projects:[],cores:[],relations:[],netu:[],human:[],cosmo:[],events:[]});
+let db=emptyData(),rawRecovery=null;
+try{
+ const raw=localStorage.getItem(KEY);
+ if(raw!==null){
+  try{
+   const old=JSON.parse(raw);
+   if(old&&typeof old==="object"&&!Array.isArray(old)){
+    db={...emptyData(),...old};
+    for(const k of Object.keys(emptyData()))if(!Array.isArray(db[k]))db[k]=[];
+   }else rawRecovery=raw;
+  }catch(e){rawRecovery=raw;}
+ }
+}catch(e){rawRecovery=null;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){alert("Nie udało się zapisać danych. Wyeksportuj kopię zapasową.");}}
+function el(id){return document.getElementById(id)}
+function val(id){return el(id).value.trim()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function card(title,desc,meta,buttons=""){return `<article class="item"><div class="tag">${esc(meta||"ZAPIS")}</div><h3>${esc(title)}</h3><p>${esc(desc)}</p>${buttons}</article>`}
+function delButton(kind,key){return `<button data-delete="${kind}" data-id="${esc(key)}">Usuń</button>`}
+function render(){
+ el("ideas").innerHTML=db.ideas.map(x=>card(x.title,x.description,(x.domain||"IDEA")+" · "+(x.status||"CAPTURED"),`<button data-convert="${esc(x.id)}">Utwórz projekt z idei</button>${delButton("ideas",x.id)}`)).join("")||'<p class="muted">Brak zapisanych idei.</p>';
+ el("projectsList").innerHTML=db.projects.map(x=>card(x.title,x.description,"PROJECT",`<label>Zadanie dla projektu ${esc(x.title)}<input data-task-input="${esc(x.id)}" placeholder="Nowe zadanie"></label><button data-add-task="${esc(x.id)}">Dodaj zadanie</button>${(x.tasks||[]).map(t=>`<div><label><input type="checkbox" data-task-done="${esc(x.id)}|${esc(t.id)}" ${t.done?"checked":""}> ${esc(t.text)}</label></div>`).join("")}${delButton("projects",x.id)}`)).join("")||'<p class="muted">Brak projektów.</p>';
+ for(const [key,target] of [["cores","coresList"],["netu","netuList"],["human","humanList"],["cosmo","cosmoList"]]){
+  el(target).innerHTML=db[key].map(x=>card(x.title,x.description,x.type||x.layer||x.space||"ZAPIS",delButton(key,x.id))).join("")||'<p class="muted">Brak zapisów.</p>';
+ }
+}
+function addRecord(key,title,description,extra={}){
+ if(!title){alert("Wpisz tytuł.");return;}
+ db[key].unshift({id:id(),title,description,...extra,createdAt:new Date().toISOString()});save();render();
+}
+el("nav").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-tab]");if(!b)return;
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));
+ document.querySelectorAll("main section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));
+});
+el("addIdea").onclick=()=>{addRecord("ideas",val("ideaTitle"),val("ideaDesc"),{domain:val("ideaDomain"),status:"CAPTURED"});el("ideaTitle").value=el("ideaDesc").value=el("ideaDomain").value="";};
+el("addProject").onclick=()=>{addRecord("projects",val("projectTitle"),val("projectDesc"),{tasks:[]});el("projectTitle").value=el("projectDesc").value="";};
+el("addCore").onclick=()=>{addRecord("cores",val("coreTitle"),val("coreDesc"),{type:val("coreType")});el("coreTitle").value=el("coreDesc").value="";};
+el("addNetu").onclick=()=>{addRecord("netu",val("netuTitle"),val("netuNotes"),{layer:val("netuLayer"),status:val("netuStatus")});el("netuTitle").value=el("netuNotes").value="";};
+el("addHuman").onclick=()=>{addRecord("human",val("humanTitle"),val("humanNotes"),{space:val("humanSpace")});el("humanTitle").value=el("humanNotes").value="";};
+el("addCosmo").onclick=()=>{addRecord("cosmo",val("cosmoTitle"),val("cosmoDesc"),{type:val("cosmoType")});el("cosmoTitle").value=el("cosmoDesc").value="";};
+document.addEventListener("click",e=>{
+ const c=e.target.closest("[data-convert]");if(c){const x=db.ideas.find(a=>String(a.id)===c.dataset.convert);if(x){db.projects.unshift({id:id(),title:x.title,description:x.description,origin:x.id,tasks:[]});x.status="CONVERTED";save();render();}return;}
+ const d=e.target.closest("[data-delete]");if(d){if(!confirm("Usunąć ten zapis?"))return;db[d.dataset.delete]=db[d.dataset.delete].filter(x=>String(x.id)!==d.dataset.id);save();render();return;}
+ const a=e.target.closest("[data-add-task]");if(a){const p=db.projects.find(x=>x.id===a.dataset.addTask);const input=document.querySelector(`[data-task-input="${a.dataset.addTask}"]`);if(p&&input&&input.value.trim()){p.tasks=p.tasks||[];p.tasks.push({id:id(),text:input.value.trim(),done:false});save();render();}return;}
+});
+document.addEventListener("change",e=>{
+ if(e.target.matches("[data-task-done]")){const [pid,tid]=e.target.dataset.taskDone.split("|");const p=db.projects.find(x=>x.id===pid);const t=p?.tasks?.find(x=>x.id===tid);if(t){t.done=e.target.checked;save();}}
+});
+el("generateTernary").onclick=()=>{
+ const n=Math.max(1,Math.min(6,Number(el("ternaryN").value)||1)),count=3**n;
+ el("ternaryCount").textContent=`Liczba kombinacji: ${count}`;
+ const out=[];for(let i=0;i<count;i++){let q=i,s="";for(let j=0;j<n;j++){s=([-1,0,1][q%3])+" "+s;q=Math.floor(q/3);}out.push(s.trim());}
+ el("ternaryOutput").textContent=out.join("\n");
+};
+el("calculateVector").onclick=()=>{const a=val("vectorInput").split(",").map(Number);if(!a.length||a.some(x=>!Number.isFinite(x))){el("vectorResult").textContent="Nieprawidłowe współrzędne.";return;}el("vectorResult").textContent="Norma: "+Math.sqrt(a.reduce((s,x)=>s+x*x,0));};
+el("calculateDet").onclick=()=>{const a=["m11","m12","m21","m22"].map(x=>Number(el(x).value));el("detResult").textContent="Wyznacznik: "+(a[0]*a[3]-a[1]*a[2]);};
+function download(name,text){const blob=new Blob([text],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+el("exportData").onclick=()=>download("syntax-backup.json",JSON.stringify({format:"SYNTAX_BACKUP",version:2,data:db},null,2));
+el("recoveryExport").onclick=()=>{if(rawRecovery===null){el("backupStatus").textContent="Nie ma surowego zapisu do odzyskania.";return;}download("syntax-recovery-raw.txt",rawRecovery);};
+el("importData").onclick=async()=>{
+ const f=el("importFile").files[0];if(!f){alert("Najpierw wybierz plik JSON.");return;}
+ try{
+  const parsed=JSON.parse(await f.text()),incoming=parsed.data||parsed;
+  if(!incoming||typeof incoming!=="object"||!Array.isArray(incoming.ideas)||!Array.isArray(incoming.projects)){throw new Error("Plik nie ma wymaganej struktury.");}
+  if(!confirm("Import zastąpi aktualne dane. Czy wcześniej wyeksportowano kopię obecnych danych?"))return;
+  const next=emptyData();for(const k of Object.keys(next))if(Array.isArray(incoming[k]))next[k]=incoming[k];
+  db=next;save();render();el("backupStatus").textContent="Import zakończony.";
+ }catch(e){el("backupStatus").textContent="Błąd importu: "+e.message;}
+};
+render();
+</script>
+</body>
+</html>
