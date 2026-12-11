@@ -1,0 +1,148 @@
+{
+  "schema_version": "0.1.0",
+  "id": "SYNTAX-KNOWLEDGE-RECORD-SCHEMA",
+  "status": "proposed_contract",
+  "entities": {
+    "KnowledgeNode": {
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "definition",
+        "domain_ids",
+        "epistemic_status",
+        "version",
+        "provenance"
+      ],
+      "fields": {
+        "id": "stable string identifier",
+        "kind": "concept|definition|theorem|proof|algorithm|model|example|question|constant|sequence",
+        "title": "string",
+        "definition": "string",
+        "domain_ids": "string[]; multiple placements allowed",
+        "subdomain_ids": "string[]",
+        "symbols": "object[]; symbol, meaning, domain, constraints",
+        "formula": "string|null",
+        "assumptions": "string[]",
+        "properties": "string[]",
+        "examples": "object[]",
+        "counterexamples": "object[]",
+        "epistemic_status": "one of controlled statuses",
+        "version": "semantic version",
+        "provenance": "ProvenanceRef[]",
+        "related_node_ids": "string[]",
+        "tags": "string[]"
+      }
+    },
+    "ProvenanceRef": {
+      "required": [
+        "source_id",
+        "source_type",
+        "claim_scope"
+      ],
+      "fields": {
+        "source_id": "stable source identifier",
+        "source_type": "project_conversation|book|paper|standard|dataset|web",
+        "locator": "page/section/URL/message reference when available",
+        "claim_scope": "what this source supports",
+        "retrieved_at": "ISO-8601|null"
+      }
+    },
+    "CatalogPlacement": {
+      "required": [
+        "node_id",
+        "catalogue_id",
+        "path"
+      ],
+      "fields": {
+        "node_id": "KnowledgeNode ID",
+        "catalogue_id": "navigation catalogue ID",
+        "path": "hierarchical path; no duplication of node"
+      }
+    },
+    "CorpusAssignment": {
+      "required": [
+        "node_id",
+        "corpus_id",
+        "assignment_basis"
+      ],
+      "fields": {
+        "node_id": "KnowledgeNode ID",
+        "corpus_id": "independent corpus ID",
+        "assignment_basis": "why the node belongs; not a weight"
+      }
+    },
+    "RelationEdge": {
+      "required": [
+        "id",
+        "from_id",
+        "to_id",
+        "relation_type",
+        "epistemic_status",
+        "provenance"
+      ],
+      "fields": {
+        "relation_type": "STR|GEO|MAT|PHY|SEM|HIS|CAU|ANA|TRN",
+        "direction": "directed|undirected",
+        "claim": "string",
+        "strength": "optional, undefined until calibrated",
+        "epistemic_status": "controlled status",
+        "provenance": "ProvenanceRef[]"
+      }
+    },
+    "Derivation": {
+      "required": [
+        "id",
+        "target_node_id",
+        "steps",
+        "assumptions",
+        "validation"
+      ],
+      "fields": {
+        "steps": "ordered symbolic/text steps",
+        "assumptions": "explicit premises",
+        "validation": "exact|numerical|tested|unverified",
+        "result": "string"
+      }
+    },
+    "VersionEvent": {
+      "required": [
+        "id",
+        "node_id",
+        "version",
+        "change_type",
+        "change_note",
+        "created_at"
+      ],
+      "fields": {
+        "change_type": "created|revised|verified|deprecated",
+        "change_note": "string",
+        "created_at": "ISO-8601"
+      }
+    }
+  },
+  "epistemic_statuses": [
+    "MATHEMATICAL_DEFINITION",
+    "THEOREM",
+    "PROVED_RESULT",
+    "COMPUTATIONALLY_VERIFIED",
+    "SCIENTIFIC_MODEL",
+    "HISTORICAL_DESCRIPTION",
+    "TRADITIONAL_CLAIM",
+    "HYPOTHESIS",
+    "INTERPRETATION",
+    "ANALOGY",
+    "UNVERIFIED"
+  ],
+  "rules": [
+    "A theorem requires a proof or a precise reference to one.",
+    "A numerical experiment is not a proof.",
+    "A model is not identical to the system it models.",
+    "An analogy never implies causation, origin, or mathematical equivalence.",
+    "UNKNOWN is not the same as zero, false, or neutral.",
+    "A node can belong to multiple domains and corpora without duplication.",
+    "Weights and rankings are deferred.",
+    "Every formula declares variables, domains, units where applicable, and assumptions.",
+    "Never silently overwrite conflicting versions."
+  ]
+}
