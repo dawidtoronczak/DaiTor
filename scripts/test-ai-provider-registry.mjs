@@ -1,0 +1,17 @@
+import fs from "node:fs";
+import vm from "node:vm";
+import assert from "node:assert/strict";
+const src=fs.readFileSync(new URL("../app/src/main/assets/syntax/ai-provider-registry.js",import.meta.url),"utf8");
+const ctx={URL};vm.createContext(ctx);vm.runInContext(src,ctx);
+const R=ctx.SyntaxAIProviderRegistry;
+assert.ok(R);
+const p=R.list();
+assert.equal(p.length,3);
+assert.ok(p.some(x=>x.id==="chatgpt_siwc"));
+assert.ok(p.some(x=>x.id==="openai_api"));
+assert.ok(p.some(x=>x.id==="openai_compatible"));
+assert.equal(R.validateEndpoint("Ollama","http://127.0.0.1:11434/v1").valid,true);
+assert.equal(R.validateEndpoint("","https://example.com").valid,false);
+assert.equal(R.validateEndpoint("bad","file:///tmp/x").valid,false);
+assert.equal(R.validateEndpoint("bad","https://user:pass@example.com").valid,false);
+console.log("AI provider registry tests passed.");
