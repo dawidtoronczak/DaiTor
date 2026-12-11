@@ -32,6 +32,8 @@ jobs:
         run: node scripts/check-corpora.mjs
       - name: Validate mathematics and knowledge seed
         run: node scripts/check-knowledge.mjs
+      - name: Test organization and topology engine
+        run: node scripts/test-organization-engine.mjs
       - name: Validate SIF and representation bridge
         run: node scripts/check-representation.mjs
       - name: Test SIF engine
