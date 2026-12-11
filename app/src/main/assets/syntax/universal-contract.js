@@ -19,7 +19,7 @@
   if(typeof o.id!=="string"||!o.id.trim())errors.push("id musi być niepustym ciągiem.");
   if(typeof o.object_type!=="string"||!o.object_type.trim())errors.push("object_type musi być niepustym ciągiem.");
   if(typeof o.title!=="string"||!o.title.trim())errors.push("title musi być niepustym ciągiem.");
-  if(typeof o.version!=="string"||!/^\\d+\\.\\d+\\.\\d+$/.test(o.version))errors.push("version musi mieć format semver.");
+  if(typeof o.version!=="string"||!/^\d+\.\d+\.\d+$/.test(o.version))errors.push("version musi mieć format semver.");
   if(typeof o.status!=="string"||(!STATUSES.has(o.status)&&!LIFECYCLE.has(o.status)))errors.push("status spoza kontrolowanego słownika.");
   if(!object(o.attributes))errors.push("attributes musi być obiektem.");
   for(const k of ["relations","catalogue_placements","corpus_assignments"])if(!Array.isArray(o[k]))errors.push(k+" musi być tablicą.");
