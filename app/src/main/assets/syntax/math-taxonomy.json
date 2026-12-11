@@ -1,0 +1,171 @@
+{
+  "schema_version": "0.1.0",
+  "id": "SYNTAX-MATH-TAXONOMY",
+  "status": "initial_expanded_taxonomy",
+  "policy": {
+    "weighting": "DEFERRED",
+    "ranking": "NONE",
+    "math_statuses": [
+      "DEFINITION",
+      "THEOREM",
+      "PROOF",
+      "CONJECTURE",
+      "ALGORITHM",
+      "MODEL",
+      "EXAMPLE",
+      "OPEN_QUESTION"
+    ],
+    "symbolic_analogy_is_proof": false,
+    "unknown_is_zero": false,
+    "units_and_domains_required": true
+  },
+  "domains": [
+    {
+      "id": "MATH-FOUND",
+      "label": "Podstawy matematyki i logika",
+      "scope": "logika, zbiory, relacje, funkcje, dowodzenie, aksjomaty",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-NUM",
+      "label": "Liczby i struktury liczbowe",
+      "scope": "liczby naturalne, całkowite, wymierne, rzeczywiste, zespolone, algebraiczne, przestępne",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-SYS",
+      "label": "Systemy zapisu i systemy pozycyjne",
+      "scope": "podstawy całkowite, zapis pozycyjny, konwersje, arytmetyka wielkiej precyzji",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-ALG",
+      "label": "Algebra i struktury algebraiczne",
+      "scope": "wyrażenia, równania, grupy, pierścienie, ciała, moduły, algebry",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-TERN",
+      "label": "Systemy trójkowe i reprezentacje zrównoważone",
+      "scope": "ternarny standardowy i zrównoważony, kodowanie stanów, arytmetyka",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-SEQ",
+      "label": "Ciągi, szeregi i rekurencje",
+      "scope": "ciągi, granice, szeregi, rekurencje, liczby Fibonacciego i Lucasa",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-NT",
+      "label": "Teoria liczb",
+      "scope": "podzielność, liczby pierwsze, kongruencje, funkcje arytmetyczne, diofantyczne",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-COMB",
+      "label": "Kombinatoryka i dyskretna matematyka",
+      "scope": "zliczanie, permutacje, kombinacje, grafy, rekurencje, zasada szufladkowa",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-LIN",
+      "label": "Algebra liniowa",
+      "scope": "wektory, przestrzenie, macierze, wyznaczniki, wartości własne, diagonalizacja",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-TENS",
+      "label": "Tensory i algebra wieloliniowa",
+      "scope": "iloczyny tensorowe, tensory, indeksy, transformacje, kontrakcje",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-GEO",
+      "label": "Geometria i trygonometria",
+      "scope": "euklidesowa, analityczna, sferyczna, hiperboliczna, trygonometria",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-TOPO",
+      "label": "Topologia",
+      "scope": "przestrzenie topologiczne, ciągłość, homeomorfizmy, kompleksy, niezmienniki",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-CALC",
+      "label": "Analiza matematyczna",
+      "scope": "granice, ciągłość, pochodne, całki, szeregi potęgowe",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-DIFF",
+      "label": "Równania różniczkowe i układy dynamiczne",
+      "scope": "ODE, PDE, stabilność, przepływy, układy dynamiczne",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-PROB",
+      "label": "Rachunek prawdopodobieństwa i statystyka",
+      "scope": "zmienne losowe, rozkłady, wartość oczekiwana, wariancja, estymacja",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-OPT",
+      "label": "Optymalizacja i metody numeryczne",
+      "scope": "optymalizacja, iteracje, interpolacja, aproksymacja, błędy numeryczne",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-INFO",
+      "label": "Teoria informacji i kryptografia matematyczna",
+      "scope": "entropia, kodowanie, złożoność, arytmetyka modularna, krzywe eliptyczne",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-LOGIC",
+      "label": "Logika matematyczna i teoria obliczeń",
+      "scope": "rachunek zdań, predykaty, dowodliwość, obliczalność, automaty",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-PHYS",
+      "label": "Matematyka fizyczna",
+      "scope": "wielkości, jednostki, pola, symetrie, równania fizyczne",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-HIST",
+      "label": "Historia matematyki i notacje",
+      "scope": "źródła historyczne, metody obliczeń, systemy notacji, transmisja wiedzy",
+      "weight": null,
+      "children": []
+    },
+    {
+      "id": "MATH-SYNTAX",
+      "label": "Matematyka operacyjna SYNTAX",
+      "scope": "NETU, macierze osi, operatory, geometria rdzenia, walidacja modeli",
+      "weight": null,
+      "children": []
+    }
+  ]
+}
