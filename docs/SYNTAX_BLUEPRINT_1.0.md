@@ -278,3 +278,59 @@ Każdy widok ma być projekcją danych, nie oddzielną kopią treści. Edycja da
 ## 14. Reguła dalszego rozwoju
 
 Najpierw formalizujemy model i jego dane, potem dodajemy treść, następnie reprezentacje, a dopiero potem automatyzujemy obliczenia i synchronizację. Każda nowa reguła ma test jednostkowy, źródło lub jawny status hipotezy. Nie nadpisujemy poprzednich modeli: wersjonujemy je i zapisujemy historię zmian.
+
+
+## 15. NETU Core 0.2 — odtworzone schematy i operatory
+
+Późniejsze odzyskanie rozmowy z 10 grudnia 2026 r. uzupełniło brakujące definicje operatorów. Poniższe definicje pochodzą z wcześniejszego opisu NETU Core 0.2:
+
+### Schemat węzła i relacji
+- Węzeł: \(N_i=(ID,T,L,D,P,S)\).
+- Relacja: \(R_{ij}=(N_i,N_j,\tau,d,w,s)\).
+- Przestrzeń stanów pozostaje ternarna: \(T=\{-1,0,+1\}\).
+- Osie: \(+X,-X,+Y,-Y,+Z,-Z\).
+
+Znaczenie skrótów pól ID/T/L/D/P/S oraz \(\tau,d,w,s\) nie zostało w tym odzyskanym fragmencie rozwinięte. Zachowujemy nazwy, nie przypisując im znaczeń na chybił trafił.
+
+### Operatory
+| Operator | Nazwa | Funkcja |
+|---|---|---|
+| U | Unia | Łączy grafy; raportuje duplikaty i konflikty. |
+| S | Symetria | Bada odbicia i symetrie oraz zgodność struktury z wybraną symetrią. |
+| T | Transformacja | Zmienia reprezentację lub stan według jawnej reguły. |
+| C | Centralność | Wyznacza centrum geometryczne, grafowe, macierzowe lub równowagowe. |
+| P | Projekcja | Projekcja 6D → 3D z zachowaniem pochodzenia i metadanych o utracie informacji. |
+
+Wspólny kontrakt wywołania:
+
+`OPERATOR(input, parameters, rules, context)`
+
+Wspólny kontrakt wyniku:
+
+`RESULT(output, metadata, validation, provenance, errors)`
+
+### Ważna uwaga projektowa
+Operator nie może zwracać wyłącznie przekształconego wyniku. Każde wywołanie zapisuje parametry, reguły, kontekst, walidację, pochodzenie i błędy. Projekcja P ma dodatkowo raportować utratę informacji. Unia U ma raportować konflikty zamiast arbitralnie wybierać jedną wersję.
+
+## 16. Schemat porównawczej macierzy relacji 5×5
+
+W odzyskanym opisie MVP pojawia się macierz porównawcza 5×5. Każda komórka przechowuje:
+- typ relacji;
+- źródło;
+- uzasadnienie;
+- poziom pewności.
+
+Macierz jest widokiem porównawczym, nie automatycznym dowodem równoważności porównywanych systemów. Jej osie/etykiety muszą być jawnie wskazane dla każdego konkretnego porównania.
+
+## 17. SYNTAX Mobile 0.2 — odzyskany zakres MVP
+
+W odzyskanym opisie zakres MVP obejmuje:
+1. siedem warstw perspektyw: PHY, LOG, MEN, PSY, SYM, SPI, MET;
+2. NETU Graph;
+3. Relation Matrix;
+4. operatory U/S/T/C/P;
+5. Lexicon;
+6. import/eksport JSON;
+7. rekord wiedzy z pochodzeniem i metadanymi.
+
+To zakres funkcjonalny do wdrożenia, a nie deklaracja, że wszystkie te moduły są już zaimplementowane.
