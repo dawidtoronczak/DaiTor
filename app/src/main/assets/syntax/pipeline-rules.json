@@ -1,0 +1,82 @@
+{
+  "schema_version": "0.1.0",
+  "status": "DEMONSTRATION_RULES",
+  "notice": "Jawne reguły demonstracyjne; nie są słownikiem języka naturalnego.",
+  "rules": [
+    {
+      "id": "PL-ADD-INTEGER-001",
+      "pattern": [
+        "dodaj",
+        ":INTEGER",
+        ":INTEGER"
+      ],
+      "operator_id": "arith.add.integer",
+      "priority": 10,
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "provenance": {
+        "kind": "SYNTAX_RULE",
+        "reference": "docs/SYNTAX_PIPELINE_0.1.md"
+      }
+    },
+    {
+      "id": "PL-SUB-INTEGER-001",
+      "pattern": [
+        "odejmij",
+        ":INTEGER",
+        ":INTEGER"
+      ],
+      "operator_id": "arith.subtract.integer",
+      "priority": 10,
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "provenance": {
+        "kind": "SYNTAX_RULE",
+        "reference": "docs/SYNTAX_PIPELINE_0.1.md"
+      }
+    },
+    {
+      "id": "PL-MUL-INTEGER-001",
+      "pattern": [
+        "pomnóż",
+        ":INTEGER",
+        ":INTEGER"
+      ],
+      "operator_id": "arith.multiply.integer",
+      "priority": 10,
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "provenance": {
+        "kind": "SYNTAX_RULE",
+        "reference": "docs/SYNTAX_PIPELINE_0.1.md"
+      }
+    },
+    {
+      "id": "PL-DIV-NUMBER-001",
+      "pattern": [
+        "podziel",
+        ":NUMBER",
+        ":NUMBER"
+      ],
+      "operator_id": "arith.divide.number",
+      "priority": 10,
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "provenance": {
+        "kind": "SYNTAX_RULE",
+        "reference": "docs/SYNTAX_PIPELINE_0.1.md"
+      }
+    },
+    {
+      "id": "PL-XOR-BOOLEAN-001",
+      "pattern": [
+        "xor",
+        ":BOOLEAN",
+        ":BOOLEAN"
+      ],
+      "operator_id": "logic.xor",
+      "priority": 10,
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "provenance": {
+        "kind": "SYNTAX_RULE",
+        "reference": "docs/SYNTAX_PIPELINE_0.1.md"
+      }
+    }
+  ]
+}
