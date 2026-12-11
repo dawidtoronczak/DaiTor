@@ -24,7 +24,7 @@ textarea{min-height:90px;resize:vertical}label{display:block;color:var(--muted);
 small,.muted{color:var(--muted)}.tag{color:var(--accent);font-size:12px;letter-spacing:1px}
 .item p{white-space:pre-wrap;overflow-wrap:anywhere}.item button{margin:4px 4px 0 0}
 hr{border:0;border-top:1px solid var(--line);margin:14px 0}
-footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+#atlasViews button.active{background:#17665f;border-color:#318e82}#atlasResults table{font-size:13px}#atlasResults th{color:var(--muted);padding:8px}#atlasDetail pre{overflow:auto}footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 </style>
 </head>
 <body>
@@ -38,7 +38,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
  <button data-tab="cores">CORE ATLAS</button>
  <button data-tab="netu">NETU</button>
  <button data-tab="human">HUMAN</button>
- <button data-tab="math">MATH</button>
+ <button data-tab="math">MATH</button>\n <button data-tab="atlas">KNOWLEDGE</button>
  <button data-tab="cosmo">COSMO</button>
  <button data-tab="backup">BACKUP</button>
 </nav>
@@ -133,7 +133,20 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
  </div>
  <div id="cosmoList"></div>
 </section>
-<section id="backup">
+
+<section id="atlas">
+ <h2>KNOWLEDGE ENGINE — atlas treści</h2>
+ <p class="muted">Treści są oddzielone od sposobu prezentacji. Każdy wpis ma dziedzinę, typ, status poznawczy, opis, reprezentację i relacje.</p>
+ <div class="panel">
+  <label for="atlasSearch">Szukaj w atlasie</label><input id="atlasSearch" placeholder="pojęcie, alfabet, model, dziedzina…">
+  <div class="row"><select id="atlasDomain"><option value="">Wszystkie dziedziny</option></select><select id="atlasStatus"><option value="">Wszystkie statusy</option></select></div>
+  <div class="row" id="atlasViews"><button class="active" data-view="cards">Karty</button><button data-view="table">Tabela</button><button data-view="graph">Graf relacji</button></div>
+  <p id="atlasCount" class="muted"></p>
+ </div>
+ <div id="atlasDetail" class="panel" hidden></div>
+ <div id="atlasResults"></div>
+ <div class="panel"><h3>Standard treści SYNTAX</h3><p>Każdy rekord rozróżnia: definicję lub opis, status poznawczy, reprezentację oraz ograniczenia interpretacji. Wpisy tradycji nie są automatycznie traktowane jako fakty naukowe.</p></div>
+</section>\n<section id="backup">
  <h2>BACKUP — bezpieczeństwo danych</h2>
  <div class="panel">
   <p>Eksportuj dane do pliku JSON. Import zastępuje bieżący zestaw danych po potwierdzeniu.</p>
