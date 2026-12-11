@@ -384,9 +384,9 @@ function addRecord(key,title,description,extra={}){
  db[key].unshift({id:id(),title,description,...extra,createdAt:new Date().toISOString()});save();render();
 }
 const WORKSPACES={
- home:[["mind","MIND"]],
- mind:[["human","HUMAN"],["cores","CORE ATLAS"]],
- knowledge:[["atlas","ATLAS"],["corpora","CORPORA"],["representation","REPRESENTATION"],["translation","TRANSLATION"]],
+ home:[["home","HOME"]],
+ mind:[["mind","MIND"],["human","HUMAN"]],
+ knowledge:[["atlas","ATLAS"],["corpora","CORPORA"],["cores","CORE ATLAS"],["representation","REPRESENTATION"],["translation","TRANSLATION"]],
  workbench:[["lab","FUNCTION LAB"],["math","MATH"]],
  models:[["netu","NETU"],["blueprint","BLUEPRINT"],["cosmo","COSMO"]],
  projects:[["projects","PROJECTS"]],
