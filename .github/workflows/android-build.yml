@@ -38,6 +38,8 @@ jobs:
         run: node scripts/test-sif-engine.mjs
       - name: Test Representation engine
         run: node scripts/test-representation-engine.mjs
+      - name: Test Translation engine
+        run: node scripts/test-translation-engine.mjs
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
