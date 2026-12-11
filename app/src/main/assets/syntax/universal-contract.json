@@ -1,0 +1,150 @@
+{
+  "schema_version": "0.1.0",
+  "id": "SYNTAX-UNIVERSAL-CONTRACT",
+  "status": "proposed_contract",
+  "purpose": "Wspólny kontrakt obiektów, operacji, wyników, walidacji i pochodzenia dla wszystkich modułów SYNTAX.",
+  "invariants": [
+    "ID obiektu jest stabilne i niezależne od nazwy, symbolu lub położenia w katalogu.",
+    "UNKNOWN nie jest równoważne 0, false, null ani brakowi danych.",
+    "Wynik wykonania nie nadpisuje obiektu wejściowego.",
+    "Każda operacja wskazuje operator, wersję, wejścia i pochodzenie.",
+    "Status MANIFESTED wymaga pozytywnej walidacji.",
+    "Konflikty wersji są zachowywane, a nie po cichu rozstrzygane."
+  ],
+  "epistemic_statuses": [
+    "FACT",
+    "MATHEMATICAL_DEFINITION",
+    "THEOREM",
+    "PROVED_RESULT",
+    "COMPUTATIONALLY_VERIFIED",
+    "SCIENTIFIC_MODEL",
+    "HISTORICAL_DESCRIPTION",
+    "TRADITIONAL_CLAIM",
+    "HYPOTHESIS",
+    "INTERPRETATION",
+    "ANALOGY",
+    "UNVERIFIED",
+    "UNKNOWN"
+  ],
+  "lifecycle": [
+    "CAPTURED",
+    "ANALYZING",
+    "FORMALIZED",
+    "DESIGNED",
+    "GENERATED",
+    "EXECUTING",
+    "VERIFYING",
+    "MANIFESTED",
+    "BLOCKED",
+    "FAILED"
+  ],
+  "entities": {
+    "SyntaxObject": {
+      "required": [
+        "id",
+        "object_type",
+        "title",
+        "version",
+        "status",
+        "created_at",
+        "updated_at",
+        "provenance"
+      ],
+      "fields": {
+        "id": "string; stabilny identyfikator",
+        "object_type": "string; typ obiektu",
+        "title": "string",
+        "description": "string|null",
+        "version": "string; wersja semantyczna",
+        "status": "jeden ze statusów epistemicznych lub cyklu życia",
+        "attributes": "object",
+        "relations": "array odniesień do obiektów",
+        "catalogue_placements": "array",
+        "corpus_assignments": "array",
+        "provenance": "niepusta tablica ProvenanceRef",
+        "created_at": "ISO-8601",
+        "updated_at": "ISO-8601",
+        "supersedes": "string|null"
+      }
+    },
+    "ProvenanceRef": {
+      "required": [
+        "source_id",
+        "source_type",
+        "claim_scope"
+      ],
+      "fields": {
+        "source_id": "string",
+        "source_type": "project_conversation|book|paper|standard|dataset|web|SYNTAX_FORMAL_DEFINITION|SYNTAX_EXECUTION",
+        "locator": "string|null",
+        "claim_scope": "string",
+        "retrieved_at": "ISO-8601|null"
+      }
+    },
+    "OperationRequest": {
+      "required": [
+        "id",
+        "operator_id",
+        "operator_version",
+        "arguments",
+        "requested_at",
+        "provenance"
+      ],
+      "fields": {
+        "id": "string",
+        "operator_id": "string",
+        "operator_version": "string",
+        "arguments": "array typowanych wartości",
+        "parameters": "object",
+        "context": "object",
+        "requested_at": "ISO-8601",
+        "provenance": "ProvenanceRef[]"
+      }
+    },
+    "OperationResult": {
+      "required": [
+        "id",
+        "request_id",
+        "status",
+        "output",
+        "validation",
+        "provenance",
+        "completed_at"
+      ],
+      "fields": {
+        "id": "string",
+        "request_id": "string",
+        "status": "EXECUTED|BLOCKED|FAILED",
+        "output": "TypedValue|null",
+        "validation": "ValidationReport",
+        "provenance": "ProvenanceRef[]",
+        "errors": "array",
+        "completed_at": "ISO-8601"
+      }
+    },
+    "TypedValue": {
+      "required": [
+        "type",
+        "value"
+      ],
+      "fields": {
+        "type": "typ jawny",
+        "value": "wartość zgodna z typem",
+        "unit": "string|null",
+        "domain": "string|null",
+        "epistemic_status": "controlled status"
+      }
+    },
+    "ValidationReport": {
+      "required": [
+        "status",
+        "checks"
+      ],
+      "fields": {
+        "status": "PASS|FAIL|NOT_RUN",
+        "checks": "array kontroli z id, status i opisem",
+        "validated_at": "ISO-8601|null"
+      }
+    }
+  }
+}
