@@ -1,0 +1,255 @@
+{
+  "schema_version": "0.1.0",
+  "description": "Jawny rejestr operatorów SYNTAX; symbol nie jest tożsamością operatora.",
+  "operators": [
+    {
+      "operator_id": "logic.not",
+      "version": "0.1.0",
+      "symbol": "¬",
+      "arity": 1,
+      "input_types": [
+        "BOOLEAN"
+      ],
+      "output_type": "BOOLEAN",
+      "domain": "LOGIC",
+      "semantics": "Negacja logiczna.",
+      "preconditions": [],
+      "postconditions": [
+        "Wynik ma zadeklarowany typ."
+      ],
+      "algebraic_laws": [],
+      "gate_selector": null,
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "provenance": {
+        "kind": "SYNTAX_FORMAL_DEFINITION",
+        "reference": "docs/SYNTAX_OPERATOR_LANGUAGE_0.1.md"
+      },
+      "test_vectors": []
+    },
+    {
+      "operator_id": "logic.and",
+      "version": "0.1.0",
+      "symbol": "∧",
+      "arity": 2,
+      "input_types": [
+        "BOOLEAN",
+        "BOOLEAN"
+      ],
+      "output_type": "BOOLEAN",
+      "domain": "LOGIC",
+      "semantics": "Koniunkcja.",
+      "preconditions": [],
+      "postconditions": [
+        "Wynik ma zadeklarowany typ."
+      ],
+      "algebraic_laws": [],
+      "gate_selector": null,
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "provenance": {
+        "kind": "SYNTAX_FORMAL_DEFINITION",
+        "reference": "docs/SYNTAX_OPERATOR_LANGUAGE_0.1.md"
+      },
+      "test_vectors": []
+    },
+    {
+      "operator_id": "logic.or",
+      "version": "0.1.0",
+      "symbol": "∨",
+      "arity": 2,
+      "input_types": [
+        "BOOLEAN",
+        "BOOLEAN"
+      ],
+      "output_type": "BOOLEAN",
+      "domain": "LOGIC",
+      "semantics": "Alternatywa.",
+      "preconditions": [],
+      "postconditions": [
+        "Wynik ma zadeklarowany typ."
+      ],
+      "algebraic_laws": [],
+      "gate_selector": null,
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "provenance": {
+        "kind": "SYNTAX_FORMAL_DEFINITION",
+        "reference": "docs/SYNTAX_OPERATOR_LANGUAGE_0.1.md"
+      },
+      "test_vectors": []
+    },
+    {
+      "operator_id": "logic.xor",
+      "version": "0.1.0",
+      "symbol": "⊕",
+      "arity": 2,
+      "input_types": [
+        "BOOLEAN",
+        "BOOLEAN"
+      ],
+      "output_type": "BOOLEAN",
+      "domain": "LOGIC",
+      "semantics": "Alternatywa wykluczająca.",
+      "preconditions": [],
+      "postconditions": [
+        "Wynik ma zadeklarowany typ."
+      ],
+      "algebraic_laws": [],
+      "gate_selector": null,
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "provenance": {
+        "kind": "SYNTAX_FORMAL_DEFINITION",
+        "reference": "docs/SYNTAX_OPERATOR_LANGUAGE_0.1.md"
+      },
+      "test_vectors": []
+    },
+    {
+      "operator_id": "arith.add.integer",
+      "version": "0.1.0",
+      "symbol": "+",
+      "arity": 2,
+      "input_types": [
+        "INTEGER",
+        "INTEGER"
+      ],
+      "output_type": "INTEGER",
+      "domain": "ARITHMETIC",
+      "semantics": "Dodawanie liczb całkowitych.",
+      "preconditions": [],
+      "postconditions": [
+        "Wynik ma zadeklarowany typ."
+      ],
+      "algebraic_laws": [],
+      "gate_selector": null,
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "provenance": {
+        "kind": "SYNTAX_FORMAL_DEFINITION",
+        "reference": "docs/SYNTAX_OPERATOR_LANGUAGE_0.1.md"
+      },
+      "test_vectors": []
+    },
+    {
+      "operator_id": "arith.subtract.integer",
+      "version": "0.1.0",
+      "symbol": "−",
+      "arity": 2,
+      "input_types": [
+        "INTEGER",
+        "INTEGER"
+      ],
+      "output_type": "INTEGER",
+      "domain": "ARITHMETIC",
+      "semantics": "Odejmowanie liczb całkowitych.",
+      "preconditions": [],
+      "postconditions": [
+        "Wynik ma zadeklarowany typ."
+      ],
+      "algebraic_laws": [],
+      "gate_selector": null,
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "provenance": {
+        "kind": "SYNTAX_FORMAL_DEFINITION",
+        "reference": "docs/SYNTAX_OPERATOR_LANGUAGE_0.1.md"
+      },
+      "test_vectors": []
+    },
+    {
+      "operator_id": "arith.multiply.integer",
+      "version": "0.1.0",
+      "symbol": "×",
+      "arity": 2,
+      "input_types": [
+        "INTEGER",
+        "INTEGER"
+      ],
+      "output_type": "INTEGER",
+      "domain": "ARITHMETIC",
+      "semantics": "Mnożenie liczb całkowitych.",
+      "preconditions": [],
+      "postconditions": [
+        "Wynik ma zadeklarowany typ."
+      ],
+      "algebraic_laws": [],
+      "gate_selector": null,
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "provenance": {
+        "kind": "SYNTAX_FORMAL_DEFINITION",
+        "reference": "docs/SYNTAX_OPERATOR_LANGUAGE_0.1.md"
+      },
+      "test_vectors": []
+    },
+    {
+      "operator_id": "arith.divide.number",
+      "version": "0.1.0",
+      "symbol": "÷",
+      "arity": 2,
+      "input_types": [
+        "NUMBER",
+        "NUMBER"
+      ],
+      "output_type": "NUMBER",
+      "domain": "ARITHMETIC",
+      "semantics": "Dzielenie liczb rzeczywistych.",
+      "preconditions": [
+        "Drugi argument jest różny od zera."
+      ],
+      "postconditions": [
+        "Wynik ma zadeklarowany typ."
+      ],
+      "algebraic_laws": [],
+      "gate_selector": null,
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "provenance": {
+        "kind": "SYNTAX_FORMAL_DEFINITION",
+        "reference": "docs/SYNTAX_OPERATOR_LANGUAGE_0.1.md"
+      },
+      "test_vectors": []
+    },
+    {
+      "operator_id": "arith.negate.number",
+      "version": "0.1.0",
+      "symbol": "−",
+      "arity": 1,
+      "input_types": [
+        "NUMBER"
+      ],
+      "output_type": "NUMBER",
+      "domain": "ARITHMETIC",
+      "semantics": "Negacja addytywna.",
+      "preconditions": [],
+      "postconditions": [
+        "Wynik ma zadeklarowany typ."
+      ],
+      "algebraic_laws": [],
+      "gate_selector": null,
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "provenance": {
+        "kind": "SYNTAX_FORMAL_DEFINITION",
+        "reference": "docs/SYNTAX_OPERATOR_LANGUAGE_0.1.md"
+      },
+      "test_vectors": []
+    },
+    {
+      "operator_id": "matrix.determinant.2x2",
+      "version": "0.1.0",
+      "symbol": "det",
+      "arity": 1,
+      "input_types": [
+        "MATRIX2X2"
+      ],
+      "output_type": "NUMBER",
+      "domain": "LINEAR_ALGEBRA",
+      "semantics": "Wyznacznik macierzy 2×2.",
+      "preconditions": [],
+      "postconditions": [
+        "Wynik ma zadeklarowany typ."
+      ],
+      "algebraic_laws": [],
+      "gate_selector": null,
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "provenance": {
+        "kind": "SYNTAX_FORMAL_DEFINITION",
+        "reference": "docs/SYNTAX_OPERATOR_LANGUAGE_0.1.md"
+      },
+      "test_vectors": []
+    }
+  ]
+}
