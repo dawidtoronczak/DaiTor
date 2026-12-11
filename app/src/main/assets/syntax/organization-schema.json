@@ -1,0 +1,155 @@
+{
+  "schema_version": "0.1.0",
+  "id": "SYNTAX-ORGANIZATION-TOPOLOGY-SCHEMA",
+  "status": "proposed_contract",
+  "principles": [
+    "Hierarchy expresses containment and organizational level; topology expresses relations; neither implies the other.",
+    "A knowledge object has one stable identity and may have multiple placements and corpus memberships.",
+    "A percentage is meaningful only with an explicit metric, numerator, denominator, scope, unit and provenance.",
+    "A share is not importance, truth, causality or influence unless a separately validated model defines that interpretation.",
+    "Unknown values are not zero; missing shares are not silently normalized.",
+    "Parent-child shares must use one common metric and denominator within a partition.",
+    "Cross-topology links reference stable object or topology IDs and declare relation type and provenance."
+  ],
+  "hierarchy_levels": [
+    "CORPUS",
+    "CATALOGUE",
+    "DIVISION",
+    "CATEGORY",
+    "SUBCATEGORY",
+    "GROUP",
+    "SUBGROUP",
+    "MODEL",
+    "COMPONENT",
+    "RECORD"
+  ],
+  "topology_types": [
+    "TREE",
+    "POLYTREE",
+    "DIRECTED_GRAPH",
+    "UNDIRECTED_GRAPH",
+    "MULTIGRAPH",
+    "BIPARTITE_GRAPH",
+    "MATRIX_RELATION",
+    "LATTICE_PARTIAL_ORDER",
+    "NETWORK",
+    "GEOMETRIC_COMPLEX",
+    "POLYHEDRAL_DUAL_GRAPH",
+    "HYPERGRAPH",
+    "TEMPORAL_GRAPH",
+    "FLOW_PIPELINE",
+    "MULTILAYER_NETWORK"
+  ],
+  "entities": {
+    "OrganizationNode": {
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "parent_ids",
+        "topology_ids",
+        "corpus_ids",
+        "version",
+        "provenance"
+      ],
+      "fields": {
+        "id": "stable ID",
+        "kind": "one hierarchy level",
+        "label": "display label",
+        "parent_ids": "string[]; multiple parents allowed only where topology permits",
+        "topology_ids": "string[]",
+        "corpus_ids": "string[]",
+        "version": "semantic version",
+        "provenance": "ProvenanceRef[]"
+      }
+    },
+    "Topology": {
+      "required": [
+        "id",
+        "type",
+        "scope_node_ids",
+        "edge_ids",
+        "version",
+        "provenance"
+      ],
+      "fields": {
+        "id": "stable topology ID",
+        "type": "one topology type",
+        "scope_node_ids": "string[]",
+        "edge_ids": "string[]",
+        "version": "semantic version",
+        "provenance": "ProvenanceRef[]"
+      }
+    },
+    "TopologyEdge": {
+      "required": [
+        "id",
+        "from_id",
+        "to_id",
+        "relation_type",
+        "epistemic_status",
+        "provenance"
+      ],
+      "fields": {
+        "id": "stable edge ID",
+        "from_id": "node ID",
+        "to_id": "node ID",
+        "relation_type": "STR|GEO|MAT|PHY|SEM|HIS|CAU|ANA|TRN",
+        "direction": "directed|undirected",
+        "epistemic_status": "controlled status",
+        "provenance": "ProvenanceRef[]"
+      }
+    },
+    "ShareMeasure": {
+      "required": [
+        "id",
+        "subject_id",
+        "parent_id",
+        "metric_id",
+        "numerator",
+        "denominator",
+        "unit",
+        "scope_id",
+        "provenance"
+      ],
+      "fields": {
+        "id": "stable measurement ID",
+        "subject_id": "child object",
+        "parent_id": "parent partition",
+        "metric_id": "named measure e.g. RECORD_COUNT or MATRIX_CELLS",
+        "numerator": "non-negative number",
+        "denominator": "positive number",
+        "unit": "COUNT|FRACTION|AREA|VOLUME|TIME|CUSTOM",
+        "scope_id": "partition identifier",
+        "percentage": "derived as numerator/denominator*100; never stored as source truth",
+        "provenance": "ProvenanceRef[]"
+      }
+    },
+    "CorpusMembership": {
+      "required": [
+        "object_id",
+        "corpus_id",
+        "basis",
+        "status",
+        "provenance"
+      ],
+      "fields": {
+        "object_id": "stable object ID",
+        "corpus_id": "independent corpus ID",
+        "basis": "membership rationale",
+        "status": "PROPOSED|VERIFIED|REJECTED",
+        "provenance": "ProvenanceRef[]"
+      }
+    }
+  },
+  "constraints": {
+    "no_duplicate_object_identity": true,
+    "hierarchy_and_topology_are_separate": true,
+    "percentage_requires_same_metric_and_scope": true,
+    "share_numerator_must_not_exceed_denominator": true,
+    "complete_partition_must_sum_to_100_percent": true,
+    "partial_partition_may_sum_below_100_percent": true,
+    "cross_corpus_membership_does_not_imply_equivalence": true,
+    "no_automatic_importance_interpretation": true
+  }
+}
