@@ -17,9 +17,9 @@
   const args=[];
   for(let i=0;i<pattern.length;i++){
    const p=pattern[i],t=tokens[i];
-   if(p===":INTEGER"){if(!/^[+-]?\d+$/.test(t))return null;const n=Number(t);if(!Number.isSafeInteger(n))return null;args.push(n);}
-   else if(p===":NUMBER"){if(!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(t))return null;const n=Number(t);if(!Number.isFinite(n))return null;args.push(n);}
-   else if(p===":BOOLEAN"){if(t==="prawda"||t==="true")args.push(true);else if(t==="fałsz"||t==="falsz"||t==="false")args.push(false);else return null;}
+   if(p===":integer"){if(!/^[+-]?\d+$/.test(t))return null;const n=Number(t);if(!Number.isSafeInteger(n))return null;args.push(n);}
+   else if(p===":number"){if(!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(t))return null;const n=Number(t);if(!Number.isFinite(n))return null;args.push(n);}
+   else if(p===":boolean"){if(t==="prawda"||t==="true")args.push(true);else if(t==="fałsz"||t==="falsz"||t==="false")args.push(false);else return null;}
    else if(p===t){} else return null;
   }
   return args;
