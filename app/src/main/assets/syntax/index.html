@@ -42,6 +42,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  <button data-tab="blueprint">BLUEPRINT</button>
  <button data-tab="atlas">KNOWLEDGE</button>
  <button data-tab="cosmo">COSMO</button>
+ <button data-tab="ai">AI CORE</button>
  <button data-tab="backup">BACKUP</button>
 </nav>
 <main>
@@ -165,6 +166,40 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  <div id="atlasResults"></div>
  <div class="panel"><h3>Standard treści SYNTAX</h3><p>Każdy rekord rozróżnia: definicję lub opis, status poznawczy, reprezentację oraz ograniczenia interpretacji. Wpisy tradycji nie są automatycznie traktowane jako fakty naukowe.</p></div>
 </section>
+<section id="ai">
+ <h2>SYNTAX AI CORE — centrum rozmowy</h2>
+ <p class="muted">Lokalna przestrzeń rozmów i kontekstu. Połączenie z modelem nie jest jeszcze aktywne.</p>
+ <div class="panel">
+  <div class="tag">DOSTAWCA AI</div>
+  <h3 id="aiProviderState">OpenAI / Sign in with ChatGPT — niepołączono</h3>
+  <p class="muted">Autoryzacja będzie uruchamiana przez przeglądarkę systemową. Nie loguj się w tym widoku WebView.</p>
+  <p class="muted">Etap: lokalny interfejs. SIWC i Responses API nie są jeszcze podłączone.</p>
+ </div>
+ <div class="panel">
+  <div class="row"><button class="primary" id="aiNewConversation">Nowa rozmowa</button><button id="aiExportConversation">Eksportuj rozmowę</button></div>
+  <label for="aiConversationSelect">Rozmowa</label><select id="aiConversationSelect"></select>
+  <label for="aiConversationTitle">Tytuł rozmowy</label><input id="aiConversationTitle" placeholder="Nazwa rozmowy">
+  <button id="aiRenameConversation">Zmień tytuł</button>
+  <div id="aiMessages"></div>
+  <label for="aiMessageInput">Wiadomość / notatka robocza</label><textarea id="aiMessageInput" placeholder="Zapisz pytanie lub treść do późniejszego wysłania do modelu..."></textarea>
+  <button class="primary" id="aiSaveMessage">Zapisz lokalnie</button>
+  <p class="muted" id="aiLocalStatus">Wiadomości pozostają na tym urządzeniu.</p>
+ </div>
+ <div class="panel">
+  <div class="tag">KONTEXT — WYBÓR ŹRÓDEŁ</div>
+  <p class="muted">Domyślnie żaden kontekst nie jest dołączany. Dane HUMAN CORE są wyłączone.</p>
+  <label><input type="checkbox" id="aiCtxIdeas"> Idee i projekty</label>
+  <label><input type="checkbox" id="aiCtxAtlas"> CORE ATLAS</label>
+  <label><input type="checkbox" id="aiCtxNetu"> NETU</label>
+  <label><input type="checkbox" id="aiCtxMath"> MATH / COSMO</label>
+  <label><input type="checkbox" id="aiCtxHuman" disabled> HUMAN CORE — wyłączone do czasu osobnego mechanizmu zgody</label>
+  <p class="muted" id="aiContextPreview">Żadne dane nie zostały wybrane.</p>
+ </div>
+ <div class="panel">
+  <div class="tag">BEZPIECZEŃSTWO</div>
+  <p>Nie zapisujemy tokenów, haseł ani danych logowania w tej warstwie. Eksport kopii SYNTAX nie obejmuje poświadczeń AI. Operacje na bazie wiedzy będą wymagały osobnego zatwierdzenia.</p>
+ </div>
+</section>
 <section id="backup">
  <h2>BACKUP — bezpieczeństwo danych</h2>
  <div class="panel">
@@ -183,7 +218,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 <script>
 "use strict";
 const KEY="syntax_mobile_01";
-const emptyData=()=>({ideas:[],projects:[],cores:[],relations:[],netu:[],netuNodes:[],netuEdges:[],human:[],cosmo:[],events:[]});
+const emptyData=()=>({ideas:[],projects:[],cores:[],relations:[],netu:[],netuNodes:[],netuEdges:[],human:[],cosmo:[],events:[],aiConversations:[],aiMessages:[]});
 let db=emptyData(),rawRecovery=null;
 try{
  const raw=localStorage.getItem(KEY);
@@ -211,6 +246,7 @@ function render(){
   el(target).innerHTML=db[key].map(x=>card(x.title,x.description,x.type||x.layer||x.space||"ZAPIS",delButton(key,x.id))).join("")||'<p class="muted">Brak zapisów.</p>';
  }
  renderNetuGraph();
+ renderAI();
 }
 
 function renderNetuGraph(){
@@ -218,6 +254,18 @@ function renderNetuGraph(){
  el("netuNodesList").innerHTML=nodes.map(n=>card(n.title,n.definition,(n.type||"CONCEPT")+" · "+n.layer+" · "+n.status,delButton("netuNodes",n.id))).join("")||'<p class="muted">Brak węzłów.</p>';
  const opts=nodes.map(n=>'<option value="'+esc(n.id)+'">'+esc(n.title)+'</option>').join("");el("edgeFrom").innerHTML=opts;el("edgeTo").innerHTML=opts;
  el("netuEdgesList").innerHTML=edges.map(r=>{const a=nodes.find(n=>n.id===r.from),b=nodes.find(n=>n.id===r.to);return card((a?a.title:r.from)+" → "+(b?b.title:r.to),r.type+" · "+r.state+" · "+r.rationale,r.directed?"KIERUNKOWA":"NIESKIEROWANA",delButton("netuEdges",r.id));}).join("")||'<p class="muted">Brak relacji.</p>';
+}
+function renderAI(){
+ const conversations=db.aiConversations||[],messages=db.aiMessages||[];
+ const select=el("aiConversationSelect"),current=select.value||conversations[0]?.id||"";
+ select.innerHTML=conversations.map(c=>`<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("");
+ if(conversations.some(c=>c.id===current))select.value=current;
+ const active=conversations.find(c=>c.id===select.value);
+ el("aiConversationTitle").value=active?.title||"";
+ const visible=messages.filter(m=>m.conversationId===active?.id);
+ el("aiMessages").innerHTML=visible.map(m=>card(m.role==="user"?"TY":"SYNTAX · NOTATKA",m.content,(m.createdAt||"").replace("T"," ").slice(0,16))).join("")||'<p class="muted">Brak wiadomości w tej rozmowie.</p>';
+ const chosen=[];if(el("aiCtxIdeas").checked)chosen.push("idee/projekty");if(el("aiCtxAtlas").checked)chosen.push("CORE ATLAS");if(el("aiCtxNetu").checked)chosen.push("NETU");if(el("aiCtxMath").checked)chosen.push("MATH/COSMO");
+ el("aiContextPreview").textContent=chosen.length?"Wybrane źródła (na razie tylko lokalny wybór): "+chosen.join(", "):"Żadne dane nie zostały wybrane.";
 }
 function addRecord(key,title,description,extra={}){
  if(!title){alert("Wpisz tytuł.");return;}
@@ -228,6 +276,12 @@ el("nav").addEventListener("click",e=>{
  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));
  document.querySelectorAll("main section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));
 });
+el("aiNewConversation").onclick=()=>{const c={id:id(),title:"Nowa rozmowa",createdAt:new Date().toISOString()};db.aiConversations.unshift(c);save();renderAI();el("aiConversationSelect").value=c.id;renderAI();};
+el("aiConversationSelect").onchange=renderAI;
+el("aiRenameConversation").onclick=()=>{const c=db.aiConversations.find(x=>x.id===el("aiConversationSelect").value);if(c&&val("aiConversationTitle")){c.title=val("aiConversationTitle");save();renderAI();}};
+el("aiSaveMessage").onclick=()=>{const conversationId=el("aiConversationSelect").value,content=val("aiMessageInput");if(!conversationId){alert("Najpierw utwórz rozmowę.");return;}if(!content)return;db.aiMessages.unshift({id:id(),conversationId,role:"user",content,createdAt:new Date().toISOString(),status:"LOCAL_ONLY"});el("aiMessageInput").value="";save();renderAI();el("aiLocalStatus").textContent="Zapisano lokalnie. Wiadomość nie została wysłana do modelu.";};
+for(const key of ["aiCtxIdeas","aiCtxAtlas","aiCtxNetu","aiCtxMath"])el(key).onchange=renderAI;
+el("aiExportConversation").onclick=()=>{const conversationId=el("aiConversationSelect").value,c=db.aiConversations.find(x=>x.id===conversationId);if(!c){alert("Brak wybranej rozmowy.");return;}const messages=db.aiMessages.filter(m=>m.conversationId===conversationId);download("syntax-ai-conversation.json",JSON.stringify({format:"SYNTAX_AI_CONVERSATION",version:1,conversation:c,messages},null,2));};
 el("addIdea").onclick=()=>{addRecord("ideas",val("ideaTitle"),val("ideaDesc"),{domain:val("ideaDomain"),status:"CAPTURED"});el("ideaTitle").value=el("ideaDesc").value=el("ideaDomain").value="";};
 el("addProject").onclick=()=>{addRecord("projects",val("projectTitle"),val("projectDesc"),{tasks:[]});el("projectTitle").value=el("projectDesc").value="";};
 el("addCore").onclick=()=>{addRecord("cores",val("coreTitle"),val("coreDesc"),{type:val("coreType")});el("coreTitle").value=el("coreDesc").value="";};
