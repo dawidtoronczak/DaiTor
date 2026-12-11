@@ -1,0 +1,13 @@
+import fs from "node:fs";import vm from "node:vm";import assert from "node:assert/strict";
+const c={};vm.createContext(c);vm.runInContext(fs.readFileSync("app/src/main/assets/syntax/operator-engine.js","utf8"),c);
+const E=c.SyntaxOperatorEngine;const data=JSON.parse(fs.readFileSync("app/src/main/assets/syntax/operator-registry.json","utf8"));
+const r=E.createRegistry(data.operators);
+assert.equal(E.execute(r,"logic.xor",[true,false]).value,true);
+assert.equal(E.execute(r,"logic.and",[true,"true"]).status,"TYPE_ERROR");
+assert.equal(E.execute(r,"arith.add.integer",[7,5]).value,12);
+assert.equal(E.execute(r,"arith.divide.number",[9,3]).value,3);
+assert.equal(E.execute(r,"arith.divide.number",[9,0]).status,"EXECUTION_ERROR");
+assert.equal(E.execute(r,"matrix.determinant.2x2",[[[1,2],[3,4]]]).value,-2);
+assert.equal(E.execute(r,"unknown.op",[]).status,"UNKNOWN_OPERATOR");
+assert.equal(E.execute(r,"logic.not",[]).status,"ARITY_ERROR");
+console.log("SYNTAX Operator Engine: rejestr, typowanie, arność, logika, arytmetyka i macierze — testy poprawne.");
