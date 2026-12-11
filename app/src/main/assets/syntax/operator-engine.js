@@ -12,7 +12,7 @@
   "arith.multiply.integer":{arity:2,inputs:["INTEGER","INTEGER"],output:"INTEGER",run:a=>a[0]*a[1]},
   "arith.divide.number":{arity:2,inputs:["NUMBER","NUMBER"],output:"NUMBER",run:a=>{if(a[1]===0)throw new RangeError("Dzielenie przez zero.");return a[0]/a[1];}},
   "arith.negate.number":{arity:1,inputs:["NUMBER"],output:"NUMBER",run:a=>-a[0]},
-  "matrix.determinant.2x2":{arity:1,inputs:["MATRIX2X2"],output:"NUMBER",run:a=>a[0][0]*a[1][1]-a[0][1]*a[1][0]}
+  "matrix.determinant.2x2":{arity:1,inputs:["MATRIX2X2"],output:"NUMBER",run:a=>a[0][0][0]*a[0][1][1]-a[0][0][1]*a[0][1][0]}
  };
  function typeOf(v){
   if(typeof v==="boolean")return "BOOLEAN";
