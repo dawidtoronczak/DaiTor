@@ -39,6 +39,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  <button data-tab="netu">NETU</button>
  <button data-tab="human">HUMAN</button>
  <button data-tab="math">MATH</button>
+ <button data-tab="representation">REPRESENTATION</button>
  <button data-tab="blueprint">BLUEPRINT</button>
  <button data-tab="atlas">KNOWLEDGE</button>
  <button data-tab="corpora">CORPORA</button>
@@ -104,6 +105,24 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  </div>
  <div id="humanList"></div>
 </section>
+<section id="representation">
+ <h2>REPRESENTATION ENGINE — rejestr symboli</h2>
+ <p class="muted">Tożsamość Unicode, zapis graficzny, transliteracja, fonetyka i wartości liczbowe są oddzielnymi warstwami. Dane bez źródeł pozostają niezweryfikowane.</p>
+ <div class="panel">
+  <div class="tag">NOWY REKORD</div>
+  <label for="repDisplay">Znak / tekst źródłowy</label><input id="repDisplay" placeholder="Np. Α, אב lub znak złożony">
+  <label for="repScript">System pisma</label><select id="repScript"><option value="UNKNOWN">Nieustalony</option><option value="LATIN">Łaciński</option><option value="GREEK">Grecki</option><option value="HEBREW">Hebrajski</option><option value="ARAMAIC">Aramejski</option><option value="ARABIC">Arabski</option><option value="CHINESE">Chiński</option><option value="SANSKRIT">Devanagari / sanskryt</option><option value="EGYPTIAN">Egipski</option><option value="OTHER">Inny</option></select>
+  <label for="repLanguage">Język (opcjonalnie)</label><input id="repLanguage" placeholder="np. pl, el, he, ar">
+  <label for="repTranslit">Transliteracja (opcjonalnie)</label><input id="repTranslit" placeholder="Zostanie oznaczona jako UNVERIFIED">
+  <label for="repTranslitScheme">Schemat transliteracji</label><input id="repTranslitScheme" placeholder="np. ISO 259, DIN 31635">
+  <label for="repIPA">IPA / wymowa (opcjonalnie)</label><input id="repIPA" placeholder="Zapis fonetyczny">
+  <label for="repNotes">Pochodzenie / notatki</label><textarea id="repNotes" placeholder="Opis źródła lub uwagi."></textarea>
+  <button class="primary" id="addRepresentation">Zapisz reprezentację</button>
+ </div>
+ <div class="panel"><div class="tag">ANALIZATOR UNICODE</div><label for="repInspect">Tekst do analizy</label><input id="repInspect" placeholder="Wpisz znak lub ciąg"><button id="inspectRepresentation">Analizuj</button><div id="repInspection" class="muted"></div></div>
+ <div id="representationList"></div>
+</section>
+
 <section id="math">
  <h2>MATH ENGINE — laboratorium matematyczne</h2>
  <div class="panel">
@@ -233,10 +252,11 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 </section>
 </main>
 <footer>SYNTAX LIVE · lokalna wersja jednoosobowa · dane przechowywane w tej przeglądarce</footer>
+<script src="representation-engine.js"></script>
 <script>
 "use strict";
 const KEY="syntax_mobile_01";
-const emptyData=()=>({ideas:[],projects:[],cores:[],relations:[],netu:[],netuNodes:[],netuEdges:[],human:[],cosmo:[],events:[],aiConversations:[],aiMessages:[]});
+const emptyData=()=>({ideas:[],projects:[],cores:[],relations:[],netu:[],netuNodes:[],netuEdges:[],human:[],cosmo:[],events:[],aiConversations:[],aiMessages:[],representations:[]});
 let db=emptyData(),rawRecovery=null,corpusRegistry=null;
 try{
  const raw=localStorage.getItem(KEY);
@@ -264,9 +284,19 @@ function render(){
   el(target).innerHTML=db[key].map(x=>card(x.title,x.description,x.type||x.layer||x.space||"ZAPIS",delButton(key,x.id))).join("")||'<p class="muted">Brak zapisów.</p>';
  }
  renderNetuGraph();
+ renderRepresentations();
  renderAI();
 }
 
+function renderRepresentations(){
+ const list=db.representations||[];
+ el("representationList").innerHTML=list.map(r=>{
+  const d=SyntaxRepresentation.describeText(r.display_form);
+  const codes=d.code_points.map(x=>x.hex).join(" · ");
+  const extra=[r.transliterations?.[0]?.value?"Transliteracja: "+r.transliterations[0].value+" (UNVERIFIED)":"",r.phonetics?.[0]?.value?"IPA: "+r.phonetics[0].value+" (UNVERIFIED)":""].filter(Boolean).join(" · ");
+  return card(r.display_form,codes+(extra?"\n"+extra:""),r.script_id+" · "+r.status,delButton("representations",r.id));
+ }).join("")||'<p class="muted">Brak rekordów reprezentacji.</p>';
+}
 function renderNetuGraph(){
  const nodes=db.netuNodes||[],edges=db.netuEdges||[];
  el("netuNodesList").innerHTML=nodes.map(n=>card(n.title,n.definition,(n.type||"CONCEPT")+" · "+n.layer+" · "+n.status,delButton("netuNodes",n.id))).join("")||'<p class="muted">Brak węzłów.</p>';
@@ -300,6 +330,16 @@ el("aiRenameConversation").onclick=()=>{const c=db.aiConversations.find(x=>x.id=
 el("aiSaveMessage").onclick=()=>{const conversationId=el("aiConversationSelect").value,content=val("aiMessageInput");if(!conversationId){alert("Najpierw utwórz rozmowę.");return;}if(!content)return;db.aiMessages.unshift({id:id(),conversationId,role:"user",content,createdAt:new Date().toISOString(),status:"LOCAL_ONLY"});el("aiMessageInput").value="";save();renderAI();el("aiLocalStatus").textContent="Zapisano lokalnie. Wiadomość nie została wysłana do modelu.";};
 for(const key of ["aiCtxIdeas","aiCtxAtlas","aiCtxNetu","aiCtxMath"])el(key).onchange=renderAI;
 el("aiExportConversation").onclick=()=>{const conversationId=el("aiConversationSelect").value,c=db.aiConversations.find(x=>x.id===conversationId);if(!c){alert("Brak wybranej rozmowy.");return;}const messages=db.aiMessages.filter(m=>m.conversationId===conversationId);download("syntax-ai-conversation.json",JSON.stringify({format:"SYNTAX_AI_CONVERSATION",version:1,conversation:c,messages},null,2));};
+el("addRepresentation").onclick=()=>{
+ const display=val("repDisplay");if(!display){alert("Wpisz znak lub tekst.");return;}
+ const record=SyntaxRepresentation.createTextRecord({id:"SYM-"+id(),display_form:display,script_id:val("repScript"),language_id:val("repLanguage"),transliteration:val("repTranslit"),transliteration_scheme:val("repTranslitScheme"),ipa:val("repIPA"),notes:val("repNotes"),status:"UNVERIFIED",provenance:val("repNotes")?[{kind:"user_note",description:val("repNotes")}]:[]});
+ const check=SyntaxRepresentation.validateRecord(record);if(!check.valid){alert("Błąd rekordu: "+check.errors.join(", "));return;}
+ db.representations.unshift(record);save();renderRepresentations();el("repDisplay").value="";el("repTranslit").value="";el("repIPA").value="";el("repNotes").value="";
+};
+el("inspectRepresentation").onclick=()=>{
+ const d=SyntaxRepresentation.describeText(el("repInspect").value);
+ el("repInspection").innerHTML="<p>Punkty kodowe: "+d.code_points.map(x=>esc(x.hex)).join(" · ")+"</p><p>Liczba grafemów: "+d.graphemes.length+"</p><p>UTF-8 bajty: "+(d.encodings.utf8_bytes||[]).join(" ")+"</p><p>UTF-16 jednostki: "+d.encodings.utf16_code_units.map(x=>x.toString(16).toUpperCase().padStart(4,"0")).join(" ")+"</p><p>UTF-32: "+d.encodings.utf32_code_points.map(x=>x.toString(16).toUpperCase()).join(" ")+"</p>";
+};
 el("addIdea").onclick=()=>{addRecord("ideas",val("ideaTitle"),val("ideaDesc"),{domain:val("ideaDomain"),status:"CAPTURED"});el("ideaTitle").value=el("ideaDesc").value=el("ideaDomain").value="";};
 el("addProject").onclick=()=>{addRecord("projects",val("projectTitle"),val("projectDesc"),{tasks:[]});el("projectTitle").value=el("projectDesc").value="";};
 el("addCore").onclick=()=>{addRecord("cores",val("coreTitle"),val("coreDesc"),{type:val("coreType")});el("coreTitle").value=el("coreDesc").value="";};
