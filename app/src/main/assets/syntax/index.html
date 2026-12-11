@@ -41,6 +41,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  <button data-tab="math">MATH</button>
  <button data-tab="blueprint">BLUEPRINT</button>
  <button data-tab="atlas">KNOWLEDGE</button>
+ <button data-tab="corpora">CORPORA</button>
  <button data-tab="cosmo">COSMO</button>
  <button data-tab="ai">AI CORE</button>
  <button data-tab="backup">BACKUP</button>
@@ -87,7 +88,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
   <label for="netuStatus">Status poznawczy</label><select id="netuStatus"><option>Do zbadania</option><option>Obserwacja</option><option>Hipoteza</option><option>Potwierdzone źródłem</option><option>Interpretacja</option><option>Odrzucone</option></select>
   <button class="primary" id="addNetu">Zapisz analizę</button>
  </div>
- <div class="panel"><div class="tag">NETU GRAPH · WĘZŁY</div><p class="muted">Graf wiedzy ma dowolną liczbę węzłów; macierz sześciu osi jest osobną reprezentacją.</p><label for="nodeTitle">Nazwa węzła</label><input id="nodeTitle"><label for="nodeType">Typ</label><select id="nodeType"><option>CONCEPT</option><option>SOURCE</option><option>MODEL</option><option>SYMBOL</option><option>OBSERVATION</option><option>HYPOTHESIS</option><option>TRADITION</option></select><label for="nodeAxis">Oś (opcjonalnie)</label><select id="nodeAxis"><option value="">Brak przypisania</option><option>+X</option><option>-X</option><option>+Y</option><option>-Y</option><option>+Z</option><option>-Z</option></select><label for="nodeLayer">Warstwa</label><select id="nodeLayer"><option>L01</option><option>L02</option><option>L03</option><option>L04</option><option>L05</option><option>L06</option><option>L07</option><option>L08</option><option>L09</option><option>L10</option><option>L11</option><option>L12</option></select><label for="nodeDefinition">Definicja</label><textarea id="nodeDefinition"></textarea><label for="nodeStatus">Status</label><select id="nodeStatus"><option>UNVERIFIED</option><option>FACT</option><option>MATHEMATICAL_DEFINITION</option><option>SCIENTIFIC_MODEL</option><option>HISTORICAL_DESCRIPTION</option><option>TRADITIONAL_CLAIM</option><option>HYPOTHESIS</option><option>INTERPRETATION</option><option>ANALOGY</option></select><button class="primary" id="addNode">Dodaj węzeł</button><div id="netuNodesList"></div></div>
+ <div class="panel"><div class="tag">NETU GRAPH · WĘZŁY</div><p class="muted">Graf wiedzy ma dowolną liczbę węzłów; macierz sześciu osi jest osobną reprezentacją.</p><label for="nodeTitle">Nazwa węzła</label><input id="nodeTitle"><label for="nodeType">Typ</label><select id="nodeType"><option>CONCEPT</option><option>SOURCE</option><option>MODEL</option><option>SYMBOL</option><option>OBSERVATION</option><option>HYPOTHESIS</option><option>TRADITION</option></select><label for="nodeAxis">Oś (opcjonalnie)</label><select id="nodeAxis"><option value="">Brak przypisania</option><option>+X</option><option>-X</option><option>+Y</option><option>-Y</option><option>+Z</option><option>-Z</option></select><label for="nodeLayer">Warstwa</label><select id="nodeLayer"><option>L01</option><option>L02</option><option>L03</option><option>L04</option><option>L05</option><option>L06</option><option>L07</option><option>L08</option><option>L09</option><option>L10</option><option>L11</option><option>L12</option></select><label for="nodeCorpora">Przypisanie do korpusów (można wybrać wiele; opcjonalnie)</label><select id="nodeCorpora" multiple size="5"></select><label for="nodeDefinition">Definicja</label><textarea id="nodeDefinition"></textarea><label for="nodeStatus">Status</label><select id="nodeStatus"><option>UNVERIFIED</option><option>FACT</option><option>MATHEMATICAL_DEFINITION</option><option>SCIENTIFIC_MODEL</option><option>HISTORICAL_DESCRIPTION</option><option>TRADITIONAL_CLAIM</option><option>HYPOTHESIS</option><option>INTERPRETATION</option><option>ANALOGY</option></select><button class="primary" id="addNode">Dodaj węzeł</button><div id="netuNodesList"></div></div>
  <div class="panel"><div class="tag">NETU GRAPH · RELACJE</div><label for="edgeFrom">Od</label><select id="edgeFrom"></select><label for="edgeTo">Do</label><select id="edgeTo"></select><label for="edgeType">Typ relacji</label><select id="edgeType"><option>STR</option><option>GEO</option><option>MAT</option><option>PHY</option><option>SEM</option><option>HIS</option><option>CAU</option><option>ANA</option><option>TRN</option></select><label for="edgeState">Stan</label><select id="edgeState"><option value="1">+1 zgodność</option><option value="0">0 neutralność jawna</option><option value="-1">−1 konflikt/przeciwieństwo</option><option value="UNKNOWN">UNKNOWN brak danych</option></select><label><input type="checkbox" id="edgeDirected" checked> Kierunkowa</label><label for="edgeRationale">Uzasadnienie / źródło</label><textarea id="edgeRationale"></textarea><button class="primary" id="addEdge">Zapisz relację</button><div id="netuEdgesList"></div></div>
  <div class="panel"><div class="tag">MACIERZ OSI</div><button id="buildAxisMatrix">Odśwież macierz 6×6</button><div id="axisMatrixView"></div><p class="muted">Brak relacji = UNKNOWN; jawna neutralność = 0. Konflikty pozostają widoczne.</p></div>
  <div id="netuList"></div>
@@ -166,6 +167,23 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  <div id="atlasResults"></div>
  <div class="panel"><h3>Standard treści SYNTAX</h3><p>Każdy rekord rozróżnia: definicję lub opis, status poznawczy, reprezentację oraz ograniczenia interpretacji. Wpisy tradycji nie są automatycznie traktowane jako fakty naukowe.</p></div>
 </section>
+<section id="corpora">
+ <h2>CORPUS ENGINE — niezależne zbiory wiedzy</h2>
+ <p class="muted">Korpusy są niezależnymi zbiorami źródeł i tradycji. Nie mają przypisanych wag ani rankingu. Jeden węzeł może należeć do wielu korpusów.</p>
+ <div class="panel">
+  <div class="tag">REJESTR KORPUSÓW</div>
+  <p id="corpusStatus" class="muted">Ładowanie rejestru…</p>
+  <input id="corpusSearch" placeholder="Szukaj korpusu, tradycji, języka lub dziedziny…">
+  <div class="row"><select id="corpusTypeFilter"><option value="">Wszystkie typy</option></select><select id="corpusStatusFilter"><option value="">Wszystkie statusy</option></select></div>
+  <p id="corpusCount" class="muted"></p>
+  <div id="corpusList"></div>
+ </div>
+ <div class="panel" id="corpusDetail" hidden></div>
+ <div class="panel">
+  <div class="tag">ZASADY REJESTRU</div>
+  <p>Tożsamość korpusu ≠ katalog nawigacyjny ≠ relacja NETU. Podobieństwo nie dowodzi wspólnego pochodzenia. Brak danych nie jest neutralnością. Wagi i hierarchia ważności pozostają odroczone.</p>
+ </div>
+</section>
 <section id="ai">
  <h2>SYNTAX AI CORE — centrum rozmowy</h2>
  <p class="muted">Lokalna przestrzeń rozmów i kontekstu. Połączenie z modelem nie jest jeszcze aktywne.</p>
@@ -219,7 +237,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 "use strict";
 const KEY="syntax_mobile_01";
 const emptyData=()=>({ideas:[],projects:[],cores:[],relations:[],netu:[],netuNodes:[],netuEdges:[],human:[],cosmo:[],events:[],aiConversations:[],aiMessages:[]});
-let db=emptyData(),rawRecovery=null;
+let db=emptyData(),rawRecovery=null,corpusRegistry=null;
 try{
  const raw=localStorage.getItem(KEY);
  if(raw!==null){
@@ -287,7 +305,7 @@ el("addProject").onclick=()=>{addRecord("projects",val("projectTitle"),val("proj
 el("addCore").onclick=()=>{addRecord("cores",val("coreTitle"),val("coreDesc"),{type:val("coreType")});el("coreTitle").value=el("coreDesc").value="";};
 el("addNetu").onclick=()=>{addRecord("netu",val("netuTitle"),val("netuNotes"),{layer:val("netuLayer"),status:val("netuStatus")});el("netuTitle").value=el("netuNotes").value="";};
 
-el("addNode").onclick=()=>{const title=val("nodeTitle");if(!title){alert("Podaj nazwę.");return;}db.netuNodes.unshift({id:id(),title,type:val("nodeType"),layer:val("nodeLayer"),axisId:val("nodeAxis"),definition:val("nodeDefinition"),status:val("nodeStatus"),createdAt:new Date().toISOString(),revision:1});el("nodeTitle").value=el("nodeDefinition").value="";save();render();};
+el("addNode").onclick=()=>{const title=val("nodeTitle");if(!title){alert("Podaj nazwę.");return;}const corpusIds=Array.from(el("nodeCorpora").selectedOptions).map(o=>o.value);db.netuNodes.unshift({id:id(),title,type:val("nodeType"),layer:val("nodeLayer"),axisId:val("nodeAxis"),corpusIds,definition:val("nodeDefinition"),status:val("nodeStatus"),createdAt:new Date().toISOString(),revision:1});el("nodeTitle").value=el("nodeDefinition").value="";save();render();};
 el("addEdge").onclick=()=>{const from=el("edgeFrom").value,to=el("edgeTo").value;if(!from||!to){alert("Dodaj co najmniej dwa węzły.");return;}if(from===to){alert("Relacja własna nie jest obsługiwana.");return;}const same=db.netuEdges.some(r=>r.from===from&&r.to===to&&r.type===val("edgeType"));if(same&&!confirm("Taka relacja już istnieje. Dodać kolejny zapis?"))return;db.netuEdges.unshift({id:id(),from,to,type:val("edgeType"),state:el("edgeState").value,directed:el("edgeDirected").checked,rationale:val("edgeRationale"),createdAt:new Date().toISOString(),revision:1,epistemicStatus:"UNVERIFIED"});el("edgeRationale").value="";save();render();};
 el("buildAxisMatrix").onclick=()=>{const axes=["+X","-X","+Y","-Y","+Z","-Z"];const rows=axes.map(a=>axes.map(b=>{const hits=db.netuEdges.filter(r=>{const n=db.netuNodes.find(x=>x.id===r.from),m=db.netuNodes.find(x=>x.id===r.to);const x=(n&&n.axisId||n&&n.title||"").toUpperCase(),y=(m&&m.axisId||m&&m.title||"").toUpperCase();return(x===a&&y===b)||(r.directed===false&&x===b&&y===a);});if(!hits.length)return"UNKNOWN";const states=Array.from(new Set(hits.map(x=>x.state)));return states.length===1?String(states[0]):"KONFLIKT";}));el("axisMatrixView").innerHTML="<table><tr><th>Oś</th>"+axes.map(x=>"<th>"+esc(x)+"</th>").join("")+"</tr>"+rows.map((row,i)=>"<tr><th>"+axes[i]+"</th>"+row.map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>").join("")+"</table>";};
 
@@ -325,7 +343,41 @@ el("importData").onclick=async()=>{
 render();
 loadBlueprint();
 
-async function loadBlueprint(){
+async 
+async function loadCorpora(){
+ const status=el("corpusStatus");
+ try{
+  const response=await fetch("./corpus-registry.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  corpusRegistry=await response.json();
+  if(!Array.isArray(corpusRegistry.corpora))throw new Error("Nieprawidłowy rejestr korpusów.");
+  const types=[...new Set(corpusRegistry.corpora.map(c=>c.type))].sort();
+  el("corpusTypeFilter").innerHTML='<option value="">Wszystkie typy</option>'+types.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("");
+  el("nodeCorpora").innerHTML=corpusRegistry.corpora.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.label)+'</option>').join("");
+  status.textContent="Rejestr "+corpusRegistry.schema_version+" · "+corpusRegistry.corpora.length+" niezależnych korpusów · wagi: odroczone.";
+  renderCorpora();
+ }catch(e){status.textContent="Nie udało się załadować rejestru korpusów: "+e.message;}
+}
+function renderCorpora(){
+ if(!corpusRegistry)return;
+ const q=(el("corpusSearch").value||"").toLocaleLowerCase("pl"),type=el("corpusTypeFilter").value,status=el("corpusStatusFilter").value;
+ const rows=corpusRegistry.corpora.filter(c=>(!type||c.type===type)&&(!status||c.status===status)&&[c.label,c.id,c.type,c.description].join(" ").toLocaleLowerCase("pl").includes(q));
+ el("corpusCount").textContent="Widoczne: "+rows.length+" / "+corpusRegistry.corpora.length+" · bez rankingu";
+ el("corpusList").innerHTML=rows.map(c=>'<article class="item"><div class="tag">'+esc(c.type)+' · '+esc(c.status)+'</div><h3>'+esc(c.label)+'</h3><p>'+esc(c.description)+'</p><button data-corpus-detail="'+esc(c.id)+'">Otwórz korpus</button></article>').join("")||'<p class="muted">Brak wyników.</p>';
+}
+el("corpusSearch").addEventListener("input",renderCorpora);
+el("corpusTypeFilter").addEventListener("change",renderCorpora);
+el("corpusStatusFilter").addEventListener("change",renderCorpora);
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-corpus-detail]");if(!b||!corpusRegistry)return;
+ const c=corpusRegistry.corpora.find(x=>x.id===b.dataset.corpusDetail);if(!c)return;
+ const assigned=(db.netuNodes||[]).filter(n=>(n.corpusIds||[]).includes(c.id));
+ const related=corpusRegistry.corpora.filter(x=>(c.related_corpus_ids||[]).includes(x.id));
+ const panel=el("corpusDetail");panel.hidden=false;
+ panel.innerHTML='<div class="tag">KORPUS · '+esc(c.id)+'</div><h3>'+esc(c.label)+'</h3><p>'+esc(c.description)+'</p><p class="muted">Typ: '+esc(c.type)+' · status: '+esc(c.status)+' · waga: nieustalona</p><p>Przypisane węzły NETU: '+assigned.length+'</p>'+ (assigned.length?assigned.map(n=>'<p>• '+esc(n.title)+'</p>').join(""):'<p class="muted">Nie przypisano jeszcze węzłów.</p>')+(related.length?'<hr><p>Powiązane korpusy:</p>'+related.map(x=>'<p>'+esc(x.label)+'</p>').join(""):'')+'<p class="muted">Zbiory źródeł: '+(c.source_ids||[]).length+' · powiązania zapisane: '+(c.related_corpus_ids||[]).length+'</p>';
+ panel.scrollIntoView({behavior:"smooth",block:"start"});
+});
+\nfunction loadBlueprint(){
  const status=el("blueprintStatus");
  try{
   const response=await fetch("./blueprint.json",{cache:"no-store"});
