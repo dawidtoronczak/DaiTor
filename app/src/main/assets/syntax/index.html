@@ -374,7 +374,8 @@ document.addEventListener("click",e=>{
  p.innerHTML='<div class="tag">'+esc(n.epistemic_status)+' · '+esc(n.version)+'</div><h3>'+esc(n.title)+'</h3><p>'+esc(n.definition)+'</p>'+(n.formula?'<p><b>Wzór:</b> '+esc(n.formula)+'</p>':'')+'<p><b>Dziedzina:</b> '+esc(d?d.label:n.domain_ids.join(", "))+'</p><p><b>Założenia:</b> '+esc(n.assumptions.join("; "))+'</p><p><b>Pochodzenie:</b> '+esc(n.provenance.map(x=>x.claim_scope).join("; "))+'</p>';
  p.scrollIntoView({behavior:"smooth",block:"start"});
 });
-\nasync function loadCorpora(){
+
+async function loadCorpora(){
  const status=el("corpusStatus");
  try{
   const response=await fetch("./corpus-registry.json",{cache:"no-store"});
@@ -409,7 +410,8 @@ document.addEventListener("click",e=>{
  panel.innerHTML='<div class="tag">KORPUS · '+esc(c.id)+'</div><h3>'+esc(c.label)+'</h3><p>'+esc(c.description)+'</p><p class="muted">Typ: '+esc(c.type)+' · status: '+esc(c.status)+' · waga: nieustalona</p><p>Przypisane węzły NETU: '+assigned.length+'</p>'+ (assigned.length?assigned.map(n=>'<p>• '+esc(n.title)+'</p>').join(""):'<p class="muted">Nie przypisano jeszcze węzłów.</p>')+(related.length?'<hr><p>Powiązane korpusy:</p>'+related.map(x=>'<p>'+esc(x.label)+'</p>').join(""):'')+'<p class="muted">Zbiory źródeł: '+(c.source_ids||[]).length+' · powiązania zapisane: '+(c.related_corpus_ids||[]).length+'</p>';
  panel.scrollIntoView({behavior:"smooth",block:"start"});
 });
-\nfunction loadBlueprint(){
+
+function loadBlueprint(){
  const status=el("blueprintStatus");
  try{
   const response=await fetch("./blueprint.json",{cache:"no-store"});
