@@ -1,0 +1,702 @@
+{
+  "schema_version": "0.1.0",
+  "dataset_id": "SYNTAX-MATH-SEED-001",
+  "status": "initial_seed_from_project_work",
+  "notice": "To początkowy zestaw definicji i modeli do dalszej walidacji. Nie jest pełnym podręcznikiem ani kompletnym korpusem matematyki.",
+  "provenance_policy": "Wpisy zrekonstruowane z dotychczasowych ustaleń SYNTAX oznaczono jako pochodzące z rozmów projektowych; nie przypisano im fikcyjnych publikacji.",
+  "nodes": [
+    {
+      "id": "NUM-BASE-POSITIONAL",
+      "kind": "concept",
+      "title": "System pozycyjny",
+      "definition": "Zapis liczby jako sumy cyfr pomnożonych przez potęgi podstawy.",
+      "domain_ids": [
+        "MATH-SYS"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "N = Σ a_i b^i; dla ułamków indeksy ujemne.",
+      "assumptions": [
+        "Podstawa b jest całkowita i b≥2; cyfry standardowe 0…b−1."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "NUM-BASE-CONVERSION",
+      "kind": "concept",
+      "title": "Konwersja podstaw systemu",
+      "definition": "Zmiana reprezentacji zapisu przy zachowaniu wartości liczby.",
+      "domain_ids": [
+        "MATH-SYS"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "Wartość liczby nie zależy od podstawy zapisu.",
+      "assumptions": [
+        "Rozdzielić część całkowitą i ułamkową; jawnie określić precyzję."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "ALGORITHM",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "NUM-BALANCED-TERNARY",
+      "kind": "concept",
+      "title": "Ternarny zrównoważony",
+      "definition": "System pozycyjny o podstawie 3 i cyfrach −1,0,+1.",
+      "domain_ids": [
+        "MATH-TERN"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "n = Σ d_i 3^i, d_i∈{−1,0,+1}.",
+      "assumptions": [
+        "Każda liczba całkowita ma jednoznaczny skończony zapis w tej reprezentacji."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "NUM-TERNARY-STATES",
+      "kind": "concept",
+      "title": "Liczba stanów ternarnych",
+      "definition": "Liczba ciągów długości n nad alfabetem trójwartościowym.",
+      "domain_ids": [
+        "MATH-TERN"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "|T^n|=3^n; dla n=3 otrzymujemy 27.",
+      "assumptions": [
+        "Pozycje są niezależne, każda ma dokładnie trzy możliwości."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "PROVED_RESULT",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "NUM-SETS",
+      "kind": "concept",
+      "title": "Zbiory liczbowe",
+      "definition": "Hierarchia zbiorów N, Z, Q, R, C i ich relacje zawierania.",
+      "domain_ids": [
+        "MATH-NUM"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "N⊆Z⊆Q⊆R⊆C.",
+      "assumptions": [
+        "Konwencja czy N zawiera zero musi być zapisana."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "ALG-FUNCTION",
+      "kind": "concept",
+      "title": "Funkcja",
+      "definition": "Przyporządkowanie każdemu elementowi dziedziny dokładnie jednego elementu przeciwdziedziny.",
+      "domain_ids": [
+        "MATH-FOUND"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "f:A→B.",
+      "assumptions": [
+        "Dziedzina, przeciwdziedzina i reguła muszą być jawne."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "ALG-RELATION",
+      "kind": "concept",
+      "title": "Relacja",
+      "definition": "Podzbiór iloczynu kartezjańskiego zbiorów; może być zwrotna, symetryczna, przechodnia.",
+      "domain_ids": [
+        "MATH-FOUND"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "R⊆A×B.",
+      "assumptions": [
+        "Właściwości relacji trzeba testować, nie zakładać."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "LIN-VECTOR",
+      "kind": "concept",
+      "title": "Wektor",
+      "definition": "Element przestrzeni wektorowej; reprezentacja współrzędnościowa zależy od bazy.",
+      "domain_ids": [
+        "MATH-LIN"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "v=(v₁,…,vₙ).",
+      "assumptions": [
+        "Współrzędne zależą od wybranej bazy."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "LIN-NORM-EUCLIDEAN",
+      "kind": "concept",
+      "title": "Norma euklidesowa",
+      "definition": "Długość wektora w standardowej przestrzeni euklidesowej.",
+      "domain_ids": [
+        "MATH-LIN"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "||v||₂=√(Σvᵢ²).",
+      "assumptions": [
+        "Nie każda norma jest normą euklidesową."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "LIN-MATRIX",
+      "kind": "concept",
+      "title": "Macierz",
+      "definition": "Tablica elementów uporządkowana w wiersze i kolumny, reprezentująca m.in. odwzorowanie liniowe.",
+      "domain_ids": [
+        "MATH-LIN"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "A∈F^{m×n}.",
+      "assumptions": [
+        "Operacje zależą od wymiarów i ciała/skalarów."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "LIN-DETERMINANT-2",
+      "kind": "concept",
+      "title": "Wyznacznik macierzy 2×2",
+      "definition": "Skalar opisujący m.in. zmianę zorientowanego pola przez odwzorowanie liniowe.",
+      "domain_ids": [
+        "MATH-LIN"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "det([[a,b],[c,d]])=ad−bc.",
+      "assumptions": [
+        "Macierz musi być kwadratowa."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "LIN-EIGEN",
+      "kind": "concept",
+      "title": "Wartości i wektory własne",
+      "definition": "Wektor niezerowy, którego kierunek zachowuje odwzorowanie liniowe.",
+      "domain_ids": [
+        "MATH-LIN"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "Av=λv, v≠0.",
+      "assumptions": [
+        "Wartości własne zależą od pola skalarów i macierzy."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "COMB-COUNTING",
+      "kind": "concept",
+      "title": "Podstawowe zasady zliczania",
+      "definition": "Reguła sumy, iloczynu, permutacji i kombinacji.",
+      "domain_ids": [
+        "MATH-COMB"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "n!; C(n,k)=n!/(k!(n−k)!).",
+      "assumptions": [
+        "Rozróżnić kolejność i powtórzenia."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "SEQ-FIBONACCI",
+      "kind": "concept",
+      "title": "Ciąg Fibonacciego",
+      "definition": "Ciąg określony rekurencyjnie przez sumę dwóch poprzednich wyrazów.",
+      "domain_ids": [
+        "MATH-SEQ"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "F₀=0,F₁=1,Fₙ=Fₙ₋₁+Fₙ₋₂.",
+      "assumptions": [
+        "Warunki początkowe są częścią definicji."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "SEQ-LUCAS",
+      "kind": "concept",
+      "title": "Ciąg Lucasa",
+      "definition": "Ciąg z rekurencją Fibonacciego i warunkami L₀=2,L₁=1.",
+      "domain_ids": [
+        "MATH-SEQ"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "Lₙ=Lₙ₋₁+Lₙ₋₂.",
+      "assumptions": [
+        "Nie utożsamiać go z ciągiem Fibonacciego."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "CALC-DERIVATIVE",
+      "kind": "concept",
+      "title": "Pochodna",
+      "definition": "Granica ilorazu różnicowego, jeśli istnieje.",
+      "domain_ids": [
+        "MATH-CALC"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "f′(x)=limₕ→₀(f(x+h)−f(x))/h.",
+      "assumptions": [
+        "Istnienie granicy zależy od funkcji i punktu."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "CALC-INTEGRAL",
+      "kind": "concept",
+      "title": "Całka",
+      "definition": "Różne pojęcia całki obejmują m.in. całkę Riemanna i Lebesgue'a.",
+      "domain_ids": [
+        "MATH-CALC"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "∫ₐᵇ f(x)dx.",
+      "assumptions": [
+        "Należy określić rodzaj całki i warunki całkowalności."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "PROB-EXPECTED",
+      "kind": "concept",
+      "title": "Wartość oczekiwana",
+      "definition": "Średnia ważona możliwych wartości zmiennej losowej przez prawdopodobieństwa.",
+      "domain_ids": [
+        "MATH-PROB"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "E[X]=Σₓ xP(X=x) dla rozkładu dyskretnego.",
+      "assumptions": [
+        "Dla zmiennych ciągłych stosuje się całkę; istnienie wymaga warunków całkowalności."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "GEO-OCTAHEDRON",
+      "kind": "concept",
+      "title": "Ośmiościan foremny",
+      "definition": "Bryła platońska z sześcioma wierzchołkami, ośmioma ścianami trójkątnymi i dwunastoma krawędziami.",
+      "domain_ids": [
+        "MATH-GEO"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "Wierzchołki modelu osiowego: ±X, ±Y, ±Z.",
+      "assumptions": [
+        "Przypisanie kierunków geograficznych do osi jest konwencją modelu SYNTAX, nie własnością samej bryły."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "MATH-NETU-6X6",
+      "kind": "concept",
+      "title": "Macierz relacji osi NETU",
+      "definition": "Macierz relacji dla uporządkowanego zestawu sześciu kierunków osiowych.",
+      "domain_ids": [
+        "MATH-SYNTAX"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "A∈{−1,0,+1,UNKNOWN}^{6×6}.",
+      "assumptions": [
+        "UNKNOWN oznacza brak ustalenia; 0 jest jawną neutralnością; konflikty przechowuje się oddzielnie."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    },
+    {
+      "id": "MATH-FOUR-SPACE",
+      "kind": "concept",
+      "title": "Model czterech macierzy 8×8",
+      "definition": "Cztery macierze ternarne są sumowane komórka po komórce do macierzy wynikowej.",
+      "domain_ids": [
+        "MATH-SYNTAX"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": "M₁,…,M₄∈{−1,0,+1}^{8×8}; C=ΣᵢMᵢ; Cᵢⱼ∈{−4,…,+4}.",
+      "assumptions": [
+        "Zachować wszystkie cztery wartości źródłowe; nie rozwijać implementacji przed testem NETU Graph."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "version": "0.1.0",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTAX-PROJECT-DISCUSSIONS-2026",
+          "source_type": "project_conversation",
+          "locator": "Dotychczasowe rozmowy i zatwierdzone specyfikacje projektu SYNTAX",
+          "claim_scope": "Rekonstrukcja ustaleń projektowych; podstawowe definicje matematyczne wymagają dalszego uzupełnienia źródłami."
+        }
+      ],
+      "related_node_ids": [],
+      "tags": [
+        "matematyka",
+        "SYNTAX"
+      ]
+    }
+  ]
+}
