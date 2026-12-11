@@ -142,7 +142,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  <div class="panel"><div class="tag">12 WARSTW</div><div id="blueprintLayers"></div></div>
  <div class="panel"><div class="tag">NETU · 7 PERSPEKTYW</div><div id="blueprintPerspectives"></div></div>
  <div class="panel"><div class="tag">MODEL CZTERECH PRZESTRZENI I CENTRUM</div><p id="blueprintMatrix"></p><div id="blueprintDistribution"></div></div>
- <div class="panel"><div class="tag">KORPUSY CHIŃSKIE</div><div id="blueprintChinese"></div></div>
+ <div class="panel"><div class="tag">OPERATORY NETU CORE 0.2</div><div id="blueprintOperators"></div><p class="muted" id="blueprintContract"></p></div>\n <div class="panel"><div class="tag">KORPUSY CHIŃSKIE</div><div id="blueprintChinese"></div></div>
  <p id="blueprintStatus" class="muted">Ładowanie specyfikacji…</p>
 </section>
 
@@ -261,7 +261,7 @@ async function loadBlueprint(){
   el("blueprintPerspectives").innerHTML=b.perspectives.map(x=>'<span class="tag">'+esc(x.id)+'</span> '+esc(x.label)).join("<hr>");
   el("blueprintMatrix").textContent=b.four_space_model.center+" · rozmiar 8×8 · wartości wejściowe: −1, 0, +1 · wynik komórki: −4…+4. Zachowanie czterech wartości źródłowych jest wymagane.";
   el("blueprintDistribution").innerHTML="<table><tr><th>Suma</th><th>Liczba konfiguracji</th></tr>"+Object.entries(b.four_space_model.sum_distribution).map(([k,v])=>"<tr><td>"+esc(k)+"</td><td>"+esc(v)+"</td></tr>").join("")+"</table>";
-  el("blueprintChinese").innerHTML=b.chinese_corpora.map(x=>card(x.label,x.facts.join(" · "),"ODRĘBNY KORPUS")).join("");
+  el("blueprintChinese").innerHTML=b.chinese_corpora.map(x=>card(x.label,x.facts.join(" · "),"ODRĘBNY KORPUS")).join("");\n  el("blueprintOperators").innerHTML=Object.entries(b.netu.operators).map(([k,x])=>card(k+" · "+x.name,x.definition,"OPERATOR NETU")).join("");\n  el("blueprintContract").textContent="Kontrakt: "+b.netu.operator_contract.input+" → "+b.netu.operator_contract.output;
   status.textContent="Specyfikacja "+b.schema_version+" załadowana. Status: "+b.status+".";
  }catch(e){status.textContent="Nie udało się załadować blueprint.json: "+e.message;}
 }
