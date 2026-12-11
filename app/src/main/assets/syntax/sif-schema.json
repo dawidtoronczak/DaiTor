@@ -1,0 +1,102 @@
+{
+  "schema_version": "0.1.0",
+  "id": "SYNTAX-SIF-CONTRACT",
+  "status": "proposed_contract",
+  "purpose": "Typed intermediate representation between intent, logic, mathematics, representation and implementation.",
+  "object": {
+    "required": [
+      "sif_version",
+      "id",
+      "title",
+      "intent",
+      "inputs",
+      "variables",
+      "rules",
+      "relations",
+      "operations",
+      "outputs",
+      "tests",
+      "status",
+      "metadata"
+    ],
+    "fields": {
+      "sif_version": "semantic version of SIF contract",
+      "id": "stable SIF object identifier",
+      "title": "human-readable title",
+      "intent": {
+        "description": "string; original intent is preserved",
+        "objective": "string|null"
+      },
+      "inputs": "typed input declarations with id, type, domain, unit and required flag",
+      "variables": "typed variables with id, type, domain, unit and constraints",
+      "rules": "explicit premises, constraints or transformation rules; each has id, expression, scope and provenance",
+      "relations": "typed relation references; relation type and epistemic status required",
+      "operations": "ordered operations with id, operator, input_refs, parameters and expected_output",
+      "outputs": "typed output declarations with id, type, description and acceptance criteria",
+      "tests": "test cases with id, kind, input, expected, tolerance and status",
+      "status": "CAPTURED|ANALYZING|FORMALIZED|DESIGNED|GENERATED|EXECUTING|VERIFYING|MANIFESTED|BLOCKED|FAILED",
+      "metadata": "created_at, updated_at, version, provenance, assumptions, namespaces, validation_policy"
+    }
+  },
+  "types": [
+    "Boolean",
+    "Integer",
+    "BigInteger",
+    "Rational",
+    "Decimal",
+    "Complex",
+    "String",
+    "UnicodeCodePoint",
+    "GraphemeCluster",
+    "SymbolID",
+    "Vector",
+    "Matrix",
+    "Tensor",
+    "Function",
+    "Set",
+    "Graph",
+    "Geometry",
+    "Timestamp",
+    "Reference",
+    "Unknown"
+  ],
+  "namespaces": [
+    "sif.core",
+    "sif.logic",
+    "sif.mathematics",
+    "sif.geometry",
+    "sif.physics",
+    "sif.symbols",
+    "sif.knowledge",
+    "sif.technology"
+  ],
+  "lifecycle": {
+    "ordered": [
+      "CAPTURED",
+      "ANALYZING",
+      "FORMALIZED",
+      "DESIGNED",
+      "GENERATED",
+      "EXECUTING",
+      "VERIFYING",
+      "MANIFESTED"
+    ],
+    "exceptional": [
+      "BLOCKED",
+      "FAILED"
+    ],
+    "manifested_requires": "all required validation tests pass and provenance is present"
+  },
+  "operator_contract": "OPERATOR(input, parameters, rules, context) -> RESULT(output, metadata, validation, provenance, errors)",
+  "rules": [
+    "Original intent must be preserved separately from formalized interpretation.",
+    "Every variable declares a type; domain and unit are explicit where applicable.",
+    "Operations declare inputs and outputs; no implicit coercion between unrelated types.",
+    "UNKNOWN is not zero, false or neutral.",
+    "Analogy does not imply equivalence, origin or causation.",
+    "No MANIFESTED status without passing required validation.",
+    "Every transformation records version, provenance and validation.",
+    "Conflicting versions are retained; never silently overwritten.",
+    "Extensions use declared namespaces and do not alter sif.core semantics."
+  ]
+}
