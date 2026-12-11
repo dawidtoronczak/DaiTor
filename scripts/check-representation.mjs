@@ -1,0 +1,17 @@
+import fs from "node:fs";
+import path from "node:path";
+const root = path.resolve("app/src/main/assets/syntax");
+const read = name => JSON.parse(fs.readFileSync(path.join(root, name), "utf8"));
+const sif = read("sif-schema.json");
+const rep = read("representation-schema.json");
+const requiredSif = ["sif_version","id","title","intent","inputs","variables","rules","relations","operations","outputs","tests","status","metadata"];
+const requiredRep = ["id","representation_type","canonical_identity","status","version","provenance"];
+for (const key of requiredSif) if (!sif.object.required.includes(key)) throw new Error("SIF missing required field: "+key);
+for (const key of requiredRep) if (!rep.entities.RepresentationRecord.required.includes(key)) throw new Error("Representation missing required field: "+key);
+if (rep.s6.bit_width !== 6 || rep.s6.capacity !== 64 || rep.s6.values !== "0..63") throw new Error("S6 contract must remain exactly 6-bit / 64 values");
+if (rep.u64.partition_status !== "NOT_ADOPTED") throw new Error("Unvalidated U64 partition must not be adopted");
+if (rep.rzad.status !== "UNRESOLVED" || rep.rzad.definition !== null) throw new Error("Rząd must remain unresolved");
+const rules = rep.rules.join(" ");
+for (const phrase of ["S6 and U64 are separate","Never assign numeric values","grapheme may contain multiple"]) if (!rules.includes(phrase)) throw new Error("Representation separation rule missing: "+phrase);
+if (!sif.lifecycle.manifested_requires.includes("passing")) throw new Error("MANIFESTED must require validation");
+console.log("Representation Bridge contracts validated: SIF, Unicode, SymbolID, S6, U64 and unresolved Rząd.");
