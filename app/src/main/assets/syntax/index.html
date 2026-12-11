@@ -25,6 +25,17 @@ small,.muted{color:var(--muted)}.tag{color:var(--accent);font-size:12px;letter-s
 .item p{white-space:pre-wrap;overflow-wrap:anywhere}.item button{margin:4px 4px 0 0}
 hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 #atlasViews button.active{background:#17665f;border-color:#318e82}#atlasResults table{font-size:13px}#atlasResults th{color:var(--muted);padding:8px}#atlasDetail pre{overflow:auto}footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+
+.module-nav{display:flex;gap:7px;overflow:auto;padding:8px 12px 12px;background:#121a26;border-bottom:1px solid var(--line);min-height:48px}
+.module-nav button{white-space:nowrap;padding:8px 11px;font-size:13px}
+.workspace-note{border:1px solid var(--line);background:#141d2a;border-radius:12px;padding:12px;margin:10px 0;color:var(--muted)}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.home-tile strong{display:block;font-size:25px;color:var(--accent);margin-bottom:4px}
+.home-tile span{color:var(--muted);font-size:13px}
+@media(min-width:700px){.home-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:420px){header{padding:16px 14px}h1{font-size:22px}main{padding:12px}.home-tile{padding:11px}}
+
 </style>
 </head>
 <body>
@@ -32,24 +43,36 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  <h1>SYNTAX <span style="color:var(--accent)">LIVE</span></h1>
  <p>Środowisko przekształcania idei w modele i projekty.</p>
 </header>
-<nav id="nav">
- <button class="active" data-tab="mind">MIND</button>
- <button data-tab="projects">PROJECTS</button>
- <button data-tab="cores">CORE ATLAS</button>
- <button data-tab="netu">NETU</button>
- <button data-tab="human">HUMAN</button>
- <button data-tab="math">MATH</button>
- <button data-tab="representation">REPRESENTATION</button>
- <button data-tab="translation">TRANSLATION</button>
- <button data-tab="lab">FUNCTION LAB</button>
- <button data-tab="blueprint">BLUEPRINT</button>
- <button data-tab="atlas">KNOWLEDGE</button>
- <button data-tab="corpora">CORPORA</button>
- <button data-tab="cosmo">COSMO</button>
- <button data-tab="ai">AI CORE</button>
- <button data-tab="backup">BACKUP</button>
+<nav id="nav" aria-label="Główne przestrzenie">
+ <button class="active" data-workspace="home">HOME</button>
+ <button data-workspace="mind">MIND</button>
+ <button data-workspace="knowledge">KNOWLEDGE</button>
+ <button data-workspace="workbench">WORKBENCH</button>
+ <button data-workspace="models">MODELS</button>
+ <button data-workspace="projects">PROJECTS</button>
+ <button data-workspace="history">HISTORY</button>
+ <button data-workspace="settings">SETTINGS</button>
 </nav>
+<div id="moduleNav" aria-label="Moduły przestrzeni" class="module-nav"></div>
 <main>
+<section id="home" class="active">
+ <h2>HOME — centrum SYNTAX</h2>
+ <p class="muted">Punkt wejścia do środowiska. Dane i moduły pozostają lokalne; połączenie z modelem AI nie jest aktywne.</p>
+ <div class="home-grid">
+  <div class="home-tile"><strong id="homeIdeas">0</strong><span>Idee zapisane</span></div>
+  <div class="home-tile"><strong id="homeProjects">0</strong><span>Projekty</span></div>
+  <div class="home-tile"><strong id="homeNodes">0</strong><span>Węzły NETU</span></div>
+  <div class="home-tile"><strong id="homeSymbols">0</strong><span>Reprezentacje</span></div>
+ </div>
+ <div class="panel"><div class="tag">SZYBKI START</div><h3>Od idei do sprawdzalnego wyniku</h3><p>Przechwyć ideę w MIND, uporządkuj źródła w KNOWLEDGE, sformalizuj i wykonaj operację w WORKBENCH, a następnie zapisz model lub projekt.</p><button class="primary" data-open-workspace="mind">Otwórz MIND</button> <button data-open-workspace="workbench">Otwórz WORKBENCH</button></div>
+ <div class="workspace-note">Stan techniczny: lokalny zapis oparty na localStorage. Room/SQLite, historia zdarzeń i synchronizacja nie są jeszcze wdrożone.</div>
+</section>
+<section id="history">
+ <h2>HISTORY — historia zmian</h2>
+ <div class="workspace-note"><b>Etap wdrożenia 0.1:</b> pełna historia zdarzeń i wersjonowanie rekordów nie są jeszcze dostępne. Obecny zapis przechowuje aktualny stan danych lokalnych, a nie dziennik każdej zmiany.</div>
+ <div class="panel"><div class="tag">CO BĘDZIE REJESTROWANE</div><ul><li>utworzenie i modyfikacja obiektu</li><li>wersje oraz relacje między wersjami</li><li>żądanie operatora, wynik i walidacja</li><li>pochodzenie danych i decyzje zatwierdzające</li></ul></div>
+</section>
+
 <section id="mind" class="active">
  <h2>MIND — przestrzeń idei</h2>
  <div class="panel">
@@ -310,7 +333,8 @@ try{
   }catch(e){rawRecovery=raw;}
  }
 }catch(e){rawRecovery=null;}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){alert("Nie udało się zapisać danych. Wyeksportuj kopię zapasową.");}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){alert("Nie udało się zapisać danych. Wyeksportuj kopię zapasową.");}updateHome();}
+function updateHome(){if(!db)return;const counts={homeIdeas:(db.ideas||[]).length,homeProjects:(db.projects||[]).length,homeNodes:(db.netuNodes||[]).length,homeSymbols:(db.representations||[]).length};for(const [k,v] of Object.entries(counts)){const node=document.getElementById(k);if(node)node.textContent=String(v);}}
 function el(id){return document.getElementById(id)}
 function val(id){return el(id).value.trim()}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -359,11 +383,30 @@ function addRecord(key,title,description,extra={}){
  if(!title){alert("Wpisz tytuł.");return;}
  db[key].unshift({id:id(),title,description,...extra,createdAt:new Date().toISOString()});save();render();
 }
-el("nav").addEventListener("click",e=>{
- const b=e.target.closest("button[data-tab]");if(!b)return;
- document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));
- document.querySelectorAll("main section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));
-});
+const WORKSPACES={
+ home:[["mind","MIND"]],
+ mind:[["human","HUMAN"],["cores","CORE ATLAS"]],
+ knowledge:[["atlas","ATLAS"],["corpora","CORPORA"],["representation","REPRESENTATION"],["translation","TRANSLATION"]],
+ workbench:[["lab","FUNCTION LAB"],["math","MATH"]],
+ models:[["netu","NETU"],["blueprint","BLUEPRINT"],["cosmo","COSMO"]],
+ projects:[["projects","PROJECTS"]],
+ history:[["history","HISTORY"]],
+ settings:[["ai","AI CORE"],["backup","BACKUP"]]
+};
+function showModule(tab){
+ document.querySelectorAll("main section").forEach(x=>x.classList.toggle("active",x.id===tab));
+ document.querySelectorAll("#moduleNav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));
+}
+function showWorkspace(name){
+ const modules=WORKSPACES[name]||WORKSPACES.home;
+ document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x.dataset.workspace===name));
+ el("moduleNav").innerHTML=modules.map(([id,label])=>'<button data-tab="'+id+'">'+label+'</button>').join("");
+ showModule(modules[0][0]);
+}
+el("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-workspace]");if(b)showWorkspace(b.dataset.workspace);});
+el("moduleNav").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(b)showModule(b.dataset.tab);});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-open-workspace]");if(b)showWorkspace(b.dataset.openWorkspace);});
+
 el("aiNewConversation").onclick=()=>{const c={id:id(),title:"Nowa rozmowa",createdAt:new Date().toISOString()};db.aiConversations.unshift(c);save();renderAI();el("aiConversationSelect").value=c.id;renderAI();};
 el("aiConversationSelect").onchange=renderAI;
 el("aiRenameConversation").onclick=()=>{const c=db.aiConversations.find(x=>x.id===el("aiConversationSelect").value);if(c&&val("aiConversationTitle")){c.title=val("aiConversationTitle");save();renderAI();}};
@@ -429,6 +472,8 @@ el("importData").onclick=async()=>{
  }catch(e){el("backupStatus").textContent="Błąd importu: "+e.message;}
 };
 render();
+updateHome();
+showWorkspace("home");
 loadBlueprint();
 loadMathLibrary();
 
