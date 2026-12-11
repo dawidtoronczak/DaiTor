@@ -411,7 +411,7 @@ document.addEventListener("click",e=>{
  panel.scrollIntoView({behavior:"smooth",block:"start"});
 });
 
-function loadBlueprint(){
+async function loadBlueprint(){
  const status=el("blueprintStatus");
  try{
   const response=await fetch("./blueprint.json",{cache:"no-store"});
