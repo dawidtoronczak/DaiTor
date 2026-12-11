@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.0",
+  "blueprint": "SYNTAX Blueprint 1.0",
+  "status": "reconstructed_working_specification",
+  "language": "pl",
+  "epistemic_statuses": [
+    "FACT",
+    "MATHEMATICAL_DEFINITION",
+    "SCIENTIFIC_MODEL",
+    "HISTORICAL_DESCRIPTION",
+    "TRADITIONAL_CLAIM",
+    "HYPOTHESIS",
+    "INTERPRETATION",
+    "ANALOGY",
+    "UNVERIFIED",
+    "UNRECOVERED"
+  ],
+  "layers": [
+    {
+      "id": "L01",
+      "name": "Opisowa i językowa",
+      "scope": "Słowa, pojęcia, nazwy, definicje, etymologie, symbole, relacje semantyczne.",
+      "status": "recovered_from_prior_conversation"
+    },
+    {
+      "id": "L02",
+      "name": "Symboliczna i historyczna",
+      "scope": "Hebrajski, grecki, arabski, łacina; gematria, izosefia, abżad; tradycje i źródła.",
+      "status": "recovered_from_prior_conversation"
+    },
+    {
+      "id": "L03",
+      "name": "Matematyczna",
+      "scope": "Liczby, systemy pozycyjne, binarność, ternarność, algebra, analiza, teoria liczb.",
+      "status": "recovered_from_prior_conversation"
+    },
+    {
+      "id": "L04",
+      "name": "Geometria i topologia",
+      "scope": "Osie, ośmiościan, sześcian, kuboktaedr, pentagram, hipersześciany, helisy, spirale.",
+      "status": "recovered_from_prior_conversation"
+    },
+    {
+      "id": "L05",
+      "name": "Relacyjna",
+      "scope": "Węzły, macierze, grafy, symetrie, operatory, centrum relacyjne, przejścia między stanami.",
+      "status": "recovered_from_prior_conversation"
+    },
+    {
+      "id": "L06",
+      "name": "Fundamentalnych pól",
+      "scope": "Kwarki, leptony, gluony, fotony, bozony, pole Higgsa, Model Standardowy.",
+      "status": "recovered_from_prior_conversation"
+    },
+    {
+      "id": "L07",
+      "name": "Budowy materii",
+      "scope": "Hadrony, nukleony, jądra, izotopy, atomy, orbitale, cząsteczki, wiązania.",
+      "status": "recovered_from_prior_conversation"
+    },
+    {
+      "id": "L08",
+      "name": "Energetyczna i termodynamiczna",
+      "scope": "Energia, praca, ciepło, entropia, przemiany i bilanse.",
+      "status": "recovered_from_prior_conversation"
+    },
+    {
+      "id": "L09",
+      "name": "Elektromagnetyczna i materiałowa",
+      "scope": "Ładunek, pola i fale elektromagnetyczne, przewodnictwo, właściwości materiałów.",
+      "status": "recovered_from_prior_conversation"
+    },
+    {
+      "id": "L10",
+      "name": "Biologiczna",
+      "scope": "Życie, komórki, organizmy, procesy i systemy biologiczne.",
+      "status": "recovered_from_prior_conversation"
+    },
+    {
+      "id": "L11",
+      "name": "Planetarna i kosmiczna",
+      "scope": "Ziemia, układy planetarne, gwiazdy, galaktyki i kosmologia.",
+      "status": "recovered_from_prior_conversation"
+    },
+    {
+      "id": "L12",
+      "name": "Integracyjna i aplikacyjna",
+      "scope": "Łączenie warstw w modele, narzędzia, eksperymenty, projekty i zastosowania.",
+      "status": "recovered_from_prior_conversation"
+    }
+  ],
+  "perspectives": [
+    {
+      "id": "PHYSICAL",
+      "label": "Fizyczna"
+    },
+    {
+      "id": "LOGICAL",
+      "label": "Logiczna"
+    },
+    {
+      "id": "MENTAL",
+      "label": "Mentalna / poznawcza"
+    },
+    {
+      "id": "PSYCHIC",
+      "label": "Psychiczna"
+    },
+    {
+      "id": "SYMBOLIC",
+      "label": "Symboliczna"
+    },
+    {
+      "id": "SPIRITUAL",
+      "label": "Duchowa"
+    },
+    {
+      "id": "META",
+      "label": "Metapoziom"
+    }
+  ],
+  "mind": {
+    "role": "pierwotny spójnik operacyjny",
+    "human_relation": [
+      "JA–MY",
+      "JA–TY–MY"
+    ],
+    "assistant_proposal": {
+      "formula": "L7×S3×O7=147",
+      "scales": [
+        "MICRO",
+        "MESO",
+        "MACRO"
+      ],
+      "operations": [
+        "PERCEIVE",
+        "REMEMBER",
+        "INTERPRET",
+        "RELATE",
+        "INTEGRATE",
+        "INTEND",
+        "ACT",
+        "REFLECT"
+      ],
+      "status": "assistant_proposal_not_confirmed_as_user_final"
+    }
+  },
+  "relations": {
+    "primary": [
+      "STR",
+      "GEO",
+      "MAT",
+      "PHY",
+      "SEM"
+    ],
+    "extended": [
+      "HIS",
+      "CAU",
+      "ANA",
+      "TRN"
+    ],
+    "working_expansions": {
+      "STR": "strukturalna",
+      "GEO": "geometryczna",
+      "MAT": "matematyczna",
+      "PHY": "fizyczna",
+      "SEM": "semantyczna",
+      "HIS": "historyczna",
+      "CAU": "przyczynowa",
+      "ANA": "analityczna",
+      "TRN": "transformacyjna"
+    },
+    "expansions_status": "working_definitions_to_confirm"
+  },
+  "netu": {
+    "state_set": [
+      -1,
+      0,
+      1
+    ],
+    "axes": {
+      "X": [
+        "wschód",
+        "zachód"
+      ],
+      "Y": [
+        "północ",
+        "południe"
+      ],
+      "Z": [
+        "góra",
+        "dół"
+      ]
+    },
+    "matrix": {
+      "symbol": "A",
+      "shape": [
+        6,
+        6
+      ],
+      "entries": [
+        -1,
+        0,
+        1
+      ]
+    },
+    "transform": "y = A x",
+    "operators": {
+      "U": "UNRECOVERED",
+      "S": "UNRECOVERED",
+      "T": "UNRECOVERED",
+      "C": "UNRECOVERED",
+      "P": "UNRECOVERED"
+    },
+    "unresolved": [
+      "pierwotna kolejność indeksów",
+      "reguła normalizacji wyniku y=Ax"
+    ]
+  },
+  "four_space_model": {
+    "source_matrices": [
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+    ],
+    "shape": [
+      8,
+      8
+    ],
+    "cell_values": [
+      -1,
+      0,
+      1
+    ],
+    "center": "C = M1 + M2 + M3 + M4",
+    "center_cell_values": [
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sum_distribution": {
+      "0": 19,
+      "1": 16,
+      "2": 10,
+      "3": 4,
+      "4": 1,
+      "-4": 1,
+      "-3": 4,
+      "-2": 10,
+      "-1": 16
+    },
+    "total_source_combinations_per_cell": 81,
+    "preserve_source_values": true,
+    "unresolved": [
+      "definicje modeli A/B/C",
+      "dokładne mapowanie do 2^8 i 2^9"
+    ]
+  },
+  "binary_spaces": {
+    "states_2_8": 256,
+    "states_2_9": 512,
+    "relation_to_nine_center_levels": "not_equivalent_without_explicit_encoding"
+  },
+  "chinese_corpora": [
+    {
+      "id": "YIJING",
+      "label": "I Ching / Yi Jing",
+      "facts": [
+        "64 heksagramy",
+        "6 linii",
+        "8 trygramów",
+        "2^6=64",
+        "2^3=8"
+      ],
+      "mapping_to_syntax": "UNRECOVERED"
+    },
+    {
+      "id": "LUOSHU",
+      "label": "Luoshu",
+      "facts": [
+        "kwadrat 3×3",
+        "liczby 1–9",
+        "5 w centrum",
+        "suma magiczna 15"
+      ],
+      "mapping_to_syntax": "UNRECOVERED"
+    },
+    {
+      "id": "WUXING",
+      "label": "Wu Xing",
+      "facts": [
+        "drewno",
+        "ogień",
+        "ziemia",
+        "metal",
+        "woda",
+        "cykle generowania i kontrolowania"
+      ],
+      "mapping_to_syntax": "UNRECOVERED"
+    }
+  ],
+  "corpora": [
+    "język",
+    "pismo",
+    "liczby",
+    "tradycje"
+  ],
+  "scripts": [
+    "hebrajski",
+    "aramejski",
+    "grecki",
+    "arabski_abjad",
+    "łaciński",
+    "polska_ortografia_i_fonetyka"
+  ],
+  "geometry_sequence": [
+    "ośmiościan",
+    "sześcian",
+    "kuboktaedr",
+    "bryły platońskie i archimedesowe",
+    "sferoida Ziemi",
+    "lokalne okręgi/horyzonty",
+    "spirale później"
+  ],
+  "chaldean_order": [
+    "Saturn",
+    "Jowisz",
+    "Mars",
+    "Słońce",
+    "Wenus",
+    "Merkury",
+    "Księżyc"
+  ],
+  "epistemic_rule": "Każdy rekord i relacja muszą przechowywać źródło, pochodzenie, wersję i status poznawczy."
+}
