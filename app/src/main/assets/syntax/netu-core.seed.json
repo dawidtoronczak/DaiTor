@@ -1,0 +1,143 @@
+{
+  "schema_version": "0.1",
+  "model_id": "netu-core-0.2-axis-relations",
+  "title": "NETU Core 0.2 — macierz relacji osi ośmiościanu",
+  "axes": [
+    {
+      "id": "+X",
+      "label": "Wschód",
+      "opposite": "-X"
+    },
+    {
+      "id": "-X",
+      "label": "Zachód",
+      "opposite": "+X"
+    },
+    {
+      "id": "+Y",
+      "label": "Północ",
+      "opposite": "-Y"
+    },
+    {
+      "id": "-Y",
+      "label": "Południe",
+      "opposite": "+Y"
+    },
+    {
+      "id": "+Z",
+      "label": "Góra",
+      "opposite": "-Z"
+    },
+    {
+      "id": "-Z",
+      "label": "Dół",
+      "opposite": "+Z"
+    }
+  ],
+  "state_domain": [
+    -1,
+    0,
+    1,
+    "UNKNOWN"
+  ],
+  "semantics": {
+    "0": "jawna neutralność lub brak rozstrzygnięcia",
+    "1": "zgodność",
+    "-1": "przeciwieństwo lub konflikt",
+    "UNKNOWN": "brak danych lub brak rozstrzygnięcia"
+  },
+  "matrix": [
+    [
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0
+    ]
+  ],
+  "matrix_note": "Przykład modelowy: tylko pary osi przeciwnych mają -1, pozostałe wpisy 0 przy założeniu jawnej neutralności. Nie jest to automatycznie macierz empirycznych relacji.",
+  "projection": {
+    "input_order": [
+      "+X",
+      "-X",
+      "+Y",
+      "-Y",
+      "+Z",
+      "-Z"
+    ],
+    "output_order": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "matrix": [
+      [
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        -1
+      ]
+    ],
+    "formula": "y = P x",
+    "information_loss": "Zachowane są różnice par przeciwnych; osobne wartości składowych par są tracone. Zachowuj wektor wejściowy."
+  }
+}
