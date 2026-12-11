@@ -1,0 +1,166 @@
+{
+  "schema_version": "0.1",
+  "status": "proposed_navigation_seed",
+  "note": "Navigation proposal based on recovered SYNTAX Blueprint 1.0; does not replace the 12 content layers or 7 NETU perspectives. Catalogues are not complete corpora.",
+  "catalogues": [
+    {
+      "id": "CAT-LANG",
+      "code": "LANGUAGES_SEMIOTICS",
+      "label": "Języki i semiotyka",
+      "children": [
+        "language_families",
+        "writing_systems",
+        "phonetics_transliteration",
+        "lexicons_etymologies",
+        "letter_number_systems"
+      ]
+    },
+    {
+      "id": "CAT-SYMBOL",
+      "code": "SYMBOLIC_HISTORY",
+      "label": "Systemy symboliczne i historia idei",
+      "children": [
+        "qabalah_sefirotic",
+        "hermetic_qabalah_variants",
+        "golden_dawn_thoth_mathers_kircher_crowley",
+        "chaldean_order",
+        "egyptian_hermetic_alexandrian_ptolemaic",
+        "late_antique_and_ancient_corpora",
+        "comparative_religious_traditions"
+      ]
+    },
+    {
+      "id": "CAT-MATH",
+      "code": "MATHEMATICS_COMPUTATION",
+      "label": "Matematyka i obliczenia",
+      "children": [
+        "number_systems",
+        "balanced_ternary_state_spaces",
+        "arithmetic_algebra_analysis_number_theory",
+        "vectors_matrices_operators",
+        "constants_sequences_series",
+        "coding_finite_fields_cryptography_information"
+      ]
+    },
+    {
+      "id": "CAT-GEO",
+      "code": "GEOMETRY_TOPOLOGY",
+      "label": "Geometria i topologia",
+      "children": [
+        "dimensions_coordinates_axes",
+        "polyhedra",
+        "symmetry_duality_projection",
+        "graph_network_topology",
+        "earth_spheroid_geospatial",
+        "local_horizons_concentric_reference",
+        "spirals_deferred"
+      ]
+    },
+    {
+      "id": "CAT-PHYS",
+      "code": "PHYSICAL_SCIENCES",
+      "label": "Nauki fizyczne",
+      "children": [
+        "fundamental_fields_particles",
+        "matter_atomic_structure",
+        "energy_thermodynamics",
+        "electromagnetism_materials"
+      ]
+    },
+    {
+      "id": "CAT-LIFE",
+      "code": "LIFE_SCIENCES",
+      "label": "Nauki o życiu",
+      "children": [
+        "biology_cells_organisms_systems"
+      ]
+    },
+    {
+      "id": "CAT-COSMO",
+      "code": "EARTH_PLANETARY_COSMOLOGY",
+      "label": "Ziemia, nauki planetarne i kosmologia",
+      "children": [
+        "earth_geodesy",
+        "solar_system_celestial_mechanics",
+        "stars_galaxies_cosmological_models"
+      ]
+    },
+    {
+      "id": "CAT-CHINA",
+      "code": "CHINESE_CLASSICAL_SYSTEMS",
+      "label": "Chińskie systemy klasyczne",
+      "children": [
+        "yijing",
+        "luoshu",
+        "wuxing",
+        "yinyang",
+        "commentaries_variants"
+      ],
+      "constraints": [
+        "Keep I Ching, Luoshu and Wu Xing as separate corpora.",
+        "Do not infer mappings to SYNTAX matrices without explicit mapping rules."
+      ]
+    },
+    {
+      "id": "CAT-SYNTH",
+      "code": "MODELS_COMPARISONS_SYNTHESIS",
+      "label": "Modele, porównania i synteza",
+      "children": [
+        "four_space_m1_m4_center",
+        "model_abc_unrecovered",
+        "comparative_matrices",
+        "cross_corpus_correspondences",
+        "validated_and_unvalidated_synthesis"
+      ]
+    },
+    {
+      "id": "CAT-ENG",
+      "code": "SYNTAX_ENGINEERING_PROJECTS",
+      "label": "Inżynieria SYNTAX i projekty",
+      "children": [
+        "syntax_kernel_mobile",
+        "ai_core",
+        "data_model_import_export_sync",
+        "experiments_prototypes_projects_tasks"
+      ]
+    }
+  ],
+  "topology_types": [
+    "TREE",
+    "POLYTREE",
+    "DIRECTED_GRAPH",
+    "UNDIRECTED_GRAPH",
+    "MULTIGRAPH",
+    "BIPARTITE_GRAPH",
+    "MATRIX_RELATION",
+    "LATTICE_PARTIAL_ORDER",
+    "NETWORK",
+    "GEOMETRIC_COMPLEX",
+    "POLYHEDRAL_DUAL_GRAPH",
+    "HYPERGRAPH",
+    "TEMPORAL_GRAPH",
+    "FLOW_PIPELINE",
+    "MULTILAYER_NETWORK"
+  ],
+  "epistemic_statuses": [
+    "FACT",
+    "MATHEMATICAL_DEFINITION",
+    "SCIENTIFIC_MODEL",
+    "HISTORICAL_DESCRIPTION",
+    "TRADITIONAL_CLAIM",
+    "HYPOTHESIS",
+    "INTERPRETATION",
+    "ANALOGY",
+    "UNVERIFIED"
+  ],
+  "rules": {
+    "single_node_multiple_catalog_placements": true,
+    "catalog_membership_does_not_imply_relation": true,
+    "graph_edges_cross_catalogs_and_layers": true,
+    "unknown_is_not_zero": true,
+    "ai_proposals_require_user_review": true,
+    "preserve_provenance_and_revision_history": true,
+    "preserve_12_blueprint_layers": true,
+    "preserve_7_netu_perspectives": true
+  }
+}
