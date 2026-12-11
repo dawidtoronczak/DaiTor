@@ -3,7 +3,7 @@ import vm from "node:vm";
 
 const file = "app/src/main/assets/syntax/index.html";
 const html = fs.readFileSync(file, "utf8");
-const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\\S]*?)<\\/script>/gi)];
 if (!scripts.length) throw new Error("Nie znaleziono skryptu inline.");
 for (let i = 0; i < scripts.length; i++) {
   new vm.Script(scripts[i][1], { filename: file + "#script-" + (i + 1) });
