@@ -38,7 +38,8 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  <button data-tab="cores">CORE ATLAS</button>
  <button data-tab="netu">NETU</button>
  <button data-tab="human">HUMAN</button>
- <button data-tab="math">MATH</button>\n <button data-tab="atlas">KNOWLEDGE</button>
+ <button data-tab="math">MATH</button>\n <button data-tab="blueprint">BLUEPRINT</button>
+ <button data-tab="atlas">KNOWLEDGE</button>
  <button data-tab="cosmo">COSMO</button>
  <button data-tab="backup">BACKUP</button>
 </nav>
@@ -132,6 +133,17 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
   <button class="primary" id="addCosmo">Zapisz model</button>
  </div>
  <div id="cosmoList"></div>
+</section>
+
+
+<section id="blueprint">
+ <h2>SYNTAX BLUEPRINT 1.0</h2>
+ <p class="muted">Architektura wiedzy: warstwy, perspektywy analizy i modele relacyjne. Dane są ładowane z wersjonowanego pliku blueprint.json.</p>
+ <div class="panel"><div class="tag">12 WARSTW</div><div id="blueprintLayers"></div></div>
+ <div class="panel"><div class="tag">NETU · 7 PERSPEKTYW</div><div id="blueprintPerspectives"></div></div>
+ <div class="panel"><div class="tag">MODEL CZTERECH PRZESTRZENI I CENTRUM</div><p id="blueprintMatrix"></p><div id="blueprintDistribution"></div></div>
+ <div class="panel"><div class="tag">KORPUSY CHIŃSKIE</div><div id="blueprintChinese"></div></div>
+ <p id="blueprintStatus" class="muted">Ładowanie specyfikacji…</p>
 </section>
 
 <section id="atlas">
@@ -237,6 +249,23 @@ el("importData").onclick=async()=>{
  }catch(e){el("backupStatus").textContent="Błąd importu: "+e.message;}
 };
 render();
+loadBlueprint();
+
+async function loadBlueprint(){
+ const status=el("blueprintStatus");
+ try{
+  const response=await fetch("./blueprint.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const b=await response.json();
+  el("blueprintLayers").innerHTML=b.layers.map(x=>card(x.id+" · "+x.name,x.scope,"WARSTWA")).join("");
+  el("blueprintPerspectives").innerHTML=b.perspectives.map(x=>'<span class="tag">'+esc(x.id)+'</span> '+esc(x.label)).join("<hr>");
+  el("blueprintMatrix").textContent=b.four_space_model.center+" · rozmiar 8×8 · wartości wejściowe: −1, 0, +1 · wynik komórki: −4…+4. Zachowanie czterech wartości źródłowych jest wymagane.";
+  el("blueprintDistribution").innerHTML="<table><tr><th>Suma</th><th>Liczba konfiguracji</th></tr>"+Object.entries(b.four_space_model.sum_distribution).map(([k,v])=>"<tr><td>"+esc(k)+"</td><td>"+esc(v)+"</td></tr>").join("")+"</table>";
+  el("blueprintChinese").innerHTML=b.chinese_corpora.map(x=>card(x.label,x.facts.join(" · "),"ODRĘBNY KORPUS")).join("");
+  status.textContent="Specyfikacja "+b.schema_version+" załadowana. Status: "+b.status+".";
+ }catch(e){status.textContent="Nie udało się załadować blueprint.json: "+e.message;}
+}
+
 </script>
 </body>
 </html>
