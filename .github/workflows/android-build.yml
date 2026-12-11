@@ -38,6 +38,8 @@ jobs:
         run: node scripts/test-discrete-core.mjs
       - name: Test semantic function engine
         run: node scripts/test-semantic-engine.mjs
+      - name: Test operator engine
+        run: node scripts/test-operator-engine.mjs
       - name: Validate SIF and representation bridge
         run: node scripts/check-representation.mjs
       - name: Test SIF engine
