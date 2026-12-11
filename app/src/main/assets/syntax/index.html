@@ -40,6 +40,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  <button data-tab="human">HUMAN</button>
  <button data-tab="math">MATH</button>
  <button data-tab="representation">REPRESENTATION</button>
+ <button data-tab="translation">TRANSLATION</button>
  <button data-tab="blueprint">BLUEPRINT</button>
  <button data-tab="atlas">KNOWLEDGE</button>
  <button data-tab="corpora">CORPORA</button>
@@ -121,6 +122,20 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  </div>
  <div class="panel"><div class="tag">ANALIZATOR UNICODE</div><label for="repInspect">Tekst do analizy</label><input id="repInspect" placeholder="Wpisz znak lub ciąg"><button id="inspectRepresentation">Analizuj</button><div id="repInspection" class="muted"></div></div>
  <div id="representationList"></div>
+</section>
+
+<section id="translation">
+ <h2>TRANSLATION ENGINE — laboratorium transformacji</h2>
+ <p class="muted">Testuj jawne mapowania znaków między profilami. Wersja 0.1 nie zawiera gotowych tablic językowych; wpisane reguły są propozycjami i nie stają się automatycznie wiedzą potwierdzoną.</p>
+ <div class="panel">
+  <label for="trSourceProfile">Profil źródłowy</label><input id="trSourceProfile" placeholder="np. PROFILE-GREEK-TEST">
+  <label for="trTargetProfile">Profil docelowy</label><input id="trTargetProfile" placeholder="np. PROFILE-LATIN-TEST">
+  <label for="trMapping">Mapowanie w formacie JSON</label><textarea id="trMapping" placeholder='{"Α":"A","Β":"B"}'></textarea>
+  <label for="trInput">Tekst wejściowy</label><input id="trInput" placeholder="Wpisz tekst do transformacji">
+  <button class="primary" id="runTranslation">Uruchom test transformacji</button>
+  <div id="trResult" class="muted"></div>
+ </div>
+ <div class="panel"><div class="tag">ZASADY BEZPIECZEŃSTWA</div><p>Reguły testowe mają status PROPOSED. Wykonanie w laboratorium nie zatwierdza transliteracji ani równoważności semantycznej. Brak mapowania pozostaje widoczny jako część nierozpoznana.</p></div>
 </section>
 
 <section id="math">
@@ -253,6 +268,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 </main>
 <footer>SYNTAX LIVE · lokalna wersja jednoosobowa · dane przechowywane w tej przeglądarce</footer>
 <script src="representation-engine.js"></script>
+<script src="translation-engine.js"></script>
 <script>
 "use strict";
 const KEY="syntax_mobile_01";
@@ -339,6 +355,14 @@ el("addRepresentation").onclick=()=>{
 el("inspectRepresentation").onclick=()=>{
  const d=SyntaxRepresentation.describeText(el("repInspect").value);
  el("repInspection").innerHTML="<p>Punkty kodowe: "+d.code_points.map(x=>esc(x.hex)).join(" · ")+"</p><p>Liczba grafemów: "+d.graphemes.length+"</p><p>UTF-8 bajty: "+(d.encodings.utf8_bytes||[]).join(" ")+"</p><p>UTF-16 jednostki: "+d.encodings.utf16_code_units.map(x=>x.toString(16).toUpperCase().padStart(4,"0")).join(" ")+"</p><p>UTF-32: "+d.encodings.utf32_code_points.map(x=>x.toString(16).toUpperCase()).join(" ")+"</p>";
+};
+el("runTranslation").onclick=()=>{
+ try{
+  const mapping=JSON.parse(el("trMapping").value||"{}");
+  const rule={id:"USER-TEST-"+id(),version:"0.1.0",source_profile:val("trSourceProfile")||"UNSPECIFIED-SOURCE",target_profile:val("trTargetProfile")||"UNSPECIFIED-TARGET",mapping,status:"PROPOSED",lossiness:"UNKNOWN",provenance:[]};
+  const result=SyntaxTranslation.applyRule(val("trInput"),rule,{allowProposed:true});
+  el("trResult").textContent="STATUS: "+result.status+" · WYNIK: "+(result.output??"brak")+" · NIEROZPOZNANE: "+(result.unmapped||[]).map(x=>x.value).join(", ")+" · REGUŁA PROPOSED / UNKNOWN — test nie stanowi walidacji źródłowej.";
+ }catch(e){el("trResult").textContent="Błąd danych wejściowych: "+e.message;}
 };
 el("addIdea").onclick=()=>{addRecord("ideas",val("ideaTitle"),val("ideaDesc"),{domain:val("ideaDomain"),status:"CAPTURED"});el("ideaTitle").value=el("ideaDesc").value=el("ideaDomain").value="";};
 el("addProject").onclick=()=>{addRecord("projects",val("projectTitle"),val("projectDesc"),{tasks:[]});el("projectTitle").value=el("projectDesc").value="";};
