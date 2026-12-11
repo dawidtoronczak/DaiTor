@@ -1,0 +1,154 @@
+{
+  "schema_version": "0.1.0",
+  "id": "SYNTAX-REPRESENTATION-CONTRACT",
+  "status": "proposed_contract",
+  "entities": {
+    "RepresentationRecord": {
+      "required": [
+        "id",
+        "representation_type",
+        "canonical_identity",
+        "status",
+        "version",
+        "provenance"
+      ],
+      "fields": {
+        "id": "stable internal record ID",
+        "representation_type": "UNICODE_SCALAR|GRAPHEME|GLYPH|SCRIPT|TRANSLITERATION|PHONETIC|NUMERIC_ASSIGNMENT|BRAILLE|MORSE|ENCODING",
+        "canonical_identity": "object appropriate to representation_type; never inferred from appearance alone",
+        "script_id": "script registry ID or UNKNOWN",
+        "language_ids": "string[] or UNKNOWN",
+        "display_form": "string|null",
+        "unicode_scalars": "array of valid Unicode scalar values U+0000..U+10FFFF excluding surrogate range; optional by type",
+        "grapheme_cluster": "string|null; may contain multiple scalars",
+        "glyph_notes": "description of visual form; not identity",
+        "transliterations": "array of scheme, value, direction, status and provenance",
+        "phonetics": "array of notation (e.g. IPA), value, language, dialect, source and status",
+        "numeric_assignments": "array of system_id, value, tradition_id, rule_set_id, source_id and status",
+        "transcriptions": "array of system_id (BRAILLE|MORSE|other), value, direction and provenance",
+        "encodings": "serialization results such as UTF-8/16/32; not semantic values",
+        "variant_of": "RepresentationRecord ID|null",
+        "historical_period": "string|null",
+        "provenance": "source references",
+        "status": "FACT|HISTORICAL_DESCRIPTION|TRADITIONAL_CLAIM|HYPOTHESIS|INTERPRETATION|ANALOGY|UNVERIFIED"
+      }
+    },
+    "SymbolIdentity": {
+      "required": [
+        "symbol_id",
+        "representation_ids",
+        "version"
+      ],
+      "fields": {
+        "symbol_id": "stable internal SymbolID",
+        "representation_ids": "RepresentationRecord IDs; one symbol may have multiple forms",
+        "version": "semantic version",
+        "notes": "string"
+      }
+    },
+    "S6Code": {
+      "required": [
+        "profile_id",
+        "value",
+        "mapping_status"
+      ],
+      "fields": {
+        "profile_id": "named versioned profile",
+        "value": "integer 0..63",
+        "mapping_status": "DEFINED|UNASSIGNED|RESERVED|UNKNOWN",
+        "symbol_id": "SymbolID|null",
+        "mapping_source_id": "source ID|null"
+      }
+    },
+    "U64Handle": {
+      "required": [
+        "value",
+        "namespace",
+        "version"
+      ],
+      "fields": {
+        "value": "unsigned 64-bit integer or 16-hex-digit string",
+        "namespace": "local namespace",
+        "version": "handle registry version",
+        "partition": "UNSPECIFIED until validated"
+      }
+    },
+    "NumericValueAssignment": {
+      "required": [
+        "id",
+        "system_id",
+        "value",
+        "tradition_id",
+        "rule_set_id",
+        "status",
+        "provenance"
+      ],
+      "fields": {
+        "system_id": "e.g. gematria/isopsephy/abjad as separately versioned system",
+        "value": "integer or rational; never inferred",
+        "tradition_id": "specific tradition or school",
+        "rule_set_id": "specific ruleset/version",
+        "status": "source-backed epistemic status",
+        "provenance": "source references"
+      }
+    },
+    "ProjectConcept": {
+      "required": [
+        "id",
+        "label",
+        "status",
+        "definition_state"
+      ],
+      "fields": {
+        "id": "PROJECT-CONCEPT-RZAD",
+        "label": "Rząd",
+        "status": "UNRESOLVED",
+        "definition_state": "UNSPECIFIED; no operational semantics"
+      }
+    }
+  },
+  "unicode": {
+    "standard": "Unicode",
+    "scalar_range": "U+0000..U+10FFFF excluding U+D800..U+DFFF",
+    "normalization": "preserve original code-point sequence; normalized forms are additional derived representations",
+    "encodings": [
+      "UTF-8",
+      "UTF-16",
+      "UTF-32"
+    ]
+  },
+  "s6": {
+    "bit_width": 6,
+    "capacity": 64,
+    "values": "0..63",
+    "profiles": "independent, named, versioned mapping tables",
+    "no_implicit_mapping": true
+  },
+  "u64": {
+    "bit_width": 64,
+    "role": "opaque internal handle",
+    "partition_status": "NOT_ADOPTED",
+    "proposed_partition": "4-4-12-36-8 (unvalidated; informational only)"
+  },
+  "rzad": {
+    "id": "PROJECT-CONCEPT-RZAD",
+    "status": "UNRESOLVED",
+    "definition": null,
+    "relationship_to_si": null,
+    "relationship_to_standard_model": null
+  },
+  "rules": [
+    "Unicode code point, grapheme, glyph, phonetic value and meaning are distinct.",
+    "A grapheme may contain multiple Unicode scalars.",
+    "Never assign numeric values without a named tradition, ruleset and source.",
+    "Braille and Morse are transcription systems, not phonetic values.",
+    "UTF encodings do not define symbol meaning.",
+    "SymbolID is internal identity and does not replace Unicode.",
+    "S6 values are meaningful only within a named profile.",
+    "S6 and U64 are separate layers and must never be conflated.",
+    "U64 partition 4-4-12-36-8 is not adopted.",
+    "Rząd remains unresolved until explicitly defined.",
+    "UNKNOWN is not zero or an unassigned code.",
+    "Normalization creates a derived form; preserve original sequence."
+  ]
+}
