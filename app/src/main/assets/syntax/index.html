@@ -251,8 +251,7 @@ el("generateTernary").onclick=()=>{
  const n=Math.max(1,Math.min(6,Number(el("ternaryN").value)||1)),count=3**n;
  el("ternaryCount").textContent=`Liczba kombinacji: ${count}`;
  const out=[];for(let i=0;i<count;i++){let q=i,s="";for(let j=0;j<n;j++){s=([-1,0,1][q%3])+" "+s;q=Math.floor(q/3);}out.push(s.trim());}
- el("ternaryOutput").textContent=out.join("
-");
+ el("ternaryOutput").textContent=out.join("\n");
 };
 el("calculateVector").onclick=()=>{const a=val("vectorInput").split(",").map(Number);if(!a.length||a.some(x=>!Number.isFinite(x))){el("vectorResult").textContent="Nieprawidłowe współrzędne.";return;}el("vectorResult").textContent="Norma: "+Math.sqrt(a.reduce((s,x)=>s+x*x,0));};
 el("calculateDet").onclick=()=>{const a=["m11","m12","m21","m22"].map(x=>Number(el(x).value));el("detResult").textContent="Wyznacznik: "+(a[0]*a[3]-a[1]*a[2]);};
