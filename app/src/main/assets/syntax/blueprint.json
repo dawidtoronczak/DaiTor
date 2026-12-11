@@ -167,10 +167,10 @@
       "SEM": "semantyczna",
       "HIS": "historyczna",
       "CAU": "przyczynowa",
-      "ANA": "analityczna",
+      "ANA": "analogiczna",
       "TRN": "transformacyjna"
     },
-    "expansions_status": "working_definitions_to_confirm"
+    "expansions_status": "recovered_from_prior_conversation"
   },
   "netu": {
     "state_set": [
@@ -202,60 +202,86 @@
         -1,
         0,
         1
-      ]
+      ],
+      "unknown_allowed": true,
+      "axis_order": [
+        "+X",
+        "-X",
+        "+Y",
+        "-Y",
+        "+Z",
+        "-Z"
+      ],
+      "example": "W przykładzie macierzy przeciwieństw pary diagonalne osi przeciwnych mają -1, pozostałe wpisy 0; brak danych pozostaje UNKNOWN."
     },
     "transform": "y = A x",
     "operators": {
       "U": {
-        "name": "Unia",
-        "definition": "Łączy grafy lub zbiory relacji; wykrywa duplikaty i konflikty, nie usuwa ich bez reguły rozstrzygającej.",
-        "outputs": [
-          "graf połączony",
-          "raport duplikatów",
-          "raport konfliktów"
-        ]
+        "name": "Unia / łączenie",
+        "definition": "Łączy grafy lub zbiory relacji. Wykrywa konflikty identyfikatorów węzłów i relacji; nie rozstrzyga konfliktów bez jawnej reguły.",
+        "status": "recovered_from_prior_conversation"
       },
       "S": {
-        "name": "Symetria",
-        "definition": "Bada odbicia i symetrie struktury; sprawdza, czy relacje i wartości zachowują się zgodnie z wybraną symetrią.",
-        "outputs": [
-          "transformacja symetrii",
-          "wynik testu niezmienniczości",
-          "odchylenia"
-        ]
+        "name": "Symetria / odbicie",
+        "definition": "Odbija wektor osiowo według określonej symetrii. Dla odbicia będącego inwolucją zachodzi S² = I.",
+        "status": "recovered_from_prior_conversation"
       },
       "T": {
         "name": "Transformacja",
-        "definition": "Zmienia reprezentację lub stan obiektu według jawnej reguły transformacji.",
-        "outputs": [
-          "stan/reprezentacja wynikowa",
-          "parametry transformacji",
-          "walidacja"
-        ]
+        "definition": "Zmienia podstawę systemu liczbowego, zachowując wartość reprezentowanego obiektu.",
+        "status": "recovered_from_prior_conversation"
       },
       "C": {
-        "name": "Centralność",
-        "definition": "Wyznacza centrum w sensie geometrycznym, grafowym, macierzowym lub równowagowym; definicja centrum musi być wskazana.",
-        "outputs": [
-          "centrum",
-          "metoda wyznaczenia",
-          "miara/metryka"
-        ]
+        "name": "Centralność / równowaga",
+        "definition": "Rodzina miar centrum: geometryczny centroid, centralność grafowa, jądro macierzy lub punkt równowagi układu. Każdy wynik musi wskazywać wybraną definicję.",
+        "formulas": {
+          "geometric_centroid": "c = (1/n) Σ x_i",
+          "graph_degree": "d_i = Σ_j |a_ij|",
+          "matrix_kernel": "ker(A) = {x : Ax = 0}",
+          "equilibrium": "F(x*) = 0"
+        },
+        "status": "recovered_prior_assistant_specification"
       },
       "P": {
-        "name": "Projekcja",
-        "definition": "Projektuje przestrzeń 6D do 3D, zachowując pochodzenie oraz metadane o utracie informacji.",
-        "outputs": [
-          "projekcja 3D",
-          "mapowanie współrzędnych",
-          "metryka utraty informacji",
-          "proweniencja"
-        ]
+        "name": "Projekcja wielowymiarowa",
+        "definition": "Projekcja R^6 do R^3 przez różnice współrzędnych osi przeciwnych. Zachowuje różnicę par, ale traci wartości każdej strony osobno; oryginalny wektor należy zachować.",
+        "input": "x = [x(+X),x(-X),x(+Y),x(-Y),x(+Z),x(-Z)]ᵀ",
+        "matrix": [
+          [
+            1,
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            -1
+          ]
+        ],
+        "output": "y = P x = [X,Y,Z]ᵀ",
+        "status": "recovered_from_prior_conversation"
       }
     },
     "unresolved": [
-      "pierwotna kolejność indeksów",
-      "reguła normalizacji wyniku y=Ax"
+      "reguła normalizacji wyniku y=A x dla macierzy relacji 6×6",
+      "pełne zakresy i jednostki wagi w",
+      "pełny słownik statusów s",
+      "reguła rozstrzygania konfliktów przy U",
+      "parametryzacja poszczególnych odbić S"
     ],
     "operator_contract": {
       "input": "OPERATOR(input, parameters, rules, context)",
@@ -264,27 +290,34 @@
     },
     "node_schema": {
       "symbol": "N_i",
-      "fields": [
-        "ID",
-        "T",
-        "L",
-        "D",
-        "P",
-        "S"
-      ],
+      "fields": {
+        "ID": "identyfikator",
+        "T": "typ węzła",
+        "L": "warstwa",
+        "D": "definicja",
+        "P": "właściwości",
+        "S": "status wiarygodności"
+      },
       "status": "recovered_from_prior_conversation"
     },
     "relation_schema": {
       "symbol": "R_ij",
-      "fields": [
-        "N_i",
-        "N_j",
-        "tau",
-        "d",
-        "w",
-        "s"
-      ],
+      "fields": {
+        "N_i": "węzeł źródłowy",
+        "N_j": "węzeł docelowy",
+        "tau": "typ relacji",
+        "d": "kierunkowość",
+        "w": "waga / siła",
+        "s": "status epistemiczny"
+      },
       "status": "recovered_from_prior_conversation"
+    },
+    "state_semantics": {
+      "positive": "zgodność",
+      "zero": "jawna neutralność lub brak rozstrzygnięcia",
+      "negative": "przeciwieństwo lub konflikt",
+      "unknown": "brak ustalenia / brak wpisu",
+      "rule": "0 nie jest równoważne UNKNOWN"
     }
   },
   "four_space_model": {
