@@ -8,8 +8,10 @@ const end = html.indexOf("</script>", start);
 if (start < 0 || end < 0) throw new Error("Nie znaleziono kompletnego skryptu inline.");
 const source = html.slice(start + "<script>".length, end);
 new vm.Script(source, { filename: file + "#inline-script" });
-const requiredIds = ["netuNodesList", "netuEdgesList", "axisMatrixView", "addNode", "addEdge", "buildAxisMatrix", "corpusSearch", "corpusTypeFilter", "corpusList", "corpusDetail", "nodeCorpora"];
+const requiredIds = ["netuNodesList", "netuEdgesList", "axisMatrixView", "addNode", "addEdge", "buildAxisMatrix", "corpusSearch", "corpusTypeFilter", "corpusList", "corpusDetail", "nodeCorpora", "repDisplay", "repScript", "repLanguage", "repTranslit", "repIPA", "addRepresentation", "repInspect", "inspectRepresentation", "representationList"];
 for (const id of requiredIds) {
   if (!html.includes('id="' + id + '"')) throw new Error("Brak elementu HTML: " + id);
 }
-console.log("SYNTAX WebView: składnia JavaScript poprawna; wymagane elementy NETU obecne.");
+const repEngine = fs.readFileSync("app/src/main/assets/syntax/representation-engine.js", "utf8");
+new vm.Script(repEngine, { filename: "representation-engine.js" });
+console.log("SYNTAX WebView: składnia JavaScript poprawna; wymagane elementy NETU i Representation obecne.");
