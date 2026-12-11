@@ -206,16 +206,86 @@
     },
     "transform": "y = A x",
     "operators": {
-      "U": "UNRECOVERED",
-      "S": "UNRECOVERED",
-      "T": "UNRECOVERED",
-      "C": "UNRECOVERED",
-      "P": "UNRECOVERED"
+      "U": {
+        "name": "Unia",
+        "definition": "Łączy grafy lub zbiory relacji; wykrywa duplikaty i konflikty, nie usuwa ich bez reguły rozstrzygającej.",
+        "outputs": [
+          "graf połączony",
+          "raport duplikatów",
+          "raport konfliktów"
+        ]
+      },
+      "S": {
+        "name": "Symetria",
+        "definition": "Bada odbicia i symetrie struktury; sprawdza, czy relacje i wartości zachowują się zgodnie z wybraną symetrią.",
+        "outputs": [
+          "transformacja symetrii",
+          "wynik testu niezmienniczości",
+          "odchylenia"
+        ]
+      },
+      "T": {
+        "name": "Transformacja",
+        "definition": "Zmienia reprezentację lub stan obiektu według jawnej reguły transformacji.",
+        "outputs": [
+          "stan/reprezentacja wynikowa",
+          "parametry transformacji",
+          "walidacja"
+        ]
+      },
+      "C": {
+        "name": "Centralność",
+        "definition": "Wyznacza centrum w sensie geometrycznym, grafowym, macierzowym lub równowagowym; definicja centrum musi być wskazana.",
+        "outputs": [
+          "centrum",
+          "metoda wyznaczenia",
+          "miara/metryka"
+        ]
+      },
+      "P": {
+        "name": "Projekcja",
+        "definition": "Projektuje przestrzeń 6D do 3D, zachowując pochodzenie oraz metadane o utracie informacji.",
+        "outputs": [
+          "projekcja 3D",
+          "mapowanie współrzędnych",
+          "metryka utraty informacji",
+          "proweniencja"
+        ]
+      }
     },
     "unresolved": [
       "pierwotna kolejność indeksów",
       "reguła normalizacji wyniku y=Ax"
-    ]
+    ],
+    "operator_contract": {
+      "input": "OPERATOR(input, parameters, rules, context)",
+      "output": "RESULT(output, metadata, validation, provenance, errors)",
+      "status": "recovered_from_prior_conversation"
+    },
+    "node_schema": {
+      "symbol": "N_i",
+      "fields": [
+        "ID",
+        "T",
+        "L",
+        "D",
+        "P",
+        "S"
+      ],
+      "status": "recovered_from_prior_conversation"
+    },
+    "relation_schema": {
+      "symbol": "R_ij",
+      "fields": [
+        "N_i",
+        "N_j",
+        "tau",
+        "d",
+        "w",
+        "s"
+      ],
+      "status": "recovered_from_prior_conversation"
+    }
   },
   "four_space_model": {
     "source_matrices": [
@@ -338,5 +408,30 @@
     "Merkury",
     "Księżyc"
   ],
-  "epistemic_rule": "Każdy rekord i relacja muszą przechowywać źródło, pochodzenie, wersję i status poznawczy."
+  "epistemic_rule": "Każdy rekord i relacja muszą przechowywać źródło, pochodzenie, wersję i status poznawczy.",
+  "mvp_02": {
+    "modules": [
+      "7 perspektyw PHY/LOG/MEN/PSY/SYM/SPI/MET",
+      "NETU Graph",
+      "Relation Matrix",
+      "operatory U/S/T/C/P",
+      "Lexicon",
+      "JSON import/export",
+      "rekordy wiedzy"
+    ],
+    "status": "recovered_prior_assistant_proposal"
+  },
+  "comparative_matrix": {
+    "shape": [
+      5,
+      5
+    ],
+    "cell_fields": [
+      "relation_type",
+      "source",
+      "rationale",
+      "confidence"
+    ],
+    "status": "recovered_prior_assistant_proposal"
+  }
 }
