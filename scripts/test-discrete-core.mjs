@@ -17,6 +17,11 @@ assert.equal(E.selectBinary(1,"AND","OR"),"OR");
 assert.equal(E.selectBalancedTernary(-1,"A","B","C"),"A");
 assert.equal(E.selectBalancedTernary(0,"A","B","C"),"B");
 assert.equal(E.selectBalancedTernary(1,"A","B","C"),"C");
+assert.throws(()=>E.selectBalancedTernary(2,"A","B","C"),TypeError);
+assert.equal(JSON.stringify(E.projectNetu6DTo3D([1,0,0,-1,1,1])),JSON.stringify([1,1,0]));
+assert.equal(JSON.stringify(E.projectNetu6DTo3D([-1,1,1,0,0,-1])),JSON.stringify([-2,1,1]));
+assert.throws(()=>E.projectNetu6DTo3D([1,0,0,1,0]),TypeError);
+assert.throws(()=>E.projectNetu6DTo3D([1,0,0,1,0,null]),TypeError);
 assert.equal(JSON.stringify(E.applySquareSymmetry("R90",[0,0])),JSON.stringify([1,0]));
 assert.equal(JSON.stringify(E.applySquareSymmetry("R90",[1,0])),JSON.stringify([1,1]));
 assert.equal(E.squareSymmetries().length,8);
@@ -25,4 +30,4 @@ assert.equal(JSON.stringify(E.multiply2x2([[1,2],[3,4]],[[5,6],[7,8]])),JSON.str
 assert.equal(E.determinant2x2([[1,2],[3,4]]),-2);
 assert.equal(E.correlationParity(1,1),0);
 assert.equal(E.correlationParity(1,0),1);
-console.log("SYNTAX Discrete Core: 16 bramek, selektory, 8 symetrii kwadratu i algebra 2x2 — testy poprawne.");
+console.log("SYNTAX Discrete Core: 16 bramek, selektory, projekcja NETU 6D→3D, 8 symetrii kwadratu i algebra 2x2 — testy poprawne.");
