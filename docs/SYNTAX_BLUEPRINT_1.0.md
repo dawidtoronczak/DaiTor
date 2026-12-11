@@ -334,3 +334,12 @@ W odzyskanym opisie zakres MVP obejmuje:
 7. rekord wiedzy z pochodzeniem i metadanymi.
 
 To zakres funkcjonalny do wdrożenia, a nie deklaracja, że wszystkie te moduły są już zaimplementowane.
+
+
+## 18. Korekta i doprecyzowanie NETU Core 0.2
+
+Późniejsze odzyskanie wcześniejszej rozmowy doprecyzowało semantykę i operatory. Obowiązuje dokument `docs/NETU_CORE_0.2.md`. Najważniejsza korekta: T oznacza transformację podstawy liczbowej z zachowaniem wartości; S to odbicie osiowe z własnością \(S^2=I\); P ma określoną macierz \(3\times6\), a C jest rodziną miar centrum. Poprzednie, ogólne opisy tych operatorów należy traktować jako nieprecyzyjne i zastąpione niniejszą specyfikacją.
+
+Macierz relacji rozróżnia \(-1\) (przeciwieństwo/konflikt), \(0\) (jawna neutralność), \(+1\) (zgodność) oraz UNKNOWN (brak danych). **Zero nie oznacza braku wpisu.**
+
+Typ ANA oznacza analogiczną, nie analityczną relację.
