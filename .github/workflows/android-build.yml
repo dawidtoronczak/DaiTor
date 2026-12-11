@@ -44,6 +44,8 @@ jobs:
         run: node scripts/test-pipeline-engine.mjs
       - name: Test universal data contract
         run: node scripts/test-universal-contract.mjs
+      - name: Test AI provider registry
+        run: node scripts/test-ai-provider-registry.mjs
       - name: Validate SIF and representation bridge
         run: node scripts/check-representation.mjs
       - name: Test SIF engine
