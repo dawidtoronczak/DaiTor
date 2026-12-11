@@ -40,6 +40,8 @@ jobs:
         run: node scripts/test-semantic-engine.mjs
       - name: Test operator engine
         run: node scripts/test-operator-engine.mjs
+      - name: Test pipeline engine
+        run: node scripts/test-pipeline-engine.mjs
       - name: Validate SIF and representation bridge
         run: node scripts/check-representation.mjs
       - name: Test SIF engine
