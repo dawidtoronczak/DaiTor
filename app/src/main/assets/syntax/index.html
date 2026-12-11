@@ -343,7 +343,6 @@ el("importData").onclick=async()=>{
 render();
 loadBlueprint();
 
-async 
 async function loadCorpora(){
  const status=el("corpusStatus");
  try{
@@ -352,6 +351,8 @@ async function loadCorpora(){
   corpusRegistry=await response.json();
   if(!Array.isArray(corpusRegistry.corpora))throw new Error("Nieprawidłowy rejestr korpusów.");
   const types=[...new Set(corpusRegistry.corpora.map(c=>c.type))].sort();
+  const statuses=[...new Set(corpusRegistry.corpora.map(c=>c.status))].sort();
+  el("corpusStatusFilter").innerHTML='<option value="">Wszystkie statusy</option>'+statuses.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join("");
   el("corpusTypeFilter").innerHTML='<option value="">Wszystkie typy</option>'+types.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("");
   el("nodeCorpora").innerHTML=corpusRegistry.corpora.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.label)+'</option>').join("");
   status.textContent="Rejestr "+corpusRegistry.schema_version+" · "+corpusRegistry.corpora.length+" niezależnych korpusów · wagi: odroczone.";
