@@ -38,7 +38,8 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  <button data-tab="cores">CORE ATLAS</button>
  <button data-tab="netu">NETU</button>
  <button data-tab="human">HUMAN</button>
- <button data-tab="math">MATH</button>\n <button data-tab="blueprint">BLUEPRINT</button>
+ <button data-tab="math">MATH</button>
+ <button data-tab="blueprint">BLUEPRINT</button>
  <button data-tab="atlas">KNOWLEDGE</button>
  <button data-tab="cosmo">COSMO</button>
  <button data-tab="backup">BACKUP</button>
@@ -142,7 +143,9 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  <div class="panel"><div class="tag">12 WARSTW</div><div id="blueprintLayers"></div></div>
  <div class="panel"><div class="tag">NETU · 7 PERSPEKTYW</div><div id="blueprintPerspectives"></div></div>
  <div class="panel"><div class="tag">MODEL CZTERECH PRZESTRZENI I CENTRUM</div><p id="blueprintMatrix"></p><div id="blueprintDistribution"></div></div>
- <div class="panel"><div class="tag">OPERATORY NETU CORE 0.2</div><div id="blueprintOperators"></div><p class="muted" id="blueprintContract"></p></div>\n <div class="panel"><div class="tag">KORPUSY CHIŃSKIE</div><div id="blueprintChinese"></div></div>
+ <div class="panel"><div class="tag">MACIERZ RELACJI NETU 6×6</div><div id="netuMatrixView"></div><p class="muted">0 = jawna neutralność · UNKNOWN = brak danych. Nie utożsamiać tych stanów.</p></div>
+ <div class="panel"><div class="tag">OPERATORY NETU CORE 0.2</div><div id="blueprintOperators"></div><p class="muted" id="blueprintContract"></p></div>
+ <div class="panel"><div class="tag">KORPUSY CHIŃSKIE</div><div id="blueprintChinese"></div></div>
  <p id="blueprintStatus" class="muted">Ładowanie specyfikacji…</p>
 </section>
 
@@ -158,7 +161,8 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  <div id="atlasDetail" class="panel" hidden></div>
  <div id="atlasResults"></div>
  <div class="panel"><h3>Standard treści SYNTAX</h3><p>Każdy rekord rozróżnia: definicję lub opis, status poznawczy, reprezentację oraz ograniczenia interpretacji. Wpisy tradycji nie są automatycznie traktowane jako fakty naukowe.</p></div>
-</section>\n<section id="backup">
+</section>
+<section id="backup">
  <h2>BACKUP — bezpieczeństwo danych</h2>
  <div class="panel">
   <p>Eksportuj dane do pliku JSON. Import zastępuje bieżący zestaw danych po potwierdzeniu.</p>
@@ -231,7 +235,8 @@ el("generateTernary").onclick=()=>{
  const n=Math.max(1,Math.min(6,Number(el("ternaryN").value)||1)),count=3**n;
  el("ternaryCount").textContent=`Liczba kombinacji: ${count}`;
  const out=[];for(let i=0;i<count;i++){let q=i,s="";for(let j=0;j<n;j++){s=([-1,0,1][q%3])+" "+s;q=Math.floor(q/3);}out.push(s.trim());}
- el("ternaryOutput").textContent=out.join("\n");
+ el("ternaryOutput").textContent=out.join("
+");
 };
 el("calculateVector").onclick=()=>{const a=val("vectorInput").split(",").map(Number);if(!a.length||a.some(x=>!Number.isFinite(x))){el("vectorResult").textContent="Nieprawidłowe współrzędne.";return;}el("vectorResult").textContent="Norma: "+Math.sqrt(a.reduce((s,x)=>s+x*x,0));};
 el("calculateDet").onclick=()=>{const a=["m11","m12","m21","m22"].map(x=>Number(el(x).value));el("detResult").textContent="Wyznacznik: "+(a[0]*a[3]-a[1]*a[2]);};
@@ -257,11 +262,17 @@ async function loadBlueprint(){
   const response=await fetch("./blueprint.json",{cache:"no-store"});
   if(!response.ok)throw new Error("HTTP "+response.status);
   const b=await response.json();
+  const matrixResponse=await fetch("./netu-core.seed.json",{cache:"no-store"});
+  if(!matrixResponse.ok)throw new Error("NETU seed HTTP "+matrixResponse.status);
+  const netu=await matrixResponse.json();
   el("blueprintLayers").innerHTML=b.layers.map(x=>card(x.id+" · "+x.name,x.scope,"WARSTWA")).join("");
   el("blueprintPerspectives").innerHTML=b.perspectives.map(x=>'<span class="tag">'+esc(x.id)+'</span> '+esc(x.label)).join("<hr>");
   el("blueprintMatrix").textContent=b.four_space_model.center+" · rozmiar 8×8 · wartości wejściowe: −1, 0, +1 · wynik komórki: −4…+4. Zachowanie czterech wartości źródłowych jest wymagane.";
   el("blueprintDistribution").innerHTML="<table><tr><th>Suma</th><th>Liczba konfiguracji</th></tr>"+Object.entries(b.four_space_model.sum_distribution).map(([k,v])=>"<tr><td>"+esc(k)+"</td><td>"+esc(v)+"</td></tr>").join("")+"</table>";
-  el("blueprintChinese").innerHTML=b.chinese_corpora.map(x=>card(x.label,x.facts.join(" · "),"ODRĘBNY KORPUS")).join("");\n  el("blueprintOperators").innerHTML=Object.entries(b.netu.operators).map(([k,x])=>card(k+" · "+x.name,x.definition,"OPERATOR NETU")).join("");\n  el("blueprintContract").textContent="Kontrakt: "+b.netu.operator_contract.input+" → "+b.netu.operator_contract.output;
+  el("netuMatrixView").innerHTML="<table><tr><th>Oś</th>"+netu.axes.map(a=>"<th>"+esc(a.id)+"</th>").join("")+"</tr>"+netu.matrix.map((row,i)=>"<tr><th>"+esc(netu.axes[i].id)+"</th>"+row.map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>").join("")+"</table><p>"+esc(netu.matrix_note)+"</p>";
+  el("blueprintChinese").innerHTML=b.chinese_corpora.map(x=>card(x.label,x.facts.join(" · "),"ODRĘBNY KORPUS")).join("");
+  el("blueprintOperators").innerHTML=Object.entries(b.netu.operators).map(([k,x])=>card(k+" · "+x.name,x.definition,"OPERATOR NETU")).join("");
+  el("blueprintContract").textContent="Kontrakt: "+b.netu.operator_contract.input+" → "+b.netu.operator_contract.output;
   status.textContent="Specyfikacja "+b.schema_version+" załadowana. Status: "+b.status+".";
  }catch(e){status.textContent="Nie udało się załadować blueprint.json: "+e.message;}
 }
