@@ -1,0 +1,2 @@
+# DaiTor
+Syntax mobile 
