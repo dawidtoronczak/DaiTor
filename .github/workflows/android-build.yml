@@ -36,6 +36,8 @@ jobs:
         run: node scripts/test-organization-engine.mjs
       - name: Test discrete transform core
         run: node scripts/test-discrete-core.mjs
+      - name: Test semantic function engine
+        run: node scripts/test-semantic-engine.mjs
       - name: Validate SIF and representation bridge
         run: node scripts/check-representation.mjs
       - name: Test SIF engine
