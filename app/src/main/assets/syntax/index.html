@@ -631,9 +631,10 @@ async function loadBlueprint(){
    status.textContent="Gotowe · "+pipeline.rules.length+" jawnych reguł · "+registry.list().length+" operatorów.";
   }catch(e){status.textContent="Błąd inicjalizacji: "+e.message;}
  }
- function run(){
-  if(!pipeline){status.textContent="Silniki nie są gotowe.";return;}
-  const input=document.getElementById("pipelineInput").value;
+ function run(inputOverride){
+  if(!pipeline){status.textContent="Silniki nie są gotowe.";return {status:"NOT_READY"};}
+  const input=inputOverride===undefined?document.getElementById("pipelineInput").value:String(inputOverride);
+  document.getElementById("pipelineInput").value=input;
   const r=SyntaxPipelineEngine.evaluate(input,pipeline.rules,pipeline.registry,SyntaxOperatorEngine,SyntaxSIF);
   if(r.status==="EXECUTED"){
    result.innerHTML='<h3>Wynik: '+safe(JSON.stringify(r.envelope.output))+'</h3><span class="tag">WYKONANO</span>';
@@ -642,7 +643,9 @@ async function loadBlueprint(){
    result.innerHTML='<p class="tag">'+safe(r.status)+'</p><p>'+safe(r.reason||"Nie udało się wykonać polecenia.")+'</p>';
    trace.textContent=JSON.stringify(r,null,2);
   }
+  return r;
  }
+ window.SyntaxPipelineBridge={run};
  document.getElementById("runPipeline").addEventListener("click",run);
  document.getElementById("pipelineInput").addEventListener("keydown",e=>{if(e.key==="Enter")run();});
  document.getElementById("pipelineExample").addEventListener("click",()=>{document.getElementById("pipelineInput").value="dodaj 7 5";run();});
