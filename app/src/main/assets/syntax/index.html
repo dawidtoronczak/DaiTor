@@ -65,6 +65,16 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  <button data-workspace="settings">SETTINGS</button>
 </nav>
 <div id="moduleNav" aria-label="Moduły przestrzeni" class="module-nav"></div>
+<div id="astroShareInbox" class="panel" hidden role="region" aria-live="polite" style="margin:12px 16px">
+ <div class="tag">ASTRO SHARE · ODEBRANE DANE</div>
+ <h3 id="astroShareTitle">Nowe udostępnienie</h3>
+ <p id="astroShareMeta" class="muted"></p>
+ <p id="astroShareText" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
+ <img id="astroShareImage" alt="Udostępniony obraz astronomiczny" hidden style="display:none;max-width:100%;height:auto;border-radius:10px">
+ <p id="astroShareError" class="muted"></p>
+ <button id="astroShareUseText" class="primary" type="button" hidden>Przenieś tekst do wejścia SYNTAX</button>
+ <button id="astroShareDismiss" type="button">Ukryj podgląd</button>
+</div>
 <div class="global-entry" role="search" aria-label="Globalne wejście SYNTAX"><div class="entry-row"><select id="globalIntent" aria-label="Rodzaj działania"><option value="idea">Zapisz ideę</option><option value="question">Zapytaj AI</option><option value="search">Szukaj wiedzy</option><option value="command">Wykonaj polecenie</option></select><input id="globalInput" type="text" placeholder="Wpisz ideę, pytanie, wyszukiwanie lub polecenie…" autocomplete="off"><button class="primary" id="globalSubmit">Przekaż</button></div><div id="globalEntryStatus">Wybierz jawnie rodzaj działania. SYNTAX nie wysyła danych do zewnętrznego modelu bez aktywnego dostawcy i zgody.</div><div id="globalEntryResults"></div></div>
 <main>
 <section id="home" class="active">
@@ -519,6 +529,37 @@ el("importData").onclick=async()=>{
   db=next;save();render();el("backupStatus").textContent="Import zakończony.";
  }catch(e){el("backupStatus").textContent="Błąd importu: "+e.message;}
 };
+// Android Share Intent bridge: received content is previewed, never auto-submitted to AI.
+(function(){
+ const panel=document.getElementById("astroShareInbox");
+ const title=document.getElementById("astroShareTitle");
+ const meta=document.getElementById("astroShareMeta");
+ const text=document.getElementById("astroShareText");
+ const image=document.getElementById("astroShareImage");
+ const error=document.getElementById("astroShareError");
+ const useText=document.getElementById("astroShareUseText");
+ let latestText="";
+ window.addEventListener("syntax:share",function(event){
+  const item=event.detail||{};
+  title.textContent="Odebrano dane ze schowka Android";
+  meta.textContent=[item.schema,item.mimeType,item.source,new Date(item.receivedAt||Date.now()).toLocaleString("pl-PL")].filter(Boolean).join(" · ");
+  latestText=typeof item.text==="string"?item.text:"";
+  text.textContent=latestText;
+  error.textContent=item.imageImportError||"";
+  image.hidden=true;image.style.display="none";image.removeAttribute("src");
+  if(typeof item.imageUrl==="string"&&item.imageUrl.startsWith("https://appassets.androidplatform.net/shared/")){
+   image.src=item.imageUrl;image.hidden=false;image.style.display="block";
+  }
+  useText.hidden=!latestText;
+  panel.hidden=false;
+ });
+ useText.addEventListener("click",function(){
+  const input=document.getElementById("globalInput");
+  if(input){input.value=latestText;input.focus();document.getElementById("globalEntryStatus").textContent="Tekst ze Stellarium przygotowany. Sprawdź go i naciśnij Przekaż, aby zdecydować o dalszym działaniu.";}
+ });
+ document.getElementById("astroShareDismiss").addEventListener("click",function(){panel.hidden=true;});
+})();
+
 render();
 updateHome();
 showWorkspace("home");

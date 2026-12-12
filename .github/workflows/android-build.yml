@@ -39,6 +39,8 @@ jobs:
           node-version: "20"
       - name: Check WebView JavaScript syntax
         run: node scripts/check-webview.mjs
+      - name: Test Android Share Bridge contract
+        run: node scripts/test-android-share-bridge.mjs
       - name: Validate independent corpus registry
         run: node scripts/check-corpora.mjs
       - name: Validate mathematics and knowledge seed
