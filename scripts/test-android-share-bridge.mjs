@@ -17,4 +17,4 @@ assert.match(activity, /!pageReady \|\| pendingShares\.isEmpty\(\)/);
 assert.match(html, /window\.addEventListener\("syntax:share"/);
 assert.match(html, /startsWith\("https:\/\/appassets\.androidplatform\.net\/shared\/"\)/);
 assert.match(html, /Tekst ze Stellarium przygotowany/);
-console.log("Android Share Bridge contract: 10 assertions passed.");
+console.log("Android Share Bridge contract: 12 assertions passed.");
