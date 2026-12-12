@@ -143,6 +143,9 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
   <div class="delta-layer"><div class="tag">WARSTWA NAKŁADANA</div><h3>Stellarium</h3><p>Wektor astronomiczny wprowadzany jawnie.</p><small>Brak automatycznego odczytu współrzędnych.</small></div>
  </div>
  <div class="panel">
+  <div class="tag">SEFIROT · WĘZŁY I KIERUNKI</div><p class="muted">Każda sefira jest osobnym węzłem w układzie SYNTAX_TREE_LAYOUT_1. Pozycje są znormalizowane i symboliczne.</p><div id="deltaSefirotNodes" class="delta-grid"></div><p class="muted">Relacje kierunkowe modelu: <span id="deltaPathCount">14</span> krawędzi. Wybór odniesienia w tej iteracji: Keter.</p>
+ </div>
+ <div class="panel">
   <div class="tag">01 · DANE WEJŚCIOWE</div>
   <h3>Wektor Stellarium</h3>
   <label for="deltaStellariumFrame">Układ odniesienia / jednostka</label><input id="deltaStellariumFrame" value="UNSPECIFIED" placeholder="np. lokalny XYZ, jednostka umowna">
@@ -622,6 +625,9 @@ el("importData").onclick=async()=>{
 })();
 
 (function(){
+ const nodeHost=document.getElementById("deltaSefirotNodes");
+ nodeHost.innerHTML=SyntaxDeltaProjection.sephirot.map(n=>'<div class="delta-layer"><b>'+n.label+'</b><div class="muted">ID: '+n.id+'</div><div>Pozycja: <span class="delta-value">['+n.position.join(", ")+']</span></div><div>Kierunek: <span class="delta-value">['+n.direction.join(", ")+']</span></div></div>').join("");
+ document.getElementById("deltaPathCount").textContent=String(SyntaxDeltaProjection.paths.length);
  const ids=["deltaSX","deltaSY","deltaSZ","deltaKX","deltaKY","deltaKZ"];
  const opacity=document.getElementById("deltaOpacity");
  function readVector(prefix){return ["X","Y","Z"].map(axis=>{const v=document.getElementById("delta"+prefix+axis).value;if(v.trim()==="")return NaN;return Number(v);});}
