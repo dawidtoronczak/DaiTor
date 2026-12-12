@@ -20,20 +20,26 @@ Umożliwić użytkownikowi jawne przekazanie do SYNTAX treści tekstowej lub obr
 
 ## Commity
 
-Zmiany zostały zapisane w kilku commitach na jednej gałęzi; końcowy HEAD PR w chwili utworzenia: `c26c37389c3e2eaceb329d9cf4449961fdadddde`. Dodatkowy commit korygujący komunikat liczby asercji jest zapisany po utworzeniu PR; aktualny HEAD należy sprawdzić w PR #6.
+Zmiany zostały zapisane w kilku commitach na jednej gałęzi; końcowy HEAD PR należy sprawdzić w PR #6.
 
-## Testy i build
+## Testy i build — stan przed uruchomieniem PR CI
 
-- Test kontraktowy: dodany, 12 asercji; **nieuruchomiony**.
-- Walidacja JavaScript: **nieuruchomiona** w tym środowisku.
-- Android `:app:assembleDebug`: **nieuruchomiony**.
-- Test na fizycznym urządzeniu: **nie wykonany**.
-- GitHub Actions dla PR HEAD: brak runu. Bazowy workflow na `main` nie ma triggera `pull_request`; proponowana zmiana triggera znajduje się w oddzielnym, niescalonym PR #3.
-- Próba pobrania repozytorium do lokalnego środowiska testowego nie powiodła się z powodu braku rozwiązywania DNS dla github.com. Nie traktujemy tego jako testu kodu.
+- Test kontraktowy: dodany, 12 asercji.
+- Kontrola statyczna wykonana na pobranej zawartości gałęzi: 12/12 asercji spełnionych.
+- Oba osadzone skrypty JavaScript przeszły kontrolę składni w dodatkowej kontroli.
+- Android `:app:assembleDebug` dla PR HEAD: jeszcze niepotwierdzony.
+- Test na fizycznym urządzeniu: nie wykonany.
+- Wcześniejszy udany build z `main` nie zawiera zmian PR #6 i nie jest APK z mostem Stellarium.
+
+## Aktywacja walidacji Pull Request
+
+- PR #3 (`ci: run SYNTAX validation on pull requests`) został scalony do `main` metodą squash, commit: `c02710cfe925d2dad417ba5162c9485239f141f5`.
+- Workflow `.github/workflows/android-build.yml` ma teraz trigger `pull_request` dla zmian w aplikacji, skryptach, dokumentacji i konfiguracji Gradle/workflow.
+- Po scaleniu PR #3 odświeżono dokumentację na tej gałęzi, aby wywołać walidację PR #6. Wynik tego uruchomienia należy odnotować po zakończeniu GitHub Actions.
 
 ## Artefakty APK
 
-Brak APK z tej iteracji. Nie deklarujemy, że istniejący APK z wcześniejszego buildu zawiera Astro Share Bridge.
+Nie deklarujemy jeszcze APK z tej iteracji. Artefakt z wcześniejszego buildu `main` nie zawiera mostu Astro Share Bridge.
 
 ## Bezpieczeństwo i ryzyka
 
@@ -47,7 +53,7 @@ Brak APK z tej iteracji. Nie deklarujemy, że istniejący APK z wcześniejszego 
 
 ## Następny priorytet
 
-1. Zapewnić uruchamianie PR workflow z bazowej gałęzi i uzyskać zielony Android build.
+1. Uzyskać zielony Android build dla PR HEAD.
 2. Przetestować ręcznie tekst i obraz udostępniony z Stellarium Mobile na Androidzie.
 3. Dodać politykę retencji obrazów.
 4. Następnie zaprojektować parser SYNTAX-ASTRO/1.0, bez domyślania brakujących współrzędnych lub czasu obserwacji.
