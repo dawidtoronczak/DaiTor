@@ -12,6 +12,8 @@ assert.match(activity, /Intent\.ACTION_SEND/);
 assert.match(activity, /MAX_SHARED_IMAGE_BYTES = 20L \* 1024L \* 1024L/);
 assert.match(activity, /InternalStoragePathHandler/);
 assert.match(activity, /syntax:share/);
+assert.match(activity, /private var pageReady = false/);
+assert.match(activity, /!pageReady \|\| pendingShares\.isEmpty\(\)/);
 assert.match(html, /window\.addEventListener\("syntax:share"/);
 assert.match(html, /startsWith\("https:\/\/appassets\.androidplatform\.net\/shared\/"\)/);
 assert.match(html, /Tekst ze Stellarium przygotowany/);
