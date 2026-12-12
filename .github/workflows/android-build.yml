@@ -13,7 +13,7 @@ on:
       - "gradle.properties"
       - ".github/workflows/android-build.yml"
   pull_request:
-    branches: [ main ]
+    branches: [ main, feat/android-stellarium-share-bridge ]
     paths:
       - "app/**"
       - "scripts/**"
@@ -41,6 +41,8 @@ jobs:
         run: node scripts/check-webview.mjs
       - name: Test Android Share Bridge contract
         run: node scripts/test-android-share-bridge.mjs
+      - name: Test Delta Projection Engine
+        run: node scripts/test-delta-projection-engine.mjs
       - name: Validate independent corpus registry
         run: node scripts/check-corpora.mjs
       - name: Validate mathematics and knowledge seed

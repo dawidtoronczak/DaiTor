@@ -47,6 +47,16 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .provider-card h3{margin-bottom:5px}.provider-card p{font-size:13px;color:var(--muted)}
 .provider-state{font-size:11px;letter-spacing:.7px;color:var(--accent)}
 @media(max-width:520px){.global-entry{top:52px}.global-entry .entry-row{flex-wrap:wrap}.global-entry select{flex:1}.global-entry input{flex-basis:100%;order:2}.global-entry button{flex:1;order:3}}
+.delta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.delta-layer{border:1px solid var(--line);border-radius:10px;padding:12px;background:#141d2a}
+.delta-value{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600}
+.delta-vector-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.delta-vector-inputs input{min-width:0;margin:5px 0}
+.delta-visual{width:100%;background:#101925;border:1px solid var(--line);border-radius:10px}
+.delta-visual text{fill:var(--muted);font:11px system-ui}
+.delta-overlay{opacity:.53}
+@media(max-width:420px){.delta-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -63,6 +73,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
  <button data-workspace="projects">PROJECTS</button>
  <button data-workspace="history">HISTORY</button>
  <button data-workspace="settings">SETTINGS</button>
+ <button data-workspace="projection">Δ PROJECTION</button>
 </nav>
 <div id="moduleNav" aria-label="Moduły przestrzeni" class="module-nav"></div>
 <div id="astroShareInbox" class="panel" hidden role="region" aria-live="polite" style="margin:12px 16px">
@@ -123,6 +134,57 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
   <button class="primary" id="addCore">Dodaj do atlasu</button>
  </div>
  <div id="coresList"></div>
+</section>
+<section id="projection">
+ <h2>Δ PROJECTION ENGINE</h2>
+ <p class="muted">Nakładanie symbolicznej warstwy Drzewa Życia na dane astronomiczne ze Stellarium. Keter jest węzłem odniesienia, nie obiektem astronomicznym.</p>
+ <div class="delta-grid">
+  <div class="delta-layer"><div class="tag">WARSTWA BAZOWA</div><h3>Drzewo Życia</h3><p>Keter · wektor symboliczny <span class="delta-value">[0, 1, 0]</span></p><small>Układ abstrakcyjny SYNTAX_TREE_LAYOUT_1</small></div>
+  <div class="delta-layer"><div class="tag">WARSTWA NAKŁADANA</div><h3>Stellarium</h3><p>Wektor astronomiczny wprowadzany jawnie.</p><small>Brak automatycznego odczytu współrzędnych.</small></div>
+ </div>
+ <div class="panel">
+  <div class="tag">SEFIROT · WĘZŁY I KIERUNKI</div><p class="muted">Każda sefira jest osobnym węzłem w układzie SYNTAX_TREE_LAYOUT_1. Pozycje są znormalizowane i symboliczne.</p><div id="deltaSefirotNodes" class="delta-grid"></div><p class="muted">Relacje kierunkowe modelu: <span id="deltaPathCount">14</span> krawędzi. Wybór odniesienia w tej iteracji: Keter.</p>
+ </div>
+ <div class="panel">
+  <div class="tag">01 · DANE WEJŚCIOWE</div>
+  <h3>Wektor Stellarium</h3>
+  <label for="deltaStellariumFrame">Układ odniesienia / jednostka</label><input id="deltaStellariumFrame" value="UNSPECIFIED" placeholder="np. lokalny XYZ, jednostka umowna">
+  <div class="delta-vector-inputs"><label>X<input id="deltaSX" type="number" step="any" placeholder="X"></label><label>Y<input id="deltaSY" type="number" step="any" placeholder="Y"></label><label>Z<input id="deltaSZ" type="number" step="any" placeholder="Z"></label></div>
+  <hr>
+  <h3>Keter – pozycja po odwzorowaniu</h3>
+  <label for="deltaKeterFrame">Wspólny układ odniesienia / jednostka</label><input id="deltaKeterFrame" value="UNSPECIFIED" placeholder="Ten sam układ i jednostka co Stellarium">
+  <div class="delta-vector-inputs"><label>X<input id="deltaKX" type="number" step="any" placeholder="X"></label><label>Y<input id="deltaKY" type="number" step="any" placeholder="Y"></label><label>Z<input id="deltaKZ" type="number" step="any" placeholder="Z"></label></div>
+  <p class="muted">Wektor Keter jest pozycją uzyskaną przez mapowanie symbolicznego węzła do wspólnego układu. Transformacja początkowa jest jednostkowa; kalibracja musi być jawna.</p>
+  <label><input type="checkbox" id="deltaFramesAligned"> Potwierdzam, że oba wektory mają ten sam układ odniesienia i jednostki</label>
+ </div>
+ <div class="panel">
+  <div class="tag">02 · PARAMETRY PROJEKCJI</div>
+  <label for="deltaOpacity">Przezroczystość warstwy Stellarium: <b id="deltaOpacityValue">53%</b></label>
+  <input id="deltaOpacity" type="range" min="0" max="100" value="53">
+  <div class="row"><button class="primary" id="deltaCalculate">Oblicz Δ</button><button id="deltaSave">Zapisz konfigurację</button></div>
+  <p id="deltaStatus" class="muted" aria-live="polite">Oczekiwanie na współrzędne wejściowe. Nie podstawiono danych astronomicznych.</p>
+ </div>
+ <div class="panel">
+  <div class="tag">03 · WYNIK WEKTOROWY</div>
+  <h3>Δ = Stellarium − Keter</h3>
+  <p class="delta-value" id="deltaVectorResult">Δx = — · Δy = — · Δz = —</p>
+  <p id="deltaNormResult" class="muted">Norma wektora: —</p>
+  <p id="deltaDirectionResult" class="muted">Kierunek jednostkowy: —</p>
+  <svg id="deltaProjectionSvg" class="delta-visual" viewBox="0 0 360 190" role="img" aria-label="Schematyczna projekcja wektorów Keter i Stellarium">
+   <path d="M24 95H336 M180 16V174" stroke="#43536a" stroke-width="1"/>
+   <circle cx="180" cy="95" r="3" fill="#9aabc0"/>
+   <text x="340" y="88" text-anchor="end">X</text><text x="190" y="18">Y</text>
+   <text x="12" y="184">Schemat XY · Z w wartościach liczbowych</text>
+   <g id="deltaProjectionMarks"></g>
+  </svg>
+  <p class="muted">Rysunek XY jest schematyczny; dokładny wynik 3D znajduje się w wektorze powyżej. Nakładanie warstw nie oznacza, że model symboliczny jest pomiarem fizycznym.</p>
+ </div>
+ <div class="panel">
+  <div class="tag">04 · DOSTĘP DO WARSTW</div>
+  <div class="row"><button id="deltaStellariumHelp">STELLARIUM · instrukcja importu</button><button id="deltaSyntaxFocus" class="primary">SYNTAX · projekcja</button></div>
+  <p id="deltaStellariumHelpText" class="muted" hidden>Otwórz Stellarium Mobile, wybierz obiekt lub widok, użyj funkcji Udostępnij (jeśli dostępna) i wybierz SYNTAX. Otrzymane dane pojawią się w panelu ASTRO SHARE; współrzędne należy zweryfikować i wprowadzić powyżej.</p>
+  <pre id="deltaContract" class="muted" style="white-space:pre-wrap;overflow-wrap:anywhere">Kontrakt wyniku: SYNTAX-DELTA-PROJECTION/1.0</pre>
+ </div>
 </section>
 <section id="netu">
  <h2>NETU — siedem perspektyw analizy</h2>
@@ -352,6 +414,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 <script src="sif-engine.js"></script>
 <script src="pipeline-engine.js"></script>
 <script src="ai-provider-registry.js"></script>
+<script src="delta-projection-engine.js"></script>
 <script>
 "use strict";
 const KEY="syntax_mobile_01";
@@ -449,7 +512,8 @@ const WORKSPACES={
  models:[["netu","NETU"],["blueprint","BLUEPRINT"],["cosmo","COSMO"]],
  projects:[["projects","PROJECTS"]],
  history:[["history","HISTORY"]],
- settings:[["ai","AI CORE"],["backup","BACKUP"]]
+ settings:[["ai","AI CORE"],["backup","BACKUP"]],
+ projection:[["projection","Δ PROJECTION"],["netu","NETU"]]
 };
 function showModule(tab){
  document.querySelectorAll("main section").forEach(x=>x.classList.toggle("active",x.id===tab));
@@ -560,6 +624,42 @@ el("importData").onclick=async()=>{
  document.getElementById("astroShareDismiss").addEventListener("click",function(){panel.hidden=true;});
 })();
 
+(function(){
+ const nodeHost=document.getElementById("deltaSefirotNodes");
+ nodeHost.innerHTML=SyntaxDeltaProjection.sephirot.map(n=>'<div class="delta-layer"><b>'+n.label+'</b><div class="muted">ID: '+n.id+'</div><div>Pozycja: <span class="delta-value">['+n.position.join(", ")+']</span></div><div>Kierunek: <span class="delta-value">['+n.direction.join(", ")+']</span></div></div>').join("");
+ document.getElementById("deltaPathCount").textContent=String(SyntaxDeltaProjection.paths.length);
+ const ids=["deltaSX","deltaSY","deltaSZ","deltaKX","deltaKY","deltaKZ"];
+ const opacity=document.getElementById("deltaOpacity");
+ function readVector(prefix){return ["X","Y","Z"].map(axis=>{const v=document.getElementById("delta"+prefix+axis).value;if(v.trim()==="")return NaN;return Number(v);});}
+ function fmt(v){return Number(v).toFixed(6).replace(/\.0+$/,"").replace(/(\.\d*?)0+$/,"$1");}
+ function renderResult(r){
+  const status=document.getElementById("deltaStatus"),marks=document.getElementById("deltaProjectionMarks");
+  if(r.status!=="CALCULATED"){status.textContent=(r.errors||["Nie udało się obliczyć Δ."]).join(" ");return;}
+  const c=r.coordinates;
+  document.getElementById("deltaVectorResult").textContent="Δx = "+fmt(c.delta[0])+" · Δy = "+fmt(c.delta[1])+" · Δz = "+fmt(c.delta[2]);
+  document.getElementById("deltaNormResult").textContent="Norma wektora: "+fmt(c.deltaNorm);
+  document.getElementById("deltaDirectionResult").textContent="Kierunek jednostkowy: ["+c.direction.map(fmt).join(", ")+"]";
+  const points=[c.mappedKeter,c.stellariumVector],all=points.flatMap(p=>p.slice(0,2)),max=Math.max(1,...all.map(Math.abs)),scale=68/max;
+  const xy=p=>[180+p[0]*scale,95-p[1]*scale];
+  const a=xy(c.mappedKeter),b=xy(c.stellariumVector),op=Number(opacity.value)/100;
+  marks.innerHTML='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#65d6c4" stroke-width="2" stroke-dasharray="5 3" opacity="'+op+'"/><circle cx="'+a[0]+'" cy="'+a[1]+'" r="5" fill="#e6b85c"/><circle cx="'+b[0]+'" cy="'+b[1]+'" r="5" fill="#65d6c4" opacity="'+op+'"/><text x="'+(a[0]+7)+'" y="'+(a[1]-8)+'">Keter</text><text x="'+(b[0]+7)+'" y="'+(b[1]-8)+'">Stellarium</text>';
+  status.textContent="Δ obliczone. "+(c.deltaNorm===0?"Wektory pokrywają się.":"Wektor różnicy wyznaczony.")+" Kalibracja: "+r.calibration.status+".";
+  document.getElementById("deltaContract").textContent=JSON.stringify(r,null,2);
+  window.__syntaxDeltaLastResult=r;
+ }
+ opacity.addEventListener("input",()=>{document.getElementById("deltaOpacityValue").textContent=opacity.value+"%";document.getElementById("deltaProjectionSvg").style.opacity=String(Number(opacity.value)/100);});
+ document.getElementById("deltaCalculate").addEventListener("click",()=>{
+  const r=SyntaxDeltaProjection.calculate({stellariumVector:readVector("S"),keterAnchor:readVector("K"),opacity:Number(opacity.value),stellariumFrame:document.getElementById("deltaStellariumFrame").value.trim(),keterMappedFrame:document.getElementById("deltaKeterFrame").value.trim(),framesAligned:document.getElementById("deltaFramesAligned").checked});
+  renderResult(r);
+ });
+ document.getElementById("deltaSave").addEventListener("click",()=>{
+  const payload={schema:"SYNTAX-DELTA-CONFIG/1.0",baseLayer:"TREE_OF_LIFE",overlayLayer:"STELLARIUM",referenceNode:"KETER",analysis:"VECTOR",opacityPercent:Number(opacity.value),stellariumVector:readVector("S"),keterAnchor:readVector("K"),stellariumFrame:document.getElementById("deltaStellariumFrame").value,keterMappedFrame:document.getElementById("deltaKeterFrame").value,framesAligned:document.getElementById("deltaFramesAligned").checked,updatedAt:new Date().toISOString()};
+  try{localStorage.setItem("syntax_delta_projection_01",JSON.stringify(payload));document.getElementById("deltaStatus").textContent="Konfigurację zapisano lokalnie w osobnym kluczu SYNTAX. Nie zmieniono dotychczasowej bazy."; }catch(e){document.getElementById("deltaStatus").textContent="Nie udało się zapisać konfiguracji: "+e.message;}
+ });
+ document.getElementById("deltaStellariumHelp").addEventListener("click",()=>{const p=document.getElementById("deltaStellariumHelpText");p.hidden=!p.hidden;});
+ document.getElementById("deltaSyntaxFocus").addEventListener("click",()=>{document.getElementById("deltaStatus").scrollIntoView({behavior:"smooth",block:"center"});});
+ try{const saved=JSON.parse(localStorage.getItem("syntax_delta_projection_01")||"null");if(saved){ids.forEach((id,i)=>{const v=i<3?saved.stellariumVector?.[i]:saved.keterAnchor?.[i-3];if(Number.isFinite(v))document.getElementById(id).value=v;});if(Number.isFinite(saved.opacityPercent)){opacity.value=saved.opacityPercent;document.getElementById("deltaOpacityValue").textContent=saved.opacityPercent+"%";}document.getElementById("deltaFramesAligned").checked=saved.framesAligned===true;}}catch(_){}
+})();
 render();
 updateHome();
 showWorkspace("home");
