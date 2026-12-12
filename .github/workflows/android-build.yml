@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "0 1 * * *"
   push:
-    branches: [ main ]
+    branches: [ main, feat/android-stellarium-share-bridge ]
     paths:
       - "app/**"
       - "scripts/**"
