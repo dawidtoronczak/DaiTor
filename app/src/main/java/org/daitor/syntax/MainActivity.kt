@@ -18,6 +18,7 @@ class MainActivity : Activity() {
     private lateinit var syntaxView: WebView
     private lateinit var assetLoader: WebViewAssetLoader
     private val pendingShares = mutableListOf<JSONObject>()
+    private var pageReady = false
     private val sharedFilesDir: File by lazy { File(filesDir, "astro-share").apply { mkdirs() } }
 
     @Suppress("SetJavaScriptEnabled")
@@ -41,8 +42,13 @@ class MainActivity : Activity() {
                     request: WebResourceRequest
                 ) = assetLoader.shouldInterceptRequest(request.url)
 
+                override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
+                    pageReady = false
+                }
+
                 override fun onPageFinished(view: WebView, url: String) {
                     super.onPageFinished(view, url)
+                    pageReady = true
                     dispatchPendingShares()
                 }
             }
@@ -128,7 +134,7 @@ class MainActivity : Activity() {
     }
 
     private fun dispatchPendingShares() {
-        if (!::syntaxView.isInitialized || pendingShares.isEmpty()) return
+        if (!::syntaxView.isInitialized || !pageReady || pendingShares.isEmpty()) return
         val batch = pendingShares.toList()
         pendingShares.clear()
         batch.forEach { payload ->
