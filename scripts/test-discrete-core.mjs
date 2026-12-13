@@ -33,7 +33,7 @@ assert.deepEqual(Array.from(E.encodeBalancedTernary(1)),[1]);
 assert.deepEqual(Array.from(E.encodeBalancedTernary(2)),[1,-1]);
 assert.deepEqual(Array.from(E.encodeBalancedTernary(3)),[1,0]);
 assert.deepEqual(Array.from(E.encodeBalancedTernary(-2)),[-1,1]);
-assert.deepEqual(Array.from(E.encodeBalancedTernary(-4)),[-1,1,-1]);
+assert.deepEqual(Array.from(E.encodeBalancedTernary(-4)),[-1,-1]);
 for(let n=-1000;n<=1000;n++)assert.equal(E.decodeBalancedTernary(E.encodeBalancedTernary(n)),n);
 for(const n of [Number.MIN_SAFE_INTEGER,-999999,999999,Number.MAX_SAFE_INTEGER]){
   assert.equal(E.decodeBalancedTernary(E.encodeBalancedTernary(n)),n);
