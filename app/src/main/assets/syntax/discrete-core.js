@@ -29,6 +29,29 @@
   function allGates(){return GATE_NAMES.map(name=>({name,table:truthTable(name)}));}
   function selectBinary(control,gate0,gate1){if(!validBit(control))throw new TypeError("Selektor binarny wymaga 0 lub 1.");return control===0?gate0:gate1;}
   function selectBalancedTernary(control,minus,zero,plus){if(![-1,0,1].includes(control))throw new TypeError("Selektor zrównoważony wymaga -1, 0 lub +1.");return control===-1?minus:control===0?zero:plus;}
+  // Digits are returned most-significant first; only exact safe integers are supported.
+  function encodeBalancedTernary(value){
+    if(!Number.isSafeInteger(value))throw new TypeError("Kodowanie ternarne wymaga bezpiecznej liczby całkowitej JavaScript.");
+    if(value===0)return [0];
+    const digits=[];let n=value;
+    while(n!==0){
+      const remainder=n%3;
+      if(remainder===2){digits.push(-1);n=(n+1)/3;}
+      else if(remainder===-2){digits.push(1);n=(n-1)/3;}
+      else{digits.push(remainder);n=(n-remainder)/3;}
+    }
+    return digits.reverse();
+  }
+  function decodeBalancedTernary(digits){
+    if(!Array.isArray(digits)||digits.length===0)throw new TypeError("Zapis ternarny musi być niepustą tablicą cyfr.");
+    let value=0;
+    for(const digit of digits){
+      if(!validTernaryState(digit))throw new TypeError("Cyfra ternarna musi należeć do {-1, 0, +1}.");
+      value=value*3+digit;
+      if(!Number.isSafeInteger(value))throw new RangeError("Wynik przekracza bezpieczny zakres liczb całkowitych JavaScript.");
+    }
+    return value;
+  }
   function applyGateToPair(name,pair){if(!Array.isArray(pair)||pair.length!==2)return {valid:false,error:"Oczekiwano pary bitów."};return {valid:true,value:evaluateGate(name,pair[0],pair[1]),gate:name,input:pair.slice()};}
   function applySquareSymmetry(id,point){
     const s=SQUARE_SYMMETRIES.find(x=>x.id===id);
@@ -48,5 +71,5 @@
   }
   function squareSymmetries(){return SQUARE_SYMMETRIES.map(s=>({id:s.id,matrix:s.matrix.map(r=>r.slice()),offset:s.offset.slice(),determinant:determinant2x2(s.matrix)}));}
   function correlationParity(a,b){if(!validBit(a)||!validBit(b))throw new TypeError("Parzystość wymaga dwóch bitów.");return a^b;}
-  root.SyntaxDiscreteCore=Object.freeze({GATE_NAMES,GATE_TABLES,encodePair,decodePair,evaluateGate,truthTable,allGates,selectBinary,selectBalancedTernary,applyGateToPair,applySquareSymmetry,multiply2x2,determinant2x2,squareSymmetries,correlationParity});
+  root.SyntaxDiscreteCore=Object.freeze({GATE_NAMES,GATE_TABLES,encodePair,decodePair,evaluateGate,truthTable,allGates,selectBinary,selectBalancedTernary,encodeBalancedTernary,decodeBalancedTernary,applyGateToPair,applySquareSymmetry,multiply2x2,determinant2x2,squareSymmetries,correlationParity});
 })(typeof globalThis!=="undefined"?globalThis:this);
