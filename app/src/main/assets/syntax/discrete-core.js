@@ -19,6 +19,7 @@
     {id:"REFLECT_ANTIDIAGONAL",matrix:[[0,-1],[-1,0]],offset:[1,1]}
   ];
   const validBit=x=>x===0||x===1;
+  const validTernaryState=x=>x===-1||x===0||x===1;
   function encodePair(a,b){if(!validBit(a)||!validBit(b))throw new TypeError("Wejścia muszą być bitami 0 lub 1.");return (a<<1)|b;}
   function decodePair(index){if(!Number.isInteger(index)||index<0||index>3)throw new RangeError("Indeks stanu musi należeć do 0..3.");return [(index>>1)&1,index&1];}
   function evaluateGate(name,a,b){
