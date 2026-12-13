@@ -43,6 +43,6 @@ assert.throws(()=>E.encodeBalancedTernary(1.5),isVmTypeError);
 assert.throws(()=>E.encodeBalancedTernary(Number.MAX_SAFE_INTEGER+1),isVmTypeError);
 assert.throws(()=>E.decodeBalancedTernary([]),isVmTypeError);
 assert.throws(()=>E.decodeBalancedTernary([1,2,-1]),isVmTypeError);
-assert.throws(()=>E.decodeBalancedTernary([1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]),isVmRangeError);
+assert.throws(()=>E.decodeBalancedTernary(Array(40).fill(1)),isVmRangeError);
 
 console.log("SYNTAX Discrete Core: bramki, selektory, symetrie, algebra 2x2 oraz kodek ternarny — testy poprawne.");
