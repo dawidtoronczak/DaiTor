@@ -19,6 +19,7 @@
     {id:"REFLECT_ANTIDIAGONAL",matrix:[[0,-1],[-1,0]],offset:[1,1]}
   ];
   const validBit=x=>x===0||x===1;
+  const validTernaryState=x=>x===-1||x===0||x===1;
   function encodePair(a,b){if(!validBit(a)||!validBit(b))throw new TypeError("Wejścia muszą być bitami 0 lub 1.");return (a<<1)|b;}
   function decodePair(index){if(!Number.isInteger(index)||index<0||index>3)throw new RangeError("Indeks stanu musi należeć do 0..3.");return [(index>>1)&1,index&1];}
   function evaluateGate(name,a,b){
@@ -28,7 +29,13 @@
   function truthTable(name){if(!GATE_TABLES[name])throw new Error("Nieznana bramka.");return [0,1,2,3].map(i=>({input:decodePair(i),output:GATE_TABLES[name][i]}));}
   function allGates(){return GATE_NAMES.map(name=>({name,table:truthTable(name)}));}
   function selectBinary(control,gate0,gate1){if(!validBit(control))throw new TypeError("Selektor binarny wymaga 0 lub 1.");return control===0?gate0:gate1;}
-  function selectBalancedTernary(control,minus,zero,plus){if(![-1,0,1].includes(control))throw new TypeError("Selektor zrównoważony wymaga -1, 0 lub +1.");return control===-1?minus:control===0?zero:plus;}
+  function selectBalancedTernary(control,minus,zero,plus){if(!validTernaryState(control))throw new TypeError("Selektor zrównoważony wymaga -1, 0 lub +1.");return control===-1?minus:control===0?zero:plus;}
+  function projectNetu6DTo3D(vector){
+    if(!Array.isArray(vector)||vector.length!==6)throw new TypeError("Projekcja NETU wymaga wektora sześciu osi: +X, -X, +Y, -Y, +Z, -Z.");
+    if(!vector.every(validTernaryState))throw new TypeError("Każda współrzędna NETU musi być stanem -1, 0 lub +1; UNKNOWN nie jest zerem.");
+    const [plusX,minusX,plusY,minusY,plusZ,minusZ]=vector;
+    return [plusX-minusX,plusY-minusY,plusZ-minusZ];
+  }
   function applyGateToPair(name,pair){if(!Array.isArray(pair)||pair.length!==2)return {valid:false,error:"Oczekiwano pary bitów."};return {valid:true,value:evaluateGate(name,pair[0],pair[1]),gate:name,input:pair.slice()};}
   function applySquareSymmetry(id,point){
     const s=SQUARE_SYMMETRIES.find(x=>x.id===id);
@@ -48,5 +55,5 @@
   }
   function squareSymmetries(){return SQUARE_SYMMETRIES.map(s=>({id:s.id,matrix:s.matrix.map(r=>r.slice()),offset:s.offset.slice(),determinant:determinant2x2(s.matrix)}));}
   function correlationParity(a,b){if(!validBit(a)||!validBit(b))throw new TypeError("Parzystość wymaga dwóch bitów.");return a^b;}
-  root.SyntaxDiscreteCore=Object.freeze({GATE_NAMES,GATE_TABLES,encodePair,decodePair,evaluateGate,truthTable,allGates,selectBinary,selectBalancedTernary,applyGateToPair,applySquareSymmetry,multiply2x2,determinant2x2,squareSymmetries,correlationParity});
+  root.SyntaxDiscreteCore=Object.freeze({GATE_NAMES,GATE_TABLES,encodePair,decodePair,evaluateGate,truthTable,allGates,selectBinary,selectBalancedTernary,projectNetu6DTo3D,applyGateToPair,applySquareSymmetry,multiply2x2,determinant2x2,squareSymmetries,correlationParity});
 })(typeof globalThis!=="undefined"?globalThis:this);
