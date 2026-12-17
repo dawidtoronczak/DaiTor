@@ -2,7 +2,7 @@
 
 ## Decyzja cyklu
 
-Nie dodano kodu produkcyjnego. Na dzień audytu istnieje 9 otwartych PR (#1, #2, #4–#11). Kilka z nich dotyczy podstawowych kontraktów, geometrii, pamięci i projekcji; dokładanie następnej funkcji przed przeglądem kolejki zwiększa ryzyko rozbieżnych gałęzi. Bezpiecznym usprawnieniem jest jawna bramka integracyjna i uporządkowanie backlogu. Ten raport nie scala żadnej zmiany.
+Nie dodano kodu produkcyjnego. Na dzień audytu istnieje 10 otwartych PR (#1, #2, #4–#11). Kilka z nich dotyczy podstawowych kontraktów, geometrii, pamięci i projekcji; dokładanie następnej funkcji przed przeglądem kolejki zwiększa ryzyko rozbieżnych gałęzi. Bezpiecznym usprawnieniem jest jawna bramka integracyjna i uporządkowanie backlogu. Ten raport nie scala żadnej zmiany.
 
 ## Źródła sprawdzone
 
