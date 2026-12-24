@@ -4,6 +4,7 @@ import json, os, sqlite3, threading, uuid
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
+from domain_contract import validate_record, VERSION as DOMAIN_VERSION
 DB_PATH=os.environ.get("SYNTAX_DB_PATH","/data/syntax-runtime.sqlite3")
 TOKEN=os.environ.get("SYNTAX_RUNTIME_TOKEN","")
 HOST=os.environ.get("SYNTAX_HOST","0.0.0.0")
@@ -18,7 +19,7 @@ def init_db():
  with connect() as c:
   c.executescript("""CREATE TABLE IF NOT EXISTS tasks(task_id TEXT PRIMARY KEY,process_id TEXT NOT NULL,parent_task_id TEXT,title TEXT NOT NULL,description TEXT NOT NULL,status TEXT NOT NULL,priority TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,progress INTEGER NOT NULL DEFAULT 0,result_json TEXT);
   CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT UNIQUE NOT NULL,task_id TEXT NOT NULL,event_type TEXT NOT NULL,actor_id TEXT NOT NULL,created_at TEXT NOT NULL,payload_json TEXT NOT NULL,FOREIGN KEY(task_id) REFERENCES tasks(task_id));
-  CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status,created_at);CREATE INDEX IF NOT EXISTS idx_events_task ON events(task_id,seq);CREATE TABLE IF NOT EXISTS idempotency_keys(idempotency_key TEXT PRIMARY KEY,task_id TEXT NOT NULL UNIQUE,created_at TEXT NOT NULL,FOREIGN KEY(task_id) REFERENCES tasks(task_id));""")
+  CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status,created_at);CREATE INDEX IF NOT EXISTS idx_events_task ON events(task_id,seq);CREATE TABLE IF NOT EXISTS idempotency_keys(idempotency_key TEXT PRIMARY KEY,task_id TEXT NOT NULL UNIQUE,created_at TEXT NOT NULL,FOREIGN KEY(task_id) REFERENCES tasks(task_id));CREATE TABLE IF NOT EXISTS domain_records(workspace_id TEXT NOT NULL,record_id TEXT NOT NULL,record_type TEXT NOT NULL,revision INTEGER NOT NULL,visibility TEXT NOT NULL,record_json TEXT NOT NULL,updated_at TEXT NOT NULL,PRIMARY KEY(workspace_id,record_id));CREATE TABLE IF NOT EXISTS domain_events(seq INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT UNIQUE NOT NULL,workspace_id TEXT NOT NULL,entity_type TEXT NOT NULL,entity_id TEXT NOT NULL,operation TEXT NOT NULL,actor_id TEXT NOT NULL,device_id TEXT,base_revision INTEGER NOT NULL,created_at TEXT NOT NULL,payload_json TEXT NOT NULL);CREATE INDEX IF NOT EXISTS idx_domain_events_workspace_seq ON domain_events(workspace_id,seq);""")
 def event(c,task_id,kind,actor,payload):
  c.execute("INSERT INTO events(event_id,task_id,event_type,actor_id,created_at,payload_json) VALUES(?,?,?,?,?,?)",(str(uuid.uuid4()),task_id,kind,actor,now(),json.dumps(payload or {},ensure_ascii=False)))
 def task_dict(row):
@@ -48,6 +49,15 @@ class Handler(BaseHTTPRequestHandler):
    after=max(0,int(parse_qs(p.query).get("after",[0])[0]))
    with connect() as c:rows=c.execute("SELECT * FROM events WHERE seq>? ORDER BY seq LIMIT 500",(after,)).fetchall()
    self.send(200,{"items":[{**dict(x),"payload":json.loads(x["payload_json"])} for x in rows]});return
+  parts=p.path.strip("/").split("/")
+  if len(parts)==4 and parts[:2]==["v1","workspaces"] and parts[3]=="records":
+   workspace=parts[2]
+   with connect() as c:rows=c.execute("SELECT record_json FROM domain_records WHERE workspace_id=? ORDER BY updated_at DESC LIMIT 1000",(workspace,)).fetchall()
+   self.send(200,{"schema_version":DOMAIN_VERSION,"items":[json.loads(x["record_json"]) for x in rows]});return
+  if len(parts)==4 and parts[:2]==["v1","workspaces"] and parts[3]=="events":
+   workspace=parts[2];after=max(0,int(parse_qs(p.query).get("after",[0])[0]))
+   with connect() as c:rows=c.execute("SELECT * FROM domain_events WHERE workspace_id=? AND seq>? ORDER BY seq LIMIT 500",(workspace,after)).fetchall()
+   self.send(200,{"items":[{**dict(x),"payload":json.loads(x["payload_json"])} for x in rows]});return
   self.send(404,{"error":"NOT_FOUND"})
  def do_POST(self):
   if not self.authorized():self.send(401,{"error":"UNAUTHORIZED"});return
@@ -74,6 +84,21 @@ class Handler(BaseHTTPRequestHandler):
     if idem:c.execute("INSERT INTO idempotency_keys(idempotency_key,task_id,created_at) VALUES(?,?,?)",(idem,task_id,stamp))
     event(c,task_id,"TASK_CREATED","OWNER",{"runtime_schema":SCHEMA});event(c,task_id,"TASK_WAITING_AGENT_BACKEND","SYNTAX_RUNTIME",{"note":"Persisted; no model adapter configured."})
    self.send(201,{"task_id":task_id,"process_id":process_id,"status":"WAITING_AGENT_BACKEND","created_at":stamp});return
+  parts=p.strip("/").split("/")
+  if len(parts)==4 and parts[:2]==["v1","workspaces"] and parts[3]=="records":
+   workspace=parts[2];record=data.get("record");check=validate_record(record)
+   if not check["valid"]:self.send(422,{"error":"INVALID_RECORD","details":check["errors"]});return
+   if record.get("workspace_id")!=workspace:self.send(422,{"error":"WORKSPACE_MISMATCH"});return
+   record_id=record["id"];record_type=record["type"];visibility=record.get("visibility","PRIVATE");revision=int(record.get("revision",1));stamp=now()
+   event_id=str(data.get("event_id") or uuid.uuid4());actor=str(data.get("actor_id") or "OWNER");device=data.get("device_id");base_revision=int(data.get("base_revision",0))
+   with connect() as c:
+    existing=c.execute("SELECT revision FROM domain_records WHERE workspace_id=? AND record_id=?",(workspace,record_id)).fetchone()
+    if existing and revision<=existing["revision"]:
+     self.send(409,{"error":"REVISION_CONFLICT","current_revision":existing["revision"],"candidate_revision":revision});return
+    c.execute("INSERT INTO domain_records(workspace_id,record_id,record_type,revision,visibility,record_json,updated_at) VALUES(?,?,?,?,?,?,?) ON CONFLICT(workspace_id,record_id) DO UPDATE SET record_type=excluded.record_type,revision=excluded.revision,visibility=excluded.visibility,record_json=excluded.record_json,updated_at=excluded.updated_at",(workspace,record_id,record_type,revision,visibility,json.dumps(record,ensure_ascii=False),stamp))
+    c.execute("INSERT INTO domain_events(event_id,workspace_id,entity_type,entity_id,operation,actor_id,device_id,base_revision,created_at,payload_json) VALUES(?,?,?,?,?,?,?,?,?,?)",(event_id,workspace,record_type,record_id,"UPSERT",actor,device,base_revision,stamp,json.dumps({"record":record},ensure_ascii=False)))
+    seq=c.execute("SELECT last_insert_rowid()").fetchone()[0]
+   self.send(201,{"accepted":True,"event_id":event_id,"workspace_sequence":seq,"record_id":record_id,"revision":revision});return
   if p.startswith("/v1/tasks/") and p.endswith("/events"):
    task_id=p.split("/")[3]
    with connect() as c:
