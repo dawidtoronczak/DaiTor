@@ -1649,6 +1649,44 @@
         "korpus-źródłowy",
         "planety"
       ]
+    },
+    {
+      "id": "SCRIPT-HEBREW",
+      "kind": "concept",
+      "title": "Alfabet hebrajski",
+      "definition": "Pismo alfabetyczne zapisywane od prawej do lewej; standardowy alfabet składa się z 22 liter spółgłoskowych. Znaki samogłoskowe i warianty ortograficzne należy modelować osobno.",
+      "domain_ids": [
+        "LETTER-NUMBER-SYSTEMS"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Opis alfabetu należy oddzielić od systemów przypisywania literom wartości liczbowych, takich jak gematria.",
+        "Historyczne warianty pisma i ortografii wymagają osobnych rekordów."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "HISTORICAL",
+      "version": "0.2.1",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Hebrew alphabet and writing system",
+          "claim_scope": "Opis ramowy alfabetu; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "NUM-BASE-POSITIONAL"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "pismo",
+        "hebrajski"
+      ]
     }
   ]
 }
