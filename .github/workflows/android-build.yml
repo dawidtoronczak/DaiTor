@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "0 1 * * *"
   push:
-    branches: [ main ]
+    branches: [ "**" ]
     paths:
       - "app/**"
       - "scripts/**"
@@ -84,7 +84,23 @@ jobs:
         with:
           gradle-version: "8.9"
       - name: Build debug APK
+        env:
+          SYNTAX_VERSION_CODE: ${{ github.run_number }}
+          SYNTAX_VERSION_NAME: 0.3.${{ github.run_number }}
+          SYNTAX_BUILD_SHA: ${{ github.sha }}
+          SYNTAX_BUILD_REF: ${{ github.ref_name }}
         run: gradle --no-daemon :app:assembleDebug
+      - name: Create build manifest
+        env:
+          SYNTAX_VERSION_CODE: ${{ github.run_number }}
+          SYNTAX_VERSION_NAME: 0.3.${{ github.run_number }}
+          SYNTAX_BUILD_SHA: ${{ github.sha }}
+          SYNTAX_BUILD_REF: ${{ github.ref_name }}
+          SYNTAX_RUN_ID: ${{ github.run_id }}
+          SYNTAX_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          mkdir -p app/build/outputs/apk/debug
+          node -e 'const fs=require("fs"); const m={applicationId:"org.daitor.syntax.debug",versionCode:Number(process.env.SYNTAX_VERSION_CODE),versionName:process.env.SYNTAX_VERSION_NAME,commit:process.env.SYNTAX_BUILD_SHA,branch:process.env.SYNTAX_BUILD_REF,runId:process.env.SYNTAX_RUN_ID,runNumber:Number(process.env.SYNTAX_RUN_NUMBER),artifact:"syntax-mobile-debug"}; fs.writeFileSync("app/build/outputs/apk/debug/build-info.json",JSON.stringify(m,null,2));'
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
