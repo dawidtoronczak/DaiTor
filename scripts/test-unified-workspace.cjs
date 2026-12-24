@@ -45,4 +45,15 @@ assert.equal(netuGraph.records.filter(r=>r.type==="NODE").length,netuSeed.axes.l
 assert.equal(netuGraph.records.filter(r=>r.type==="RELATION").length,3);
 assert.equal(netuGraph.records.filter(r=>r.type==="CORPUS").length,1);
 assert.deepEqual(Netu.importDomainGraph(netuGraph),netuSeed,"NETU adapter preserves the complete source model on round-trip");
-console.log("SYNTAX Core + Sync + COSMOS + NETU Unified Domain Adapter tests: OK");
+
+const knowledgeSeed=require("../app/src/main/assets/syntax/knowledge-seed.json");
+const Knowledge=require("../app/src/main/assets/syntax/knowledge-domain-adapter.js");
+const knowledgeGraph=Knowledge.toDomainGraph(knowledgeSeed,"ws-knowledge-test");
+assert.equal(knowledgeGraph.valid,true,JSON.stringify(knowledgeGraph.validation.errors));
+assert.equal(knowledgeGraph.records.filter(r=>r.type==="NODE").length,knowledgeSeed.nodes.length);
+assert.equal(knowledgeGraph.records.filter(r=>r.type==="CORPUS").length,1);
+assert.ok(knowledgeGraph.records.some(r=>r.type==="SOURCE"),"Provenance must become shared SOURCE records.");
+assert.deepEqual(Knowledge.importDomainGraph(knowledgeGraph),knowledgeSeed,"Knowledge adapter preserves all source fields on round-trip");
+assert.equal(Knowledge.status("MATHEMATICAL_DEFINITION"),"MATHEMATICAL");
+assert.equal(Knowledge.status("TRADITIONAL_CLAIM"),"TRADITIONAL");
+console.log("SYNTAX Core + Sync + COSMOS + NETU + KNOWLEDGE Unified Domain Adapter tests: OK");
