@@ -43,6 +43,8 @@ jobs:
         run: node scripts/test-unified-workspace.cjs
       - name: Test Agent orchestration and authorization contracts
         run: node scripts/test-agent-orchestration.cjs
+      - name: Test hosted Agent Runtime API
+        run: python -m unittest discover -s infra/agent-runtime -p 'test_*.py' -v
       - name: Validate independent corpus registry
         run: node scripts/check-corpora.mjs
       - name: Validate mathematics and knowledge seed
