@@ -19,7 +19,7 @@ new vm.Script(translationEngine, { filename: "translation-engine.js" });
 console.log("SYNTAX WebView: składnia JavaScript poprawna; wymagane elementy NETU, Representation i Translation obecne.");
 
 // External scripts must be closed individually; an unclosed script element swallows all following markup.
-const externalScripts = [...html.matchAll(/<script\\s+src="[^"]+">/g)];
+const externalScripts = [...html.matchAll(/<script\s+src="[^"]+">/g)];
 for (const match of externalScripts) {
   const close = html.indexOf("</script>", match.index + match[0].length);
   const nextOpen = html.indexOf("<script", match.index + match[0].length);
