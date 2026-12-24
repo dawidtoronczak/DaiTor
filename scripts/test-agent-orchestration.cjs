@@ -1,0 +1,18 @@
+"use strict";
+const assert=require("node:assert/strict");
+const A=require("../app/src/main/assets/syntax/agent-orchestration-engine.js");
+const r=A.createRegistry();
+assert.equal(A.validateRegistry(r).ok,true);
+assert.throws(()=>A.createTask(r,{title:"bez zgody"}),/Brak aktywnej zgody/);
+const grant=A.grantAuthorization(r,{scopes:["task.orchestration","task.read","task.report"]});
+const {task,agent}=A.createTask(r,{title:"Zbadaj architekturę",role:"RESEARCH"});
+assert.equal(task.status,"WAITING_RUNTIME");
+assert.equal(agent.status,"PLANNED");
+assert.equal(task.assigned_agents[0],agent.agent_id);
+assert.equal(A.transitionTask(r,task.task_id,"RUNNING").status,"RUNNING");
+assert.equal(A.transitionTask(r,task.task_id,"COMPLETED",{progress:100,result:{summary:"ok"}}).progress,100);
+assert.equal(A.revokeAuthorization(r,grant.grant_id),true);
+assert.equal(A.activeGrant(r),null);
+assert.throws(()=>A.createTask(r,{title:"po cofnięciu"}),/Brak aktywnej zgody/);
+assert.equal(A.validateRegistry(A.snapshot(r)).ok,true);
+console.log("SYNTAX Agent Orchestration Contract tests: OK");
