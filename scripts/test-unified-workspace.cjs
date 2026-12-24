@@ -11,7 +11,7 @@ assert.equal(E.applyCommand(s,"przezroczystość 53%").value,53);
 assert.equal(E.applyCommand(s,"przezroczystość 150%").ok,false);
 assert.equal(E.applyCommand(s,"pokaż niebo").action,"VIEW_COSMOS");
 assert.equal(s.outbox.length,4,"Każda lokalna zmiana powinna utworzyć zdarzenie Outbox.");
-assert.ok(s.outbox.every(e=>E.validateChangeEvent(e).ok));
+assert.ok(s.outbox.every(e=>E.validateChangeEvent(e).ok));\nconst beforeRevision=a.revision;E.recordLocalUpdate(s,"Node",a.id,{description:"zmiana testowa"});assert.equal(a.revision,beforeRevision+1);assert.equal(s.outbox.at(-1).operation,"UPDATE");assert.equal(s.outbox.at(-1).base_revision,beforeRevision);
 const remote=E.createChangeEvent({workspaceId:"w1",resourceType:"Node",resourceId:"remote-1",operation:"CREATE",actorId:"u2",deviceId:"d2",baseRevision:0,payload:{record:{id:"remote-1",label:"Vega",revision:1}}});
 assert.equal(E.applyRemoteEvent(s,remote,1).status,"APPLIED");
 assert.equal(E.applyRemoteEvent(s,remote,1).status,"DUPLICATE","Powtórne zdarzenie musi być idempotentne.");
