@@ -3,6 +3,8 @@ const assert=require("node:assert/strict");
 const E=require("../app/src/main/assets/syntax/cosmos-engine.js");
 const s=E.createWorkspaceState(),a=E.addNode(s,{label:"Saturn",status:"TRADITIONAL"}),b=E.addNode(s,{label:"Ołów"});
 assert.equal(s.nodes.length,2);
+const rich=E.addNode(s,{label:"Rekord metadanych",domainIds:["KABBALAH"],sourceIds:["SRC-1"],provenance:[{source_id:"SRC-1",note:"test"}],assumptions:["hipoteza"],tags:["test"],representations:{hebrew:"א"},attributes:{layer:"symbolic"}});
+assert.deepEqual(rich.domainIds,["KABBALAH"]);assert.deepEqual(rich.provenance,[{source_id:"SRC-1",note:"test"}]);assert.deepEqual(rich.representations,{hebrew:"א"});
 assert.throws(()=>E.addRelation(s,{fromId:a.id,toId:"missing"}),/istniejące węzły/);
 const rel=E.addRelation(s,{fromId:a.id,toId:b.id,type:"CORRESPONDS_TO",status:"TRADITIONAL"});
 const c=E.addComplex(s,{label:"Kompleks testowy",nodeIds:[a.id,b.id],relationIds:[rel.id]});
