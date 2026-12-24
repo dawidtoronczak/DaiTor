@@ -56,4 +56,14 @@ assert.ok(knowledgeGraph.records.some(r=>r.type==="SOURCE"),"Provenance must bec
 assert.deepEqual(Knowledge.importDomainGraph(knowledgeGraph),knowledgeSeed,"Knowledge adapter preserves all source fields on round-trip");
 assert.equal(Knowledge.status("MATHEMATICAL_DEFINITION"),"MATHEMATICAL");
 assert.equal(Knowledge.status("TRADITIONAL_CLAIM"),"TRADITIONAL");
-console.log("SYNTAX Core + Sync + COSMOS + NETU + KNOWLEDGE Unified Domain Adapter tests: OK");
+
+const blueprint=require("../app/src/main/assets/syntax/blueprint.json");
+const Mind=require("../app/src/main/assets/syntax/mind-domain-adapter.js");
+const mindGraph=Mind.toDomainGraph(blueprint,"ws-mind-test");
+assert.equal(mindGraph.valid,true,JSON.stringify(mindGraph.validation.errors));
+assert.equal(mindGraph.records.filter(r=>r.type==="NODE"&&r.attributes?.perspective_id).length,blueprint.perspectives.length);
+assert.equal(mindGraph.records.find(r=>r.id==="mind-proposal-formula").epistemic_status,"HYPOTHESIS");
+const mindSnapshot=Mind.importBlueprintSnapshot(mindGraph);
+assert.deepEqual(mindSnapshot.perspectives,blueprint.perspectives);
+assert.equal(mindSnapshot.proposal_status,"HYPOTHESIS","Unconfirmed MIND proposal must remain explicitly provisional");
+console.log("SYNTAX Core + Sync + COSMOS + NETU + KNOWLEDGE + MIND Unified Domain Adapter tests: OK");
