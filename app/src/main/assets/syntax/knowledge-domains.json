@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "Rejestr domen tematycznych korpusu wiedzy SYNTAX. Oddzielony od taksonomii matematyki.",
+  "domains": [
+    {
+      "id": "LETTER-NUMBER-SYSTEMS",
+      "label": "Systemy pisma i wartości liter",
+      "scope": "Alfabety, transliteracja i tradycje przypisywania wartości liczbowych literom."
+    },
+    {
+      "id": "CHALDEAN-ASTROLOGY",
+      "label": "Astronomia i astrologia mezopotamska oraz hellenistyczna",
+      "scope": "Historyczne modele geocentryczne, planety klasyczne i porządek chaldejski."
+    },
+    {
+      "id": "SYMBOLIC-SYSTEMS",
+      "label": "Systemy symboliczne",
+      "scope": "Struktury symboliczne i ich warianty historyczne."
+    },
+    {
+      "id": "KABBALAH",
+      "label": "Kabała",
+      "scope": "Tradycje żydowskiej mistyki i późniejsze systematyzacje sefirotyczne."
+    }
+  ]
+}

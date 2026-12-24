@@ -1,9 +1,9 @@
 {
   "schema_version": "0.1.0",
-  "dataset_id": "SYNTAX-MATH-SEED-001",
-  "status": "initial_seed_from_project_work",
-  "notice": "To początkowy zestaw definicji i modeli do dalszej walidacji. Nie jest pełnym podręcznikiem ani kompletnym korpusem matematyki.",
-  "provenance_policy": "Wpisy zrekonstruowane z dotychczasowych ustaleń SYNTAX oznaczono jako pochodzące z rozmów projektowych; nie przypisano im fikcyjnych publikacji.",
+  "dataset_id": "SYNTAX-KNOWLEDGE-SEED-002",
+  "status": "expanded_structured_seed_pending_source_verification",
+  "notice": "Rozszerzony zestaw startowy. Rekordy TRADITIONAL opisują konwencje tradycji; HISTORICAL oznacza ostrożne twierdzenia historyczne. Powiązania są jawnie typowane i nie oznaczają automatycznie zależności historycznej.",
+  "provenance_policy": "Źródła wskazane na poziomie tradycji/rodzaju tekstu, bez fikcyjnych numerów stron. Weryfikacja bibliograficzna i lokalizatory tekstowe pozostają zadaniem kolejnej iteracji.",
   "nodes": [
     {
       "id": "NUM-BASE-POSITIONAL",
@@ -696,6 +696,996 @@
       "tags": [
         "matematyka",
         "SYNTAX"
+      ]
+    },
+    {
+      "id": "SCRIPT-HEBREW-ABJAD",
+      "kind": "concept",
+      "title": "Alfabet hebrajski i wartości liter",
+      "definition": "22 litery; standardowy porządek alef–taw. Wartości podstawowe: 1–9, dziesiątki 10–90, setki 100–400; warianty końcowych liter należy przechowywać osobno.",
+      "domain_ids": [
+        "LETTER-NUMBER-SYSTEMS"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Wartości liter są konwencją tradycji pisma i gematrii, nie dowodem związku etymologicznego."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Hebrew alphabet; standard gematria (mispar hechrechi)",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "SCRIPT-HEBREW",
+        "NUM-BASE-POSITIONAL"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "pismo"
+      ]
+    },
+    {
+      "id": "SCRIPT-GREEK-ISOPSEPHY",
+      "kind": "concept",
+      "title": "Alfabet grecki i izopsefia",
+      "definition": "Klasyczny system liczbowy używa 24 liter oraz trzech znaków liczbowych archaicznych: stigma, koppa i sampi; zakresy jedności, dziesiątek i setek.",
+      "domain_ids": [
+        "LETTER-NUMBER-SYSTEMS"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Należy rozróżniać zapis alfabetem greckim od późniejszych transliteracji i wariantów."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Greek alphabetic numerals; isopsephy",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "NUM-BASE-POSITIONAL"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "pismo"
+      ]
+    },
+    {
+      "id": "SCRIPT-ARABIC-ABJAD",
+      "kind": "concept",
+      "title": "Abżad – arabski system wartości liter",
+      "definition": "Porządek abjad przypisuje wartości literom w układzie: abjad, hawwaz, hutti, kalaman, sa'fas, qarashat, thakhadh, daghaz.",
+      "domain_ids": [
+        "LETTER-NUMBER-SYSTEMS"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Istnieją regionalne warianty; rekord bazowy nie rozstrzyga wszystkich odmian."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Arabic abjad numerals",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "NUM-BASE-POSITIONAL"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "pismo"
+      ]
+    },
+    {
+      "id": "SCRIPT-LATIN-ALPHABET",
+      "kind": "concept",
+      "title": "Alfabet łaciński",
+      "definition": "Alfabet łaciński jest pismem alfabetycznym wywodzącym się historycznie z alfabetu etruskiego, a pośrednio z greckiego.",
+      "domain_ids": [
+        "LETTER-NUMBER-SYSTEMS"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Kierunek historycznego zapożyczenia nie oznacza, że łaciński alfabet ma klasyczny, jednolity system wartości liczbowych."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "HISTORICAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Latin alphabet; Etruscan and Greek transmission",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "SCRIPT-GREEK-ISOPSEPHY"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "pismo"
+      ]
+    },
+    {
+      "id": "NUM-GEMATRIA-MISPAR-HECHRECHI",
+      "kind": "concept",
+      "title": "Gematria – mispar hechrechi",
+      "definition": "Podstawowy system wartości hebrajskich liter: alef=1 … tet=9; yod=10 … qof=100; resh=200, shin=300, taw=400.",
+      "domain_ids": [
+        "LETTER-NUMBER-SYSTEMS"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "To opis konwencji; interpretacje mistyczne wymagają osobnego rekordu i źródła."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Hebrew gematria; mispar hechrechi",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "SCRIPT-HEBREW-ABJAD"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "tradycja"
+      ]
+    },
+    {
+      "id": "NUM-GREEK-ISOPSEPHY",
+      "kind": "concept",
+      "title": "Izopsefia grecka",
+      "definition": "Praktyka sumowania liczbowych wartości liter greckich w wyrazie lub frazie.",
+      "domain_ids": [
+        "LETTER-NUMBER-SYSTEMS"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Równość sum nie dowodzi wspólnego pochodzenia słów ani historycznego związku."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Greek isopsephy",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "SCRIPT-GREEK-ISOPSEPHY"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "tradycja"
+      ]
+    },
+    {
+      "id": "NUM-ARABIC-ABJAD",
+      "kind": "concept",
+      "title": "Wartości liczbowe abżad",
+      "definition": "System liczbowy oparty na tradycyjnym porządku liter arabskich; wartości przypisane są do liter, a nie do ich współczesnej kolejności alfabetycznej.",
+      "domain_ids": [
+        "LETTER-NUMBER-SYSTEMS"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Warianty maghrebi i wschodnie wymagają osobnych tabel."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Arabic abjad numerals",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "SCRIPT-ARABIC-ABJAD"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "tradycja"
+      ]
+    },
+    {
+      "id": "CHALDEAN-ORDER",
+      "kind": "concept",
+      "title": "Porządek chaldejski planet",
+      "definition": "Tradycyjna kolejność planetarna: Saturn, Jowisz, Mars, Słońce, Wenus, Merkury, Księżyc; odpowiada malejącej prędkości dobowego ruchu pozornego w klasycznym modelu geocentrycznym.",
+      "domain_ids": [
+        "CHALDEAN-ASTROLOGY"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Określenie 'chaldejski' jest historyczną nazwą tradycji astrologicznej; nie dowodzi, że wszystkie elementy powstały w jednym miejscu."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Hellenistic astrology; planetary hours tradition",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "PLANET-SATURN",
+        "PLANET-JUPITER",
+        "PLANET-MARS",
+        "PLANET-SUN",
+        "PLANET-VENUS",
+        "PLANET-MERCURY",
+        "PLANET-MOON"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "tradycja"
+      ]
+    },
+    {
+      "id": "TREE-LIFE",
+      "kind": "concept",
+      "title": "Drzewo Życia – układ dziesięciu sefirot",
+      "definition": "Schemat dziesięciu sefirot i łączących je ścieżek w tradycjach kabały żydowskiej; układy i interpretacje zmieniają się zależnie od źródła i epoki.",
+      "domain_ids": [
+        "SYMBOLIC-SYSTEMS"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Nie istnieje jedna niezmienna historyczna plansza Drzewa Życia dla wszystkich szkół."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Sefer Yetzirah; Bahir; Zohar; later kabbalistic diagrams",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "SEF-KETER",
+        "SEF-CHOKHMAH",
+        "SEF-BINAH",
+        "SEF-CHESED",
+        "SEF-GEVURAH",
+        "SEF-TIFERET",
+        "SEF-NETZACH",
+        "SEF-HOD",
+        "SEF-YESOD",
+        "SEF-MALKHUT"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "tradycja"
+      ]
+    },
+    {
+      "id": "SEF-KETER",
+      "kind": "concept",
+      "title": "Keter – Korona",
+      "definition": "Pierwsza sefira w wielu późniejszych układach Drzewa Życia; interpretowana jako najwyższa zasada emanacji.",
+      "domain_ids": [
+        "KABBALAH"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Opis teologiczno-symboliczny, nie twierdzenie fizyczne."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Kabbalistic Tree of Life traditions",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "TREE-LIFE"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "sefirot"
+      ]
+    },
+    {
+      "id": "SEF-CHOKHMAH",
+      "kind": "concept",
+      "title": "Chokhmah – Mądrość",
+      "definition": "Sefira tradycyjnie wiązana z mądrością i zasadą aktywną; pozycja i atrybuty zależą od szkoły.",
+      "domain_ids": [
+        "KABBALAH"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Interpretacja symboliczna."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Kabbalistic Tree of Life traditions",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "TREE-LIFE"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "sefirot"
+      ]
+    },
+    {
+      "id": "SEF-BINAH",
+      "kind": "concept",
+      "title": "Binah – Zrozumienie",
+      "definition": "Sefira tradycyjnie wiązana ze zrozumieniem, formą i zasadą przyjmującą.",
+      "domain_ids": [
+        "KABBALAH"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Interpretacja symboliczna."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Kabbalistic Tree of Life traditions",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "TREE-LIFE"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "sefirot"
+      ]
+    },
+    {
+      "id": "SEF-CHESED",
+      "kind": "concept",
+      "title": "Chesed – Łaska",
+      "definition": "Sefira tradycyjnie wiązana z łaską, hojnością i ekspansją.",
+      "domain_ids": [
+        "KABBALAH"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Interpretacja symboliczna."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Kabbalistic Tree of Life traditions",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "TREE-LIFE"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "sefirot"
+      ]
+    },
+    {
+      "id": "SEF-GEVURAH",
+      "kind": "concept",
+      "title": "Gevurah – Surowość",
+      "definition": "Sefira tradycyjnie wiązana z siłą, ograniczeniem i sądem.",
+      "domain_ids": [
+        "KABBALAH"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Interpretacja symboliczna."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Kabbalistic Tree of Life traditions",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "TREE-LIFE"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "sefirot"
+      ]
+    },
+    {
+      "id": "SEF-TIFERET",
+      "kind": "concept",
+      "title": "Tiferet – Piękno",
+      "definition": "Sefira tradycyjnie wiązana z harmonią i równowagą w wielu diagramach kabały.",
+      "domain_ids": [
+        "KABBALAH"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Interpretacja symboliczna."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Kabbalistic Tree of Life traditions",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "TREE-LIFE"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "sefirot"
+      ]
+    },
+    {
+      "id": "SEF-NETZACH",
+      "kind": "concept",
+      "title": "Netzach – Zwycięstwo",
+      "definition": "Sefira tradycyjnie wiązana z trwałością, wytrwałością i zwycięstwem.",
+      "domain_ids": [
+        "KABBALAH"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Interpretacja symboliczna."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Kabbalistic Tree of Life traditions",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "TREE-LIFE"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "sefirot"
+      ]
+    },
+    {
+      "id": "SEF-HOD",
+      "kind": "concept",
+      "title": "Hod – Chwała",
+      "definition": "Sefira tradycyjnie wiązana z chwałą, formą i intelektem w późniejszych systematyzacjach.",
+      "domain_ids": [
+        "KABBALAH"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Interpretacja symboliczna."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Kabbalistic Tree of Life traditions",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "TREE-LIFE"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "sefirot"
+      ]
+    },
+    {
+      "id": "SEF-YESOD",
+      "kind": "concept",
+      "title": "Yesod – Fundament",
+      "definition": "Sefira tradycyjnie wiązana z fundamentem i pośredniczeniem między wyższymi sefirot a Malkhut.",
+      "domain_ids": [
+        "KABBALAH"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Interpretacja symboliczna."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Kabbalistic Tree of Life traditions",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "TREE-LIFE"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "sefirot"
+      ]
+    },
+    {
+      "id": "SEF-MALKHUT",
+      "kind": "concept",
+      "title": "Malkhut – Królestwo",
+      "definition": "Sefira tradycyjnie wiązana z królestwem i manifestacją; w wielu diagramach najniższa sefira.",
+      "domain_ids": [
+        "KABBALAH"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Interpretacja symboliczna."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "TRADITIONAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Kabbalistic Tree of Life traditions",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "TREE-LIFE"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "sefirot"
+      ]
+    },
+    {
+      "id": "PLANET-SATURN",
+      "kind": "concept",
+      "title": "Saturn",
+      "definition": "Jedna z siedmiu planet klasycznych; w astrologii hellenistycznej i późniejszej odpowiada pierwszej pozycji porządku chaldejskiego.",
+      "domain_ids": [
+        "CHALDEAN-ASTROLOGY"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Planeta klasyczna obejmuje obiekt widoczny gołym okiem; nie jest to współczesna definicja planety."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "HISTORICAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Ancient geocentric astronomy and astrology",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "CHALDEAN-ORDER"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "planety"
+      ]
+    },
+    {
+      "id": "PLANET-JUPITER",
+      "kind": "concept",
+      "title": "Jowisz",
+      "definition": "Jedna z siedmiu planet klasycznych, uwzględniana w astrologicznym porządku chaldejskim.",
+      "domain_ids": [
+        "CHALDEAN-ASTROLOGY"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Kategoria historyczna."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "HISTORICAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Ancient geocentric astronomy and astrology",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "CHALDEAN-ORDER"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "planety"
+      ]
+    },
+    {
+      "id": "PLANET-MARS",
+      "kind": "concept",
+      "title": "Mars",
+      "definition": "Jedna z siedmiu planet klasycznych, uwzględniana w astrologicznym porządku chaldejskim.",
+      "domain_ids": [
+        "CHALDEAN-ASTROLOGY"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Kategoria historyczna."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "HISTORICAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Ancient geocentric astronomy and astrology",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "CHALDEAN-ORDER"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "planety"
+      ]
+    },
+    {
+      "id": "PLANET-SUN",
+      "kind": "concept",
+      "title": "Słońce",
+      "definition": "Światło dzienne i ciało niebieskie zaliczane do siedmiu planet klasycznych w geocentrycznej terminologii astrologicznej.",
+      "domain_ids": [
+        "CHALDEAN-ASTROLOGY"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Współczesna astronomia klasyfikuje Słońce jako gwiazdę, nie planetę."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "HISTORICAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Ancient geocentric astronomy and astrology",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "CHALDEAN-ORDER"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "planety"
+      ]
+    },
+    {
+      "id": "PLANET-VENUS",
+      "kind": "concept",
+      "title": "Wenus",
+      "definition": "Jedna z siedmiu planet klasycznych, uwzględniana w astrologicznym porządku chaldejskim.",
+      "domain_ids": [
+        "CHALDEAN-ASTROLOGY"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Kategoria historyczna."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "HISTORICAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Ancient geocentric astronomy and astrology",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "CHALDEAN-ORDER"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "planety"
+      ]
+    },
+    {
+      "id": "PLANET-MERCURY",
+      "kind": "concept",
+      "title": "Merkury",
+      "definition": "Jedna z siedmiu planet klasycznych, uwzględniana w astrologicznym porządku chaldejskim.",
+      "domain_ids": [
+        "CHALDEAN-ASTROLOGY"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Kategoria historyczna."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "HISTORICAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Ancient geocentric astronomy and astrology",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "CHALDEAN-ORDER"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "planety"
+      ]
+    },
+    {
+      "id": "PLANET-MOON",
+      "kind": "concept",
+      "title": "Księżyc",
+      "definition": "Naturalny satelita Ziemi, zaliczany do siedmiu planet klasycznych w geocentrycznej terminologii astrologicznej.",
+      "domain_ids": [
+        "CHALDEAN-ASTROLOGY"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Współczesna astronomia klasyfikuje Księżyc jako satelitę, nie planetę."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "HISTORICAL",
+      "version": "0.2.0",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Ancient geocentric astronomy and astrology",
+          "claim_scope": "Opis ramowy tradycji i konwencji; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "CHALDEAN-ORDER"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "planety"
+      ]
+    },
+    {
+      "id": "SCRIPT-HEBREW",
+      "kind": "concept",
+      "title": "Alfabet hebrajski",
+      "definition": "Pismo alfabetyczne zapisywane od prawej do lewej; standardowy alfabet składa się z 22 liter spółgłoskowych. Znaki samogłoskowe i warianty ortograficzne należy modelować osobno.",
+      "domain_ids": [
+        "LETTER-NUMBER-SYSTEMS"
+      ],
+      "subdomain_ids": [],
+      "symbols": [],
+      "formula": null,
+      "assumptions": [
+        "Opis alfabetu należy oddzielić od systemów przypisywania literom wartości liczbowych, takich jak gematria.",
+        "Historyczne warianty pisma i ortografii wymagają osobnych rekordów."
+      ],
+      "properties": [],
+      "examples": [],
+      "counterexamples": [],
+      "epistemic_status": "HISTORICAL",
+      "version": "0.2.1",
+      "provenance": [
+        {
+          "source_id": "SRC-REFERENCE-TRADITIONS-BASE",
+          "source_type": "reference_work",
+          "locator": "Hebrew alphabet and writing system",
+          "claim_scope": "Opis ramowy alfabetu; wymaga uzupełnienia konkretnymi wydaniami, datowaniem i lokalizatorami tekstowymi."
+        }
+      ],
+      "related_node_ids": [
+        "NUM-BASE-POSITIONAL"
+      ],
+      "tags": [
+        "SYNTAX",
+        "korpus-źródłowy",
+        "pismo",
+        "hebrajski"
       ]
     }
   ]

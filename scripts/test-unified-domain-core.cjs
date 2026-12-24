@@ -1,0 +1,12 @@
+const assert=require("node:assert/strict");const D=require("../app/src/main/assets/syntax/unified-domain-core.js");
+assert.equal(D.VERSION,"syntax.domain/0.1");
+const a=D.createNode({id:"node-a01",title:"Enlil",epistemic_status:"HISTORICAL"});
+const b=D.createNode({id:"node-b01",title:"Ninlil"});
+const rel=D.createRelation({id:"rel-a01",title:"związek",from_id:a.id,to_id:b.id,relation_type:"SPOUSE"});
+const complex=D.createComplex({id:"cmp-a01",title:"Rodzina boska",member_ids:[a.id,b.id,rel.id]});
+assert.equal(D.validate(a).valid,true);assert.equal(D.validateGraph([a,b,rel,complex]).valid,true);
+assert.equal(D.validateGraph([a,D.createRelation({id:"rel-b01",title:"błędna",from_id:a.id,to_id:"node-missing"})]).valid,false);
+const state={records:[]};const event=D.createChangeEvent({event_id:"evt-a01",entity_type:"NODE",entity_id:a.id,payload:{record:a}});
+assert.equal(D.applyEvent(state,event).applied,true);assert.equal(D.applyEvent(state,event).duplicate,true);assert.equal(state.records.length,1);
+assert.equal(D.validate(D.createNode({id:"x",title:""})).valid,false);
+console.log("SYNTAX unified domain core: OK");

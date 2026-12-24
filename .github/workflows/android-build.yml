@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "0 1 * * *"
   push:
-    branches: [ main ]
+    branches: [ "**" ]
     paths:
       - "app/**"
       - "scripts/**"
@@ -33,12 +33,24 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Set up Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: "20"
       - name: Check WebView JavaScript syntax
         run: node scripts/check-webview.mjs
+      - name: Test Unified Workspace and COSMOS data core
+        run: node scripts/test-unified-workspace.cjs
+      - name: Test shared unified domain contract
+        run: node scripts/test-unified-domain-core.cjs
+      - name: Test Agent orchestration and authorization contracts
+        run: node scripts/test-agent-orchestration.cjs
+      - name: Test hosted Agent Runtime API
+        run: python -m unittest discover -s infra/agent-runtime -p 'test_*.py' -v
       - name: Validate independent corpus registry
         run: node scripts/check-corpora.mjs
       - name: Validate mathematics and knowledge seed
@@ -82,7 +94,23 @@ jobs:
         with:
           gradle-version: "8.9"
       - name: Build debug APK
+        env:
+          SYNTAX_VERSION_CODE: ${{ github.run_number }}
+          SYNTAX_VERSION_NAME: 0.3.${{ github.run_number }}
+          SYNTAX_BUILD_SHA: ${{ github.sha }}
+          SYNTAX_BUILD_REF: ${{ github.ref_name }}
         run: gradle --no-daemon :app:assembleDebug
+      - name: Create build manifest
+        env:
+          SYNTAX_VERSION_CODE: ${{ github.run_number }}
+          SYNTAX_VERSION_NAME: 0.3.${{ github.run_number }}
+          SYNTAX_BUILD_SHA: ${{ github.sha }}
+          SYNTAX_BUILD_REF: ${{ github.ref_name }}
+          SYNTAX_RUN_ID: ${{ github.run_id }}
+          SYNTAX_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          mkdir -p app/build/outputs/apk/debug
+          node -e 'const fs=require("fs"); const m={applicationId:"org.daitor.syntax.debug",versionCode:Number(process.env.SYNTAX_VERSION_CODE),versionName:process.env.SYNTAX_VERSION_NAME,commit:process.env.SYNTAX_BUILD_SHA,branch:process.env.SYNTAX_BUILD_REF,runId:process.env.SYNTAX_RUN_ID,runNumber:Number(process.env.SYNTAX_RUN_NUMBER),artifact:"syntax-mobile-debug"}; fs.writeFileSync("app/build/outputs/apk/debug/build-info.json",JSON.stringify(m,null,2));'
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
