@@ -170,3 +170,59 @@ At the baseline branch inspected for this specification:
 - COSMOS rendering is still a declared demo scaffold, not a live astronomical data service.
 
 This document defines the next architecture; it does not claim those components are already running.
+
+## 12. Identity and three primary principals
+
+The initial SYNTAX environment recognizes three primary principals, but they are not interchangeable account types:
+
+1. **OWNER — the user's personal account.** The human owner of the workspace, its data, access policy and publication approvals. The owner can authorize and revoke devices, agents and integrations.
+2. **CHATGPT_AGENT — the ChatGPT-connected agent identity.** A separate, revocable service/agent principal authorized by the owner for explicitly scoped tasks. It is not the owner's password, does not inherit unrestricted owner permissions, and must not be represented as a shared human login. Its credentials are held by the server-side integration, never embedded in the Android app, browser bundle or repository.
+3. **GITHUB_INTEGRATION — the GitHub identity.** A separate integration principal, preferably a GitHub App installation or narrowly scoped OAuth authorization, limited to selected repositories and operations. It handles source control, issues/PRs, CI and release metadata; it is not the authority for private knowledge-workspace data.
+
+Every durable event records both the acting principal and, where applicable, the human authorizing principal. Suggested fields: actor_id, actor_type, authorized_by, integration_id, device_id and workspace_id. Delegation and revocation are auditable.
+
+### 12.1 One synchronization fabric, durable queues on every client
+
+- Android Room stores domain records, Outbox, Inbox, conflicts, workspace cursor and sync metadata.
+- Browser IndexedDB stores the equivalent durable client-side records and queues. Room is Android-specific; it is not directly shared with the browser.
+- Both clients use the same versioned ChangeEvent contract and synchronize through the SYNTAX server.
+- The server stores the authoritative accepted event log, workspace sequence, idempotency keys, authorization decisions and snapshots.
+- Outbox entries remain pending until the server returns a durable outcome. A server acknowledgement is committed locally together with the corresponding queue-state transition.
+- Incoming server events are applied to domain records and inserted into Inbox in one local database transaction. The durable cursor advances in that same transaction.
+- Duplicate delivery is expected. Unique event_id constraints and idempotent handlers prevent duplicate effects.
+- A browser and phone never connect directly to each other's database. They exchange changes through the authenticated server, which enables offline recovery, audit and permission enforcement.
+
+### 12.2 WebSocket session topology
+
+Each online client or integration opens its own authenticated session to the SYNTAX Realtime Gateway:
+
+- Phone session: owner/device identity, authorized workspace scopes.
+- Browser session: owner/browser-session identity, authorized workspace scopes.
+- ChatGPT agent session: agent identity, delegated scopes and task/session context.
+- GitHub integration session: integration identity and repository scopes; GitHub webhooks/API events are verified server-side and translated into permitted SYNTAX events where relevant.
+
+The server authorizes every subscription and message. A single physical WebSocket may carry multiple authorized workspace topics for one principal, but principals do not share credentials. Short-lived tokens, refresh/revocation, TLS, heartbeat, reconnect and durable cursor replay are required. WebSocket is the realtime transport, not the durable store; HTTPS APIs and the server event log remain available for bootstrap, replay and recovery.
+
+### 12.3 End-to-end change path
+
+1. A phone or browser commits a local domain change and its Outbox event atomically.
+2. Its authenticated session sends the event to the server.
+3. The server verifies principal, delegation, workspace/resource permission, schema and idempotency key.
+4. The server durably appends the accepted event and assigns workspace server_sequence.
+5. The originating client receives the durable outcome and marks the Outbox item acknowledged.
+6. The server broadcasts the canonical event to other authorized phone/browser/agent sessions.
+7. Each receiving client commits domain update + Inbox deduplication record + cursor advancement atomically.
+8. ChatGPT-originated changes follow the same path and are attributed to CHATGPT_AGENT with the human authorization context.
+9. GitHub changes affect SYNTAX knowledge only through explicitly mapped and authorized integration events; repository activity does not silently overwrite workspace records.
+
+### 12.4 Acceptance tests for the three-principal model
+
+- Owner can authorize and revoke ChatGPT and GitHub independently.
+- Revoking an integration blocks new API and WebSocket operations without deleting its audit history or owner data.
+- ChatGPT cannot perform an owner-only action without explicit delegated permission.
+- GitHub integration cannot read private workspace content merely because it can access the repository.
+- A phone edit appears in the browser after server acceptance; a browser edit appears on the phone after server acceptance.
+- Offline edits survive process termination and are replayed after reconnect.
+- Duplicate/reordered messages do not duplicate records or move a cursor past unapplied events.
+- Revocation takes effect for active subscriptions as well as new requests.
+
