@@ -18,6 +18,17 @@ new vm.Script(repEngine, { filename: "representation-engine.js" });
 new vm.Script(translationEngine, { filename: "translation-engine.js" });
 console.log("SYNTAX WebView: składnia JavaScript poprawna; wymagane elementy NETU, Representation i Translation obecne.");
 
+// External scripts must be closed individually; an unclosed script element swallows all following markup.
+const externalScripts = [...html.matchAll(/<script\\s+src="[^"]+">/g)];
+for (const match of externalScripts) {
+  const close = html.indexOf("</script>", match.index + match[0].length);
+  const nextOpen = html.indexOf("<script", match.index + match[0].length);
+  if (close < 0 || (nextOpen >= 0 && nextOpen < close)) {
+    throw new Error("Niezamknięty element script: " + match[0]);
+  }
+}
+if (externalScripts.length < 10) throw new Error("Nieoczekiwanie mało modułów zewnętrznych: " + externalScripts.length);
+
 for (const path of ["app/src/main/assets/syntax/cosmos-engine.js", "app/src/main/assets/syntax/unified-workspace.js"]) {
   const source = fs.readFileSync(path, "utf8");
   new vm.Script(source, { filename: path });
