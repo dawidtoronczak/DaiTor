@@ -18,14 +18,17 @@ function say(role,text){messages.push({role,text});renderMessages();}
 function renderMessages(){$("uMessages").innerHTML=messages.map(m=>'<div class="u-msg '+m.role+'">'+esc(m.text)+'</div>').join("");$("uMessages").scrollTop=$("uMessages").scrollHeight;}
 function setStatus(s){$("uStatus").textContent=s;}
 function graphData(){return state.nodes.filter(n=>!n.deletedAt);}
+let graphPoints=[];
 function draw(){
  const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,r.width*d);canvas.height=Math.max(1,r.height*d);ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,r.width,r.height);
  const ns=graphData(),w=r.width,h=r.height;if(!ns.length){ctx.fillStyle="#91a5bd";ctx.font="14px system-ui";ctx.fillText("Graf jest pusty — dodaj pierwszy element w rozmowie.",18,35);return;}
  const pts=ns.map((n,i)=>({n,x:w/2+Math.cos(i*2*Math.PI/ns.length)*Math.min(w,h)*.34,y:h/2+Math.sin(i*2*Math.PI/ns.length)*Math.min(w,h)*.34}));
+ graphPoints=pts;
  const byId=new Map(pts.map(p=>[p.n.id,p]));ctx.lineWidth=1.2;
  state.relations.filter(x=>!x.deletedAt).forEach(rel=>{const a=byId.get(rel.fromId),b=byId.get(rel.toId);if(!a||!b)return;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=rel.status==="FACT"?"#65d6c4":rel.status==="HISTORICAL"?"#8bb7ff":"#b58bd8";ctx.stroke();});
  pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.n.id===selectedId?9:6,0,Math.PI*2);ctx.fillStyle=p.n.id===selectedId?"#f5c66b":"#65d6c4";ctx.fill();ctx.fillStyle="#eaf1fa";ctx.font="11px system-ui";ctx.fillText(p.n.label.slice(0,28),p.x+10,p.y-9);});
 }
+canvas.addEventListener("click",e=>{const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=null,dist=Infinity;graphPoints.forEach(p=>{const d=Math.hypot(p.x-x,p.y-y);if(d<Math.max(18,Math.min(r.width,r.height)*.045)&&d<dist){hit=p;dist=d;}});if(hit){selectedId=hit.n.id;render();say("assistant","Wybrano węzeł „"+hit.n.label+"”. Możesz teraz budować relacje poleceniem „połącz "+hit.n.label+" z nazwa”.");}});
 function render(){
  $("uNodes").textContent=graphData().length;$("uRelations").textContent=state.relations.filter(x=>!x.deletedAt).length;$("uComplexes").textContent=state.complexes.filter(x=>!x.deletedAt).length;
  const n=state.nodes.find(x=>x.id===selectedId);$("uSelected").textContent=n?n.label+" · "+n.status+" · "+n.id:"Wybierz element grafu albo korpus z katalogu.";draw();
