@@ -18,7 +18,7 @@ def init_db():
  with connect() as c:
   c.executescript("""CREATE TABLE IF NOT EXISTS tasks(task_id TEXT PRIMARY KEY,process_id TEXT NOT NULL,parent_task_id TEXT,title TEXT NOT NULL,description TEXT NOT NULL,status TEXT NOT NULL,priority TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,progress INTEGER NOT NULL DEFAULT 0,result_json TEXT);
   CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT UNIQUE NOT NULL,task_id TEXT NOT NULL,event_type TEXT NOT NULL,actor_id TEXT NOT NULL,created_at TEXT NOT NULL,payload_json TEXT NOT NULL,FOREIGN KEY(task_id) REFERENCES tasks(task_id));
-  CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status,created_at);CREATE INDEX IF NOT EXISTS idx_events_task ON events(task_id,seq);""")
+  CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status,created_at);CREATE INDEX IF NOT EXISTS idx_events_task ON events(task_id,seq);CREATE TABLE IF NOT EXISTS idempotency_keys(idempotency_key TEXT PRIMARY KEY,task_id TEXT NOT NULL UNIQUE,created_at TEXT NOT NULL,FOREIGN KEY(task_id) REFERENCES tasks(task_id));""")
 def event(c,task_id,kind,actor,payload):
  c.execute("INSERT INTO events(event_id,task_id,event_type,actor_id,created_at,payload_json) VALUES(?,?,?,?,?,?)",(str(uuid.uuid4()),task_id,kind,actor,now(),json.dumps(payload or {},ensure_ascii=False)))
 def task_dict(row):
@@ -56,12 +56,22 @@ class Handler(BaseHTTPRequestHandler):
   p=urlparse(self.path).path
   if p=="/v1/tasks":
    title=str(data.get("title","")).strip()
+   description=str(data.get("description",""))
    if not title:self.send(422,{"error":"TITLE_REQUIRED"});return
+   if len(title)>160 or len(description)>8000:self.send(422,{"error":"FIELD_TOO_LONG"});return
+   idem=self.headers.get("Idempotency-Key","").strip()
+   if idem and (len(idem)>128 or any(ord(ch)<33 or ord(ch)>126 for ch in idem)):
+    self.send(400,{"error":"INVALID_IDEMPOTENCY_KEY"});return
    task_id="task-"+uuid.uuid4().hex;process_id=str(data.get("process_id") or "process-"+uuid.uuid4().hex);stamp=now()
    priority=data.get("priority","NORMAL")
    if priority not in ("LOW","NORMAL","HIGH","CRITICAL"):priority="NORMAL"
    with connect() as c:
-    c.execute("INSERT INTO tasks(task_id,process_id,parent_task_id,title,description,status,priority,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)",(task_id,process_id,data.get("parent_task_id"),title,str(data.get("description","")),"WAITING_AGENT_BACKEND",priority,stamp,stamp))
+    if idem:
+     existing=c.execute("SELECT t.* FROM idempotency_keys i JOIN tasks t ON t.task_id=i.task_id WHERE i.idempotency_key=?",(idem,)).fetchone()
+     if existing:
+      self.send(200,{"task_id":existing["task_id"],"process_id":existing["process_id"],"status":existing["status"],"created_at":existing["created_at"],"idempotent_replay":True});return
+    c.execute("INSERT INTO tasks(task_id,process_id,parent_task_id,title,description,status,priority,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)",(task_id,process_id,data.get("parent_task_id"),title,description,"WAITING_AGENT_BACKEND",priority,stamp,stamp))
+    if idem:c.execute("INSERT INTO idempotency_keys(idempotency_key,task_id,created_at) VALUES(?,?,?)",(idem,task_id,stamp))
     event(c,task_id,"TASK_CREATED","OWNER",{"runtime_schema":SCHEMA});event(c,task_id,"TASK_WAITING_AGENT_BACKEND","SYNTAX_RUNTIME",{"note":"Persisted; no model adapter configured."})
    self.send(201,{"task_id":task_id,"process_id":process_id,"status":"WAITING_AGENT_BACKEND","created_at":stamp});return
   if p.startswith("/v1/tasks/") and p.endswith("/events"):
