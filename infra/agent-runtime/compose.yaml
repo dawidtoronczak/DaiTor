@@ -1,0 +1,20 @@
+services:
+  syntax-agent-runtime:
+    build: .
+    container_name: syntax-agent-runtime
+    restart: unless-stopped
+    environment:
+      PORT: "8080"
+      SYNTAX_DB_PATH: /data/syntax-runtime.sqlite3
+      SYNTAX_RUNTIME_TOKEN: ${SYNTAX_RUNTIME_TOKEN:?Set SYNTAX_RUNTIME_TOKEN in .env}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - syntax-runtime-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  syntax-runtime-data:
