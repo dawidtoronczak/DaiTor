@@ -22,4 +22,18 @@ assert.equal(s.conflicts.length,1,"Konflikt zachowuje obie wersje.");
 const restored=E.importWorkspace(E.exportWorkspace(s));
 assert.equal(restored.nodes.length,s.nodes.length);
 assert.equal(restored.inbox.length,1);
-console.log("SYNTAX Core + Sync Contract tests: OK");
+
+// Wspólny model domenowy: COSMOS jest adapterem, a nie osobnym grafem równoległym.
+const Domain=require("../app/src/main/assets/syntax/unified-domain-core.js");
+globalThis.SyntaxDomainCore=Domain;
+const domainGraph=E.toDomainGraph(s,"ws-cosmos-test");
+assert.equal(domainGraph.valid,true,JSON.stringify(domainGraph.validation.errors));
+assert.equal(domainGraph.records.filter(r=>r.type==="NODE").length,s.nodes.length);
+assert.equal(domainGraph.records.filter(r=>r.type==="RELATION").length,s.relations.length);
+assert.equal(domainGraph.records.filter(r=>r.type==="COMPLEX").length,s.complexes.length);
+const imported=E.importDomainGraph(domainGraph);
+assert.equal(imported.nodes.length,s.nodes.length);
+assert.equal(imported.relations.length,s.relations.length);
+assert.equal(imported.complexes.length,s.complexes.length);
+assert.equal(imported.nodes.find(n=>n.id===a.id).label,a.label);
+console.log("SYNTAX Core + Sync + Unified Domain Adapter tests: OK");
