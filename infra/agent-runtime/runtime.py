@@ -19,7 +19,7 @@ def init_db():
  with connect() as c:
   c.executescript("""CREATE TABLE IF NOT EXISTS tasks(task_id TEXT PRIMARY KEY,process_id TEXT NOT NULL,parent_task_id TEXT,title TEXT NOT NULL,description TEXT NOT NULL,status TEXT NOT NULL,priority TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,progress INTEGER NOT NULL DEFAULT 0,result_json TEXT);
   CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT UNIQUE NOT NULL,task_id TEXT NOT NULL,event_type TEXT NOT NULL,actor_id TEXT NOT NULL,created_at TEXT NOT NULL,payload_json TEXT NOT NULL,FOREIGN KEY(task_id) REFERENCES tasks(task_id));
-  CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status,created_at);CREATE INDEX IF NOT EXISTS idx_events_task ON events(task_id,seq);CREATE TABLE IF NOT EXISTS idempotency_keys(idempotency_key TEXT PRIMARY KEY,task_id TEXT NOT NULL UNIQUE,created_at TEXT NOT NULL,FOREIGN KEY(task_id) REFERENCES tasks(task_id));CREATE TABLE IF NOT EXISTS domain_records(workspace_id TEXT NOT NULL,record_id TEXT NOT NULL,record_type TEXT NOT NULL,revision INTEGER NOT NULL,visibility TEXT NOT NULL,record_json TEXT NOT NULL,updated_at TEXT NOT NULL,PRIMARY KEY(workspace_id,record_id));CREATE TABLE IF NOT EXISTS domain_events(seq INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT UNIQUE NOT NULL,workspace_id TEXT NOT NULL,entity_type TEXT NOT NULL,entity_id TEXT NOT NULL,operation TEXT NOT NULL,actor_id TEXT NOT NULL,device_id TEXT,base_revision INTEGER NOT NULL,created_at TEXT NOT NULL,payload_json TEXT NOT NULL);CREATE INDEX IF NOT EXISTS idx_domain_events_workspace_seq ON domain_events(workspace_id,seq);""")
+  CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status,created_at);CREATE INDEX IF NOT EXISTS idx_events_task ON events(task_id,seq);CREATE TABLE IF NOT EXISTS idempotency_keys(idempotency_key TEXT PRIMARY KEY,task_id TEXT NOT NULL UNIQUE,created_at TEXT NOT NULL,FOREIGN KEY(task_id) REFERENCES tasks(task_id));CREATE TABLE IF NOT EXISTS domain_records(workspace_id TEXT NOT NULL,record_id TEXT NOT NULL,record_type TEXT NOT NULL,revision INTEGER NOT NULL,visibility TEXT NOT NULL,record_json TEXT NOT NULL,updated_at TEXT NOT NULL,PRIMARY KEY(workspace_id,record_id));CREATE TABLE IF NOT EXISTS domain_events(seq INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT UNIQUE NOT NULL,workspace_id TEXT NOT NULL,entity_type TEXT NOT NULL,entity_id TEXT NOT NULL,operation TEXT NOT NULL,actor_id TEXT NOT NULL,device_id TEXT,base_revision INTEGER NOT NULL,created_at TEXT NOT NULL,payload_json TEXT NOT NULL);CREATE INDEX IF NOT EXISTS idx_domain_events_workspace_seq ON domain_events(workspace_id,seq);CREATE TABLE IF NOT EXISTS domain_conflicts(conflict_id TEXT PRIMARY KEY,workspace_id TEXT NOT NULL,record_id TEXT NOT NULL,event_id TEXT NOT NULL UNIQUE,base_revision INTEGER NOT NULL,current_revision INTEGER NOT NULL,current_json TEXT NOT NULL,candidate_json TEXT NOT NULL,created_at TEXT NOT NULL);CREATE INDEX IF NOT EXISTS idx_domain_conflicts_workspace_record ON domain_conflicts(workspace_id,record_id,created_at);""")
 def event(c,task_id,kind,actor,payload):
  c.execute("INSERT INTO events(event_id,task_id,event_type,actor_id,created_at,payload_json) VALUES(?,?,?,?,?,?)",(str(uuid.uuid4()),task_id,kind,actor,now(),json.dumps(payload or {},ensure_ascii=False)))
 def task_dict(row):
@@ -92,9 +92,21 @@ class Handler(BaseHTTPRequestHandler):
    record_id=record["id"];record_type=record["type"];visibility=record.get("visibility","PRIVATE");revision=int(record.get("revision",1));stamp=now()
    event_id=str(data.get("event_id") or uuid.uuid4());actor=str(data.get("actor_id") or "OWNER");device=data.get("device_id");base_revision=int(data.get("base_revision",0))
    with connect() as c:
-    existing=c.execute("SELECT revision FROM domain_records WHERE workspace_id=? AND record_id=?",(workspace,record_id)).fetchone()
-    if existing and revision<=existing["revision"]:
-     self.send(409,{"error":"REVISION_CONFLICT","current_revision":existing["revision"],"candidate_revision":revision});return
+    prior=c.execute("SELECT seq,operation,payload_json FROM domain_events WHERE event_id=?",(event_id,)).fetchone()
+    if prior:
+     self.send(200,{"accepted":True,"duplicate":True,"event_id":event_id,"workspace_sequence":prior["seq"],"operation":prior["operation"]});return
+    existing=c.execute("SELECT revision,record_json FROM domain_records WHERE workspace_id=? AND record_id=?",(workspace,record_id)).fetchone()
+    current_revision=int(existing["revision"]) if existing else 0
+    current_json=existing["record_json"] if existing else "{}"
+    conflict=(base_revision!=current_revision or revision<=current_revision)
+    if conflict:
+     conflict_id=str(uuid.uuid4())
+     candidate_json=json.dumps(record,ensure_ascii=False)
+     conflict_payload=json.dumps({"reason":"BASE_REVISION_MISMATCH","current_revision":current_revision,"base_revision":base_revision,"candidate_revision":revision,"current":json.loads(current_json),"candidate":record},ensure_ascii=False)
+     c.execute("INSERT INTO domain_conflicts(conflict_id,workspace_id,record_id,event_id,base_revision,current_revision,current_json,candidate_json,created_at) VALUES(?,?,?,?,?,?,?,?,?)",(conflict_id,workspace,record_id,event_id,base_revision,current_revision,current_json,candidate_json,stamp))
+     c.execute("INSERT INTO domain_events(event_id,workspace_id,entity_type,entity_id,operation,actor_id,device_id,base_revision,created_at,payload_json) VALUES(?,?,?,?,?,?,?,?,?,?)",(event_id,workspace,record_type,record_id,"CONFLICT",actor,device,base_revision,stamp,conflict_payload))
+     seq=c.execute("SELECT last_insert_rowid()").fetchone()[0]
+     self.send(409,{"error":"REVISION_CONFLICT","conflict_id":conflict_id,"workspace_sequence":seq,"base_revision":base_revision,"current_revision":current_revision,"candidate_revision":revision,"preserved":True});return
     c.execute("INSERT INTO domain_records(workspace_id,record_id,record_type,revision,visibility,record_json,updated_at) VALUES(?,?,?,?,?,?,?) ON CONFLICT(workspace_id,record_id) DO UPDATE SET record_type=excluded.record_type,revision=excluded.revision,visibility=excluded.visibility,record_json=excluded.record_json,updated_at=excluded.updated_at",(workspace,record_id,record_type,revision,visibility,json.dumps(record,ensure_ascii=False),stamp))
     c.execute("INSERT INTO domain_events(event_id,workspace_id,entity_type,entity_id,operation,actor_id,device_id,base_revision,created_at,payload_json) VALUES(?,?,?,?,?,?,?,?,?,?)",(event_id,workspace,record_type,record_id,"UPSERT",actor,device,base_revision,stamp,json.dumps({"record":record},ensure_ascii=False)))
     seq=c.execute("SELECT last_insert_rowid()").fetchone()[0]
