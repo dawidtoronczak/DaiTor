@@ -91,26 +91,34 @@ class Handler(BaseHTTPRequestHandler):
    if record.get("workspace_id")!=workspace:self.send(422,{"error":"WORKSPACE_MISMATCH"});return
    record_id=record["id"];record_type=record["type"];visibility=record.get("visibility","PRIVATE");revision=int(record.get("revision",1));stamp=now()
    event_id=str(data.get("event_id") or uuid.uuid4());actor=str(data.get("actor_id") or "OWNER");device=data.get("device_id");base_revision=int(data.get("base_revision",0))
+   duplicate_response=None
+   conflict_response=None
+   accepted_response=None
    with connect() as c:
     prior=c.execute("SELECT seq,operation,payload_json FROM domain_events WHERE event_id=?",(event_id,)).fetchone()
     if prior:
-     self.send(200,{"accepted":True,"duplicate":True,"event_id":event_id,"workspace_sequence":prior["seq"],"operation":prior["operation"]});return
-    existing=c.execute("SELECT revision,record_json FROM domain_records WHERE workspace_id=? AND record_id=?",(workspace,record_id)).fetchone()
-    current_revision=int(existing["revision"]) if existing else 0
-    current_json=existing["record_json"] if existing else "{}"
-    conflict=(base_revision!=current_revision or revision<=current_revision)
-    if conflict:
-     conflict_id=str(uuid.uuid4())
-     candidate_json=json.dumps(record,ensure_ascii=False)
-     conflict_payload=json.dumps({"reason":"BASE_REVISION_MISMATCH","current_revision":current_revision,"base_revision":base_revision,"candidate_revision":revision,"current":json.loads(current_json),"candidate":record},ensure_ascii=False)
-     c.execute("INSERT INTO domain_conflicts(conflict_id,workspace_id,record_id,event_id,base_revision,current_revision,current_json,candidate_json,created_at) VALUES(?,?,?,?,?,?,?,?,?)",(conflict_id,workspace,record_id,event_id,base_revision,current_revision,current_json,candidate_json,stamp))
-     c.execute("INSERT INTO domain_events(event_id,workspace_id,entity_type,entity_id,operation,actor_id,device_id,base_revision,created_at,payload_json) VALUES(?,?,?,?,?,?,?,?,?,?)",(event_id,workspace,record_type,record_id,"CONFLICT",actor,device,base_revision,stamp,conflict_payload))
-     seq=c.execute("SELECT last_insert_rowid()").fetchone()[0]
-     self.send(409,{"error":"REVISION_CONFLICT","conflict_id":conflict_id,"workspace_sequence":seq,"base_revision":base_revision,"current_revision":current_revision,"candidate_revision":revision,"preserved":True});return
-    c.execute("INSERT INTO domain_records(workspace_id,record_id,record_type,revision,visibility,record_json,updated_at) VALUES(?,?,?,?,?,?,?) ON CONFLICT(workspace_id,record_id) DO UPDATE SET record_type=excluded.record_type,revision=excluded.revision,visibility=excluded.visibility,record_json=excluded.record_json,updated_at=excluded.updated_at",(workspace,record_id,record_type,revision,visibility,json.dumps(record,ensure_ascii=False),stamp))
-    c.execute("INSERT INTO domain_events(event_id,workspace_id,entity_type,entity_id,operation,actor_id,device_id,base_revision,created_at,payload_json) VALUES(?,?,?,?,?,?,?,?,?,?)",(event_id,workspace,record_type,record_id,"UPSERT",actor,device,base_revision,stamp,json.dumps({"record":record},ensure_ascii=False)))
-    seq=c.execute("SELECT last_insert_rowid()").fetchone()[0]
-   self.send(201,{"accepted":True,"event_id":event_id,"workspace_sequence":seq,"record_id":record_id,"revision":revision});return
+     duplicate_response={"accepted":True,"duplicate":True,"event_id":event_id,"workspace_sequence":prior["seq"],"operation":prior["operation"]}
+    else:
+     existing=c.execute("SELECT revision,record_json FROM domain_records WHERE workspace_id=? AND record_id=?",(workspace,record_id)).fetchone()
+     current_revision=int(existing["revision"]) if existing else 0
+     current_json=existing["record_json"] if existing else "{}"
+     conflict=(base_revision!=current_revision or revision<=current_revision)
+     if conflict:
+      conflict_id=str(uuid.uuid4())
+      candidate_json=json.dumps(record,ensure_ascii=False)
+      conflict_payload=json.dumps({"reason":"BASE_REVISION_MISMATCH","current_revision":current_revision,"base_revision":base_revision,"candidate_revision":revision,"current":json.loads(current_json),"candidate":record},ensure_ascii=False)
+      c.execute("INSERT INTO domain_conflicts(conflict_id,workspace_id,record_id,event_id,base_revision,current_revision,current_json,candidate_json,created_at) VALUES(?,?,?,?,?,?,?,?,?)",(conflict_id,workspace,record_id,event_id,base_revision,current_revision,current_json,candidate_json,stamp))
+      c.execute("INSERT INTO domain_events(event_id,workspace_id,entity_type,entity_id,operation,actor_id,device_id,base_revision,created_at,payload_json) VALUES(?,?,?,?,?,?,?,?,?,?)",(event_id,workspace,record_type,record_id,"CONFLICT",actor,device,base_revision,stamp,conflict_payload))
+      seq=c.execute("SELECT last_insert_rowid()").fetchone()[0]
+      conflict_response={"error":"REVISION_CONFLICT","conflict_id":conflict_id,"workspace_sequence":seq,"base_revision":base_revision,"current_revision":current_revision,"candidate_revision":revision,"preserved":True}
+     else:
+      c.execute("INSERT INTO domain_records(workspace_id,record_id,record_type,revision,visibility,record_json,updated_at) VALUES(?,?,?,?,?,?,?) ON CONFLICT(workspace_id,record_id) DO UPDATE SET record_type=excluded.record_type,revision=excluded.revision,visibility=excluded.visibility,record_json=excluded.record_json,updated_at=excluded.updated_at",(workspace,record_id,record_type,revision,visibility,json.dumps(record,ensure_ascii=False),stamp))
+      c.execute("INSERT INTO domain_events(event_id,workspace_id,entity_type,entity_id,operation,actor_id,device_id,base_revision,created_at,payload_json) VALUES(?,?,?,?,?,?,?,?,?,?)",(event_id,workspace,record_type,record_id,"UPSERT",actor,device,base_revision,stamp,json.dumps({"record":record},ensure_ascii=False)))
+      seq=c.execute("SELECT last_insert_rowid()").fetchone()[0]
+      accepted_response={"accepted":True,"event_id":event_id,"workspace_sequence":seq,"record_id":record_id,"revision":revision}
+   if duplicate_response is not None:self.send(200,duplicate_response);return
+   if conflict_response is not None:self.send(409,conflict_response);return
+   self.send(201,accepted_response);return
   if p.startswith("/v1/tasks/") and p.endswith("/events"):
    task_id=p.split("/")[3]
    with connect() as c:
