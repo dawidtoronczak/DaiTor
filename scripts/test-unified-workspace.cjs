@@ -36,4 +36,13 @@ assert.equal(imported.nodes.length,s.nodes.length);
 assert.equal(imported.relations.length,s.relations.length);
 assert.equal(imported.complexes.length,s.complexes.length);
 assert.equal(imported.nodes.find(n=>n.id===a.id).label,a.label);
-console.log("SYNTAX Core + Sync + Unified Domain Adapter tests: OK");
+
+const netuSeed=require("../app/src/main/assets/syntax/netu-core.seed.json");
+const Netu=require("../app/src/main/assets/syntax/netu-domain-adapter.js");
+const netuGraph=Netu.toDomainGraph(netuSeed,"ws-netu-test");
+assert.equal(netuGraph.valid,true,JSON.stringify(netuGraph.validation.errors));
+assert.equal(netuGraph.records.filter(r=>r.type==="NODE").length,netuSeed.axes.length);
+assert.equal(netuGraph.records.filter(r=>r.type==="RELATION").length,3);
+assert.equal(netuGraph.records.filter(r=>r.type==="CORPUS").length,1);
+assert.deepEqual(Netu.importDomainGraph(netuGraph),netuSeed,"NETU adapter preserves the complete source model on round-trip");
+console.log("SYNTAX Core + Sync + COSMOS + NETU Unified Domain Adapter tests: OK");
