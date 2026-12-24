@@ -56,11 +56,36 @@ function importKnowledgeSeed(seed){
  if(!seed||!Array.isArray(seed.nodes))throw new Error("Nieprawidłowy plik knowledge-seed.json.");
  const version=String(seed.dataset_id||"SYNTAX-KNOWLEDGE");
  if(state.knowledgeSeedVersion===version)return {added:0,relations:0,skipped:true};
- const existing=new Set(state.nodes.map(n=>n.id)),added=[];
- for(const item of seed.nodes){if(existing.has(item.id))continue;const status=String(item.epistemic_status||"").includes("MATHEMATICAL")||item.epistemic_status==="PROVED_RESULT"?"MATHEMATICAL":item.epistemic_status==="HISTORICAL"?"HISTORICAL":item.epistemic_status==="TRADITIONAL"?"TRADITIONAL":"UNVERIFIED";const n=E.addNode(state,{id:item.id,label:item.title,type:item.kind||"CONCEPT",description:item.definition||"",status,sourceIds:(item.provenance||[]).map(p=>p.source_id).filter(Boolean),corpusId:version});added.push(n);existing.add(item.id);}
- const relExisting=new Set(state.relations.map(r=>r.id));let relationCount=0;
- for(const item of seed.nodes){for(const target of item.related_node_ids||[]){if(!existing.has(item.id)||!existing.has(target))continue;const id="seed-rel-"+item.id+"-"+target;if(relExisting.has(id))continue;const status=item.epistemic_status==="HISTORICAL"?"HISTORICAL":item.epistemic_status==="TRADITIONAL"?"TRADITIONAL":"UNVERIFIED";E.addRelation(state,{id,fromId:item.id,toId:target,type:"SOURCE_OR_CONCEPT_LINK",status,rule:"Powiązanie zadeklarowane w korpusie seed. Nie jest automatycznie dowodem zależności historycznej; sprawdź opis i proweniencję rekordu.",sourceIds:(item.provenance||[]).map(p=>p.source_id).filter(Boolean)});relationCount++;}}
- state.knowledgeSeedVersion=version;save();render();return {added:added.length,relations:relationCount,skipped:false};
+ const nodeIds=new Set(seed.nodes.map(x=>x.id));
+ if(nodeIds.size!==seed.nodes.length)throw new Error("Seed zawiera powtórzone identyfikatory węzłów.");
+ for(const item of seed.nodes){for(const target of item.related_node_ids||[])if(!nodeIds.has(target))throw new Error("Nieznany cel relacji "+target+" w "+item.id);}
+ const snapshot=JSON.parse(JSON.stringify(state));
+ try{
+  const existing=new Set(state.nodes.map(n=>n.id)),added=[];
+  for(const item of seed.nodes){
+   if(existing.has(item.id))continue;
+   const epistemic=String(item.epistemic_status||"");
+   const status=epistemic.startsWith("MATHEMATICAL")||epistemic==="PROVED_RESULT"?"MATHEMATICAL":epistemic==="HISTORICAL"?"HISTORICAL":epistemic==="TRADITIONAL"?"TRADITIONAL":"UNVERIFIED";
+   const n=E.addNode(state,{id:item.id,label:item.title,type:item.kind||"CONCEPT",description:item.definition||"",status,sourceIds:(item.provenance||[]).map(p=>p.source_id).filter(Boolean),corpusId:version});
+   added.push(n);existing.add(item.id);
+  }
+  const relExisting=new Set(state.relations.map(r=>r.id)),seenPairs=new Set();let relationCount=0;
+  for(const item of seed.nodes){
+   for(const target of item.related_node_ids||[]){
+    if(item.id===target)continue;
+    const pair=[item.id,target].sort().join("::");
+    if(seenPairs.has(pair))continue;
+    seenPairs.add(pair);
+    const id="seed-rel-"+pair.replace(/[^a-zA-Z0-9_-]/g,"-");
+    if(relExisting.has(id))continue;
+    E.addRelation(state,{id,fromId:item.id,toId:target,type:"RELATED_TO",status:"HYPOTHESIS",rule:"Powiązanie zadeklarowane w korpusie seed. To relacja koncepcyjna do weryfikacji, nie dowód zależności historycznej.",sourceIds:(item.provenance||[]).map(p=>p.source_id).filter(Boolean)});
+    relationCount++;
+   }
+  }
+  state.knowledgeSeedVersion=version;save();render();return {added:added.length,relations:relationCount,skipped:false};
+ }catch(error){
+  Object.keys(state).forEach(k=>delete state[k]);Object.assign(state,snapshot);throw error;
+ }
 }
 fetch("./knowledge-seed.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(seed=>{const result=importKnowledgeSeed(seed);setStatus(result.skipped?"Korpus wiedzy "+seed.nodes.length+" rekordów jest już zaimportowany.":"Zaimportowano "+result.added+" węzłów i "+result.relations+" relacji z korpusu wiedzy.");if(result.added)say("assistant","Korpus wiedzy SYNTAX: dodano "+result.added+" rekordów i "+result.relations+" jawnych powiązań do wspólnego grafu. Statusy i zastrzeżenia zachowano.");}).catch(e=>setStatus("Błąd importu korpusu wiedzy: "+e.message));
 fetch("./corpus-registry.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{corpora=Array.isArray(j.corpora)?j.corpora:[];setStatus("Załadowano "+corpora.length+" kontenerów korpusów; ich statusy i braki są jawnie widoczne.");}).catch(()=>setStatus("Nie udało się załadować katalogu korpusów."));
