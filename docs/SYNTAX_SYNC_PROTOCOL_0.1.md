@@ -107,3 +107,32 @@ A snapshot is tied to workspace_id, schema_version and server_sequence. A client
 8. Permission revocation blocks subsequent reads, writes and subscriptions.
 9. Old schema client receives a supported migration/rejection response.
 10. Presence expiry does not affect durable knowledge records.
+
+## 9. Principal identity and delegation
+
+The protocol distinguishes the human workspace owner from connected agents and integrations.
+
+- `OWNER`: human account that owns the workspace and grants/revokes access.
+- `CHATGPT_AGENT`: separately authenticated agent principal with explicit delegated scopes and an auditable `authorized_by` owner reference.
+- `GITHUB_INTEGRATION`: separately authenticated GitHub App/OAuth integration limited to selected repositories and development operations.
+
+The event envelope should carry `actor_type`, `authorized_by` (when delegated), and `integration_id` (when applicable), in addition to `actor_id`. These fields are server-validated; clients cannot self-assign privileged identities. The server stores the effective principal and authorization decision with the event audit record.
+
+## 10. Client persistence and queue atomicity
+
+The same event protocol is used by Android and browser clients, with platform-appropriate durable stores:
+
+- Android: Room/SQLite.
+- Browser: IndexedDB.
+- Server: durable event log, idempotency index, workspace sequence and snapshots.
+
+On Android, domain mutation + Outbox insert + local sequence allocation must be one Room transaction. On receipt, domain mutation + Inbox insert + cursor advancement must also be one transaction. Browser IndexedDB must provide equivalent atomic transactions. The server acceptance acknowledgement is not inferred from WebSocket delivery; it is returned only after durable append.
+
+Room is not accessed directly by the browser. The browser and Android clients synchronize through the server, which authenticates each principal, enforces resource permissions and fans out canonical events to authorized sessions.
+
+## 11. Session topology
+
+A WebSocket connection is an authenticated session for one principal and client/integration context. The owner phone, owner browser, ChatGPT agent and GitHub integration establish distinct sessions; they do not share credentials. The server may multiplex authorized workspace subscriptions within a session.
+
+GitHub webhook/API activity is verified as GitHub-originated and mapped to an explicitly permitted integration event. It does not automatically become a knowledge-workspace mutation. ChatGPT-originated mutations use the same event pipeline as human edits and retain agent provenance plus the owner delegation context.
+
