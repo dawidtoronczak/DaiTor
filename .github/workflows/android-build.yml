@@ -41,6 +41,8 @@ jobs:
         run: node scripts/check-webview.mjs
       - name: Test Unified Workspace and COSMOS data core
         run: node scripts/test-unified-workspace.cjs
+      - name: Test Agent orchestration and authorization contracts
+        run: node scripts/test-agent-orchestration.cjs
       - name: Validate independent corpus registry
         run: node scripts/check-corpora.mjs
       - name: Validate mathematics and knowledge seed
