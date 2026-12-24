@@ -29,6 +29,27 @@ class RuntimeTests(unittest.TestCase):
   req=urllib.request.Request(self.base+"/v1/workspaces/private-main/records",data=json.dumps({"record":changed}).encode(),method="POST",headers={"Content-Type":"application/json","Authorization":"Bearer test-token"})
   with self.assertRaises(urllib.error.HTTPError) as e:urllib.request.urlopen(req)
   self.assertEqual(e.exception.code,409)
+ def test_domain_event_idempotency_and_conflict_preservation(self):
+  record={"schema_version":"syntax.domain/0.1","id":"node-conflict-01","type":"NODE","workspace_id":"ws-conflict","visibility":"PRIVATE","revision":1,"title":"Wersja A"}
+  def post(payload):
+   req=urllib.request.Request(self.base+"/v1/workspaces/ws-conflict/records",data=json.dumps(payload).encode(),method="POST",headers={"Content-Type":"application/json","Authorization":"Bearer test-token"})
+   try:
+    with urllib.request.urlopen(req) as response:return response.status,json.load(response)
+   except urllib.error.HTTPError as error:return error.code,json.load(error)
+  first={"record":record,"event_id":"evt-conflict-001","base_revision":0}
+  status,created=post(first);self.assertEqual(status,201)
+  status,replay=post(first);self.assertEqual(status,200);self.assertTrue(replay["duplicate"]);self.assertEqual(replay["workspace_sequence"],created["workspace_sequence"])
+  stale={**record,"revision":2,"title":"Wersja B"}
+  status,conflict=post({"record":stale,"event_id":"evt-conflict-002","base_revision":0})
+  self.assertEqual(status,409);self.assertTrue(conflict["preserved"]);self.assertEqual(conflict["current_revision"],1)
+  items=json.load(self.request("/v1/workspaces/ws-conflict/records"))["items"]
+  self.assertEqual(items[0]["title"],"Wersja A","Konflikt nie może nadpisać bieżącego rekordu.")
+  events=json.load(self.request("/v1/workspaces/ws-conflict/events?after=0"))["items"]
+  self.assertEqual([x["operation"] for x in events],["UPSERT","CONFLICT"])
+  with runtime.connect() as db:
+   saved=db.execute("SELECT current_json,candidate_json FROM domain_conflicts WHERE conflict_id=?",(conflict["conflict_id"],)).fetchone()
+  self.assertEqual(json.loads(saved["current_json"])["title"],"Wersja A")
+  self.assertEqual(json.loads(saved["candidate_json"])["title"],"Wersja B")
  def test_unified_domain_contract_validation(self):
   record={"schema_version":"syntax.domain/0.1","id":"node-valid-01","type":"NODE","workspace_id":"ws-a","title":"Sin"}
   self.assertTrue(runtime.validate_record(record)["valid"])
