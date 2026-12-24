@@ -1,0 +1,13 @@
+"use strict";
+const assert=require("node:assert/strict");
+const E=require("../app/src/main/assets/syntax/cosmos-engine.js");
+const s=E.createWorkspaceState(),a=E.addNode(s,{label:"Saturn",status:"TRADITIONAL"}),b=E.addNode(s,{label:"Ołów"});
+assert.equal(s.nodes.length,2);
+assert.throws(()=>E.addRelation(s,{fromId:a.id,toId:"missing"}),/istniejące węzły/);
+const rel=E.addRelation(s,{fromId:a.id,toId:b.id,type:"CORRESPONDS_TO",status:"TRADITIONAL"});
+const c=E.addComplex(s,{label:"Kompleks testowy",nodeIds:[a.id,b.id],relationIds:[rel.id]});
+assert.equal(c.nodeIds.length,2);assert.equal(c.relationIds.length,1);
+assert.equal(E.applyCommand(s,"przezroczystość 53%").value,53);
+assert.equal(E.applyCommand(s,"przezroczystość 150%").ok,false);
+assert.equal(E.applyCommand(s,"pokaż niebo").action,"VIEW_COSMOS");
+console.log("SYNTAX Unified Workspace tests: OK");

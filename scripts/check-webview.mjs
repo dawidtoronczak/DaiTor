@@ -17,3 +17,11 @@ const translationEngine = fs.readFileSync("app/src/main/assets/syntax/translatio
 new vm.Script(repEngine, { filename: "representation-engine.js" });
 new vm.Script(translationEngine, { filename: "translation-engine.js" });
 console.log("SYNTAX WebView: składnia JavaScript poprawna; wymagane elementy NETU, Representation i Translation obecne.");
+
+for (const path of ["app/src/main/assets/syntax/cosmos-engine.js", "app/src/main/assets/syntax/unified-workspace.js"]) {
+  const source = fs.readFileSync(path, "utf8");
+  new vm.Script(source, { filename: path });
+}
+if (!html.includes('src="./cosmos-engine.js"') || !html.includes('src="./unified-workspace.js"')) {
+  throw new Error("Brak modułów Unified Workspace w dokumencie WebView.");
+}
