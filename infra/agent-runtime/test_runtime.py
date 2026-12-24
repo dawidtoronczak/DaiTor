@@ -19,6 +19,21 @@ class RuntimeTests(unittest.TestCase):
   self.assertEqual(json.load(self.request("/v1/tasks"))["items"][0]["task_id"],created["task_id"])
   events=json.load(self.request("/v1/events"))["items"];self.assertGreaterEqual(len(events),2)
   self.assertEqual(json.load(self.request("/v1/events?after=1"))["items"][0]["seq"],2)
+ def test_unified_workspace_records_and_event_cursor(self):
+  record={"schema_version":"syntax.domain/0.1","id":"node-live-01","type":"NODE","workspace_id":"private-main","visibility":"PRIVATE","revision":1,"title":"Keter","description":"Węzeł testowy","epistemic_status":"TRADITIONAL","source_ids":[],"tags":[]}
+  req=urllib.request.Request(self.base+"/v1/workspaces/private-main/records",data=json.dumps({"record":record,"event_id":"evt-live-01","actor_id":"OWNER","device_id":"android-test","base_revision":0}).encode(),method="POST",headers={"Content-Type":"application/json","Authorization":"Bearer test-token"})
+  accepted=json.load(urllib.request.urlopen(req));self.assertTrue(accepted["accepted"]);self.assertEqual(accepted["revision"],1)
+  items=json.load(self.request("/v1/workspaces/private-main/records"))["items"];self.assertEqual(items[0]["id"],"node-live-01")
+  events=json.load(self.request("/v1/workspaces/private-main/events?after=0"))["items"];self.assertEqual(events[0]["event_id"],"evt-live-01");self.assertEqual(events[0]["actor_id"],"OWNER")
+  changed={**record,"revision":1,"title":"Nadpisana wersja"}
+  req=urllib.request.Request(self.base+"/v1/workspaces/private-main/records",data=json.dumps({"record":changed}).encode(),method="POST",headers={"Content-Type":"application/json","Authorization":"Bearer test-token"})
+  with self.assertRaises(urllib.error.HTTPError) as e:urllib.request.urlopen(req)
+  self.assertEqual(e.exception.code,409)
+ def test_unified_domain_contract_validation(self):
+  record={"schema_version":"syntax.domain/0.1","id":"node-valid-01","type":"NODE","workspace_id":"ws-a","title":"Sin"}
+  self.assertTrue(runtime.validate_record(record)["valid"])
+  record["type"]="UNKNOWN"
+  self.assertFalse(runtime.validate_record(record)["valid"])
  def test_idempotent_task_creation_and_input_limits(self):
   data={"title":"Jedno zadanie"}
   first=json.load(self.request("/v1/tasks","POST",data))
