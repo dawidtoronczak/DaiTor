@@ -10,7 +10,7 @@ assert.equal(E.ANCHORS.length,13);
 assert.equal(E.SEPHIROT.length,10);
 assert.equal(E.PLANETS.length,7);
 assert.equal(E.COSMIC_ROADS.length,3);
-assert.deepEqual(E.cubeVertices(2).map(v=>v.sign),[-1,1].flatMap(x=>[-1,1].flatMap(y=>[-1,1].map(z=>[x,y,z]))));
+assert.equal(JSON.stringify(E.cubeVertices(2).map(v=>v.sign)),JSON.stringify([-1,1].flatMap(x=>[-1,1].flatMap(y=>[-1,1].map(z=>[x,y,z])))));
 const h=E.helixPoints({samples:9,turns:1});
 assert.equal(h.length,9);
 assert.ok(Math.abs(h[0].x-h[8].x)<1e-10);
