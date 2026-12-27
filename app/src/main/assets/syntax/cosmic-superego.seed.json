@@ -1,0 +1,119 @@
+{
+  "schema_version": "0.1.0",
+  "id": "COSMIC-SUPEREGO-SEED",
+  "configuration": {
+    "geometry": "HYBRID",
+    "dual_corpus": "ALL",
+    "tarot": "CORRECTED"
+  },
+  "epistemic_policy": {
+    "unknown_is_not_zero": true,
+    "analogy_is_not_causation": true,
+    "source_required_for_historical_claims": true
+  },
+  "cosmic_roads": [
+    {
+      "id": "ANU",
+      "label": "Anu",
+      "number": 60,
+      "domain": "niebo",
+      "role": "zwierzchnictwo i porządek",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "source_ids": []
+    },
+    {
+      "id": "ENLIL",
+      "label": "Enlil",
+      "number": 50,
+      "domain": "powietrze",
+      "role": "władza, rozdzielenie i działanie",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "source_ids": []
+    },
+    {
+      "id": "ENKI",
+      "label": "Enki / Ea",
+      "number": 40,
+      "domain": "wody",
+      "role": "mądrość, rzemiosło i głębia",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "source_ids": []
+    }
+  ],
+  "sephirot": [
+    "KETER",
+    "CHOKMAH",
+    "BINAH",
+    "CHESED",
+    "GEBURAH",
+    "TIPHARETH",
+    "NETZACH",
+    "HOD",
+    "YESOD",
+    "MALKUTH"
+  ],
+  "planets": [
+    {
+      "id": "SATURN",
+      "sephira": "BINAH",
+      "metal": "LEAD",
+      "profile": "HERMETIC_QABALAH"
+    },
+    {
+      "id": "JUPITER",
+      "sephira": "CHESED",
+      "metal": "TIN",
+      "profile": "HERMETIC_QABALAH"
+    },
+    {
+      "id": "MARS",
+      "sephira": "GEBURAH",
+      "metal": "IRON",
+      "profile": "HERMETIC_QABALAH"
+    },
+    {
+      "id": "SUN",
+      "sephira": "TIPHARETH",
+      "metal": "GOLD",
+      "profile": "HERMETIC_QABALAH"
+    },
+    {
+      "id": "VENUS",
+      "sephira": "NETZACH",
+      "metal": "COPPER",
+      "profile": "HERMETIC_QABALAH"
+    },
+    {
+      "id": "MERCURY",
+      "sephira": "HOD",
+      "metal": "MERCURY",
+      "profile": "HERMETIC_QABALAH"
+    },
+    {
+      "id": "MOON",
+      "sephira": "YESOD",
+      "metal": "SILVER",
+      "profile": "HERMETIC_QABALAH"
+    }
+  ],
+  "tarot": {
+    "baseline": "GOLDEN_DAWN_STYLE",
+    "status": "TRADITIONAL_CLAIM",
+    "overrides": [],
+    "rule": "Warianty wymagają source_id i jawnego audytu."
+  },
+  "dual_corpus": {
+    "solar": "ACTIVE / INTENTION / ACTION",
+    "lunar": "RECEPTIVE / MEMORY / REFLECTION",
+    "central": "INTEGRATION / BALANCE",
+    "weights": "DEFERRED"
+  },
+  "chakra_policy": {
+    "status": "UNVERIFIED_UNTIL_TRADITION_SELECTED",
+    "rule": "Nie zakładaj jednego uniwersalnego systemu siedmiu czakr."
+  },
+  "invocation_policy": {
+    "status": "AUTHOR_CREATED_CONTEMPLATIVE_TEXT",
+    "auto_execute": false
+  }
+}
