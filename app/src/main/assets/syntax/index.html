@@ -652,5 +652,31 @@ async function loadBlueprint(){
  init();
 })();
 </script>
+<script src="./cosmic-superego-engine.js"></script>
+<script>
+(function(){
+  "use strict";
+  const E=window.SyntaxCosmicSuperego;
+  if(!E)return;
+  const section=document.createElement("section");
+  section.id="cosmicSuperegoPanel";
+  section.style.cssText="margin:24px auto;padding:18px;max-width:1100px;border:1px solid var(--border,#444);border-radius:16px;background:var(--panel,#151515);color:var(--text,inherit)";
+  section.innerHTML='<div class="tag">SYNTAX MODULE · '+E.VERSION+'</div><h2>COSMIC SUPEREGO ENGINE</h2><p>HYBRID · DUAL CORPUS ALL · TAROT CORRECTED</p><p>13 kotwic · 10 sefirot · 7 planet · 3 drogi kosmiczne</p><p class="muted">Geometria parametryczna i porównania symboliczne. Nie są opisem fizycznych kanałów energetycznych.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="cseGeometry">Generuj geometrię</button><button id="cseBalance">Przelicz Δ korpusów</button><button id="cseInvocation">Pokaż inwokację</button></div><pre id="cseOutput" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px;padding:12px;border-radius:10px;background:rgba(127,127,127,.12)">Silnik gotowy. Wybierz operację.</pre>';
+  document.body.appendChild(section);
+  const out=section.querySelector("#cseOutput");
+  section.querySelector("#cseGeometry").addEventListener("click",()=>{
+    const g=E.createHybridGeometry({samples:16});
+    out.textContent=JSON.stringify({anchors:g.anchorCount,cubeVertices:g.cubes.solar.vertices.length,solarHelixPoints:g.helices.solar.length,lunarHelixPoints:g.helices.lunar.length,centralAxis:g.centralAxis},null,2);
+  });
+  section.querySelector("#cseBalance").addEventListener("click",()=>{
+    const r=E.compareCorpora([1,0,-1,1,0,-1,1],[1,0,-1,0,0,-1,1]);
+    out.textContent=JSON.stringify(r,null,2);
+  });
+  section.querySelector("#cseInvocation").addEventListener("click",()=>{
+    out.textContent=JSON.stringify(E.invocation("ANU_ENLIL_ENKI"),null,2);
+  });
+  window.SyntaxCosmicSuperegoUI={version:E.VERSION,root:section};
+})();
+</script>
 </body>
 </html>
