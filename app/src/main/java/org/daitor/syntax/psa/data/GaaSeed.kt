@@ -35,7 +35,7 @@ object GaaSeed {
             "Arsen może pełnić rolę domieszki donorowej w germanie; nie zmienia liczby protonów germanu."
         ),
         RelationEntity(
-            "gaa:as-as2o3:oxide", "element:As", "compound:As2O3", "oxide_formation",
+            "gaa:as-as2o3:oxide", "As", "compound:As2O3", "oxide_formation",
             EvidenceLevel.ESTABLISHED,
             "Arsen tworzy tlenek arsenu(III)."
         ),
@@ -45,7 +45,7 @@ object GaaSeed {
             "As4O6 jest jednostką molekularną występującą w strukturze arsenolitu."
         ),
         RelationEntity(
-            "gaa:ge-as:materials", "element:Ge", "element:As", "binary_material_research_axis",
+            "gaa:ge-as:materials", "Ge", "element:As", "binary_material_research_axis",
             EvidenceLevel.ANALOGY,
             "Oś do dalszego katalogowania faz i materiałów Ge–As; nie jest ciągiem przemian pierwiastków."
         )
