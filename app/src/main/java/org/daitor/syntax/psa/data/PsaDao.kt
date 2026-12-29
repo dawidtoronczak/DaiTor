@@ -1,0 +1,41 @@
+package org.daitor.syntax.psa.data
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Transaction
+
+@Dao
+interface PsaDao {
+    @Query("SELECT * FROM elements ORDER BY atomicNumber")
+    suspend fun getElements(): List<ElementEntity>
+
+    @Query("SELECT * FROM elements WHERE symbol = :symbol LIMIT 1")
+    suspend fun getElement(symbol: String): ElementEntity?
+
+    @Query("SELECT * FROM materials ORDER BY formula")
+    suspend fun getMaterials(): List<MaterialEntity>
+
+    @Query("SELECT * FROM relations ORDER BY sourceId, relationType")
+    suspend fun getRelations(): List<RelationEntity>
+
+    @Query("SELECT * FROM relations WHERE sourceId = :nodeId OR targetId = :nodeId")
+    suspend fun getRelationsFor(nodeId: String): List<RelationEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertElements(items: List<ElementEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertMaterials(items: List<MaterialEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertRelations(items: List<RelationEntity>)
+
+    @Transaction
+    suspend fun seedGaa() {
+        insertElements(GaaSeed.elements)
+        insertMaterials(GaaSeed.materials)
+        insertRelations(GaaSeed.relations)
+    }
+}
