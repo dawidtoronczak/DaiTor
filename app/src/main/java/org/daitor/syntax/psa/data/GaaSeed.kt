@@ -30,7 +30,7 @@ object GaaSeed {
 
     val relations = listOf(
         RelationEntity(
-            "gaa:ge-as:doping", "element:As", "element:Ge", "donor_doping",
+            "gaa:ge-as:doping", "As", "Ge", "donor_doping",
             EvidenceLevel.ESTABLISHED,
             "Arsen może pełnić rolę domieszki donorowej w germanie; nie zmienia liczby protonów germanu."
         ),
