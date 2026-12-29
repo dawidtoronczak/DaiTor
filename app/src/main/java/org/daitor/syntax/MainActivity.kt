@@ -16,6 +16,7 @@ import kotlinx.coroutines.withContext
 import org.daitor.syntax.psa.data.PsaDatabase
 
 class MainActivity : Activity() {
+    private val psaScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private lateinit var syntaxView: WebView
     private lateinit var assetLoader: WebViewAssetLoader
 
@@ -44,6 +45,7 @@ class MainActivity : Activity() {
         }
 
         setContentView(syntaxView)
+        initializePsa()
         if (savedInstanceState == null) {
             syntaxView.loadUrl("https://appassets.androidplatform.net/assets/syntax/index.html")
         } else {
@@ -75,6 +77,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        psaScope.cancel()
         if (::syntaxView.isInitialized) {
             syntaxView.destroy()
         }
