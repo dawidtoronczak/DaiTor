@@ -7,6 +7,13 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.webkit.WebViewAssetLoader
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.daitor.syntax.psa.data.PsaDatabase
 
 class MainActivity : Activity() {
     private lateinit var syntaxView: WebView
@@ -41,6 +48,15 @@ class MainActivity : Activity() {
             syntaxView.loadUrl("https://appassets.androidplatform.net/assets/syntax/index.html")
         } else {
             syntaxView.restoreState(savedInstanceState)
+        }
+    }
+
+    private fun initializePsa() {
+        psaScope.launch {
+            withContext(Dispatchers.IO) {
+                val dao = PsaDatabase.getInstance(applicationContext).psaDao()
+                if (dao.getElement("Ge") == null) dao.seedGaa()
+            }
         }
     }
 
