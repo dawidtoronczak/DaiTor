@@ -45,7 +45,7 @@ object GaaSeed {
             "As4O6 jest jednostką molekularną występującą w strukturze arsenolitu."
         ),
         RelationEntity(
-            "gaa:ge-as:materials", "Ge", "element:As", "binary_material_research_axis",
+            "gaa:ge-as:materials", "Ge", "As", "binary_material_research_axis",
             EvidenceLevel.ANALOGY,
             "Oś do dalszego katalogowania faz i materiałów Ge–As; nie jest ciągiem przemian pierwiastków."
         )
