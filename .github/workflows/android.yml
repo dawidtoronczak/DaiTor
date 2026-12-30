@@ -1,4 +1,5 @@
 name: Android build and tests
+# Keep SDK license acceptance pipefail disabled: sdkmanager closes stdin after acceptance.
 
 on:
   workflow_dispatch:
