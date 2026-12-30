@@ -55,12 +55,11 @@ gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
 ```
 
 ## Next implementation milestones
-1. Add source-versioned isotope records and evaluated decay branches.
-2. Add isotope catalog and evaluated decay branches with provenance.
-3. Add source citations, data-version metadata and import validation.
-4. Add material phase records and typed graph queries.
-5. Extend the PSA view with layer filters, material graph navigation and source detail panels.
-6. Add Room migration tests and obtain a green CI run on supported Android toolchains.
+1. Expand the isotope catalogue with evaluated half-lives, decay branches and provenance.
+2. Add source-version metadata, citations and import validation.
+3. Add material phase records and typed graph queries.
+4. Extend the PSA view with layer filters, material graph navigation and source detail panels.
+5. Add Room migration tests and obtain a green CI run on supported Android toolchains.
 
 ## Safety
 Arsenic compounds are highly toxic. PSA stores hazard metadata for research and identification only; it does not provide preparation, handling or experimental instructions.
