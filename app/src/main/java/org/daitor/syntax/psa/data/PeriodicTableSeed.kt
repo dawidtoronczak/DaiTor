@@ -2,7 +2,9 @@ package org.daitor.syntax.psa.data
 
 /**
  * Curated import seed for the 118 currently recognized elements.
- * Base dataset: Bowserinator/Periodic-Table-JSON; group/period placement follows its conventional 18-column layout.
+ * Adapted from Bowserinator/Periodic-Table-JSON under CC BY-SA 3.0.
+ * Attribution and redistribution terms: docs/DATA_ATTRIBUTION.md.
+ * Group/period placement follows the source's conventional 18-column layout.
  * Superheavy configurations marked predicted by the source retain that evidence grade.
  */
 object PeriodicTableSeed {
