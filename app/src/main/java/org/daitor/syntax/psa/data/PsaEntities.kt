@@ -1,5 +1,6 @@
 package org.daitor.syntax.psa.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -25,7 +26,7 @@ data class ElementEntity(
     val electronConfiguration: String,
     /** Evidence grade for the electron configuration; superheavy predictions remain explicitly marked. */
     val evidenceLevel: String = EvidenceLevel.ESTABLISHED,
-    val sourceUri: String = ""
+    @ColumnInfo(defaultValue = "''") val sourceUri: String = ""
 )
 
 @Entity(tableName = "isotopes", indices = [Index("elementSymbol"), Index(value = ["atomicNumber", "massNumber"], unique = true)])
