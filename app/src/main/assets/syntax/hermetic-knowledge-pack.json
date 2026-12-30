@@ -1,0 +1,491 @@
+{
+  "schema_version": "0.1.0",
+  "dataset_id": "SYNTAX-HERMETIC-KNOWLEDGE-PACK-001",
+  "status": "initial_curated_seed",
+  "language": "pl",
+  "policy": {
+    "school_separation": "STRICT",
+    "merge_correspondences": false,
+    "unknown_is_not_zero": true,
+    "weights": "DEFERRED",
+    "member_only_material": "EXCLUDED",
+    "claims_require_provenance": true
+  },
+  "epistemic_statuses": [
+    "HISTORICAL_DESCRIPTION",
+    "TRADITIONAL_CLAIM",
+    "SCHOOL_SELF_DESCRIPTION",
+    "SYMBOLIC_CORRESPONDENCE",
+    "PRACTICE_DESCRIPTION",
+    "INTERPRETATION",
+    "HYPOTHESIS",
+    "EMPIRICAL_CLAIM"
+  ],
+  "schools": [
+    {
+      "id": "SCHOOL-OHM",
+      "name": "Ordo Hermeticus Mysteriorum",
+      "short_name": "OHM",
+      "type": "modern_initiatory_school",
+      "profile_status": "school_self_description",
+      "summary": "Współczesna szkoła inicjacyjna deklarująca pracę z kabałą hermetyczną, medytacją, rytuałem i studiowaniem symboliki.",
+      "pillars": [
+        "WISDOM",
+        "LOVE",
+        "POWER"
+      ],
+      "curriculum_ids": [
+        "CURR-OHM-FOUNDATIONS",
+        "CURR-OHM-PATHS"
+      ],
+      "distinctives": [
+        "Program łączący studiowanie, medytację i praktykę rytualną",
+        "Kursy deklarowane jako obejmujące kabałę, tarot, astrologię, alchemię i magię rytualną",
+        "Ścieżki Drzewa Życia przedstawiane jako osobne jednostki pracy"
+      ],
+      "cautions": [
+        "Opis szkoły jest jej własną deklaracją, nie niezależnym potwierdzeniem linii inicjacyjnej",
+        "Treści dostępne wyłącznie członkom nie są kopiowane do pakietu"
+      ],
+      "source_ids": [
+        "SRC-OHM-ABOUT",
+        "SRC-OHM-KEYS",
+        "SRC-OHM-PATHS"
+      ]
+    },
+    {
+      "id": "SCHOOL-GD",
+      "name": "Hermetic Order of the Golden Dawn",
+      "short_name": "Golden Dawn",
+      "type": "historical_magical_order",
+      "profile_status": "historical_description",
+      "summary": "Historyczny system inicjacyjny końca XIX wieku, łączący kabałę hermetyczną, tarot, astrologię, magię ceremonialną i alchemię.",
+      "pillars": [
+        "INITIATION",
+        "CORRESPONDENCE",
+        "RITUAL"
+      ],
+      "curriculum_ids": [
+        "CURR-GD-CORE"
+      ],
+      "distinctives": [
+        "Stopniowany system inicjacyjny",
+        "Rozbudowane tabele korespondencji",
+        "Rytuały pentagramu i heksagramu",
+        "Przyporządkowania liter hebrajskich, tarota i astrologii"
+      ],
+      "cautions": [
+        "Współczesne odłamy różnią się praktyką i interpretacją",
+        "Korespondencje Golden Dawn nie są uniwersalnym standardem wszystkich nurtów kabały"
+      ],
+      "source_ids": [
+        "SRC-REGARDIE-GD",
+        "SRC-GOODRICK-CLARKE"
+      ]
+    },
+    {
+      "id": "SCHOOL-BOTA",
+      "name": "Builders of the Adytum",
+      "short_name": "B.O.T.A.",
+      "type": "modern_esoteric_school",
+      "profile_status": "historical_description",
+      "summary": "Szkoła założona przez Paula Fostera Case'a, rozwijająca systematyczną pracę z tarotem, kabałą hermetyczną, astrologią i medytacją.",
+      "pillars": [
+        "STUDY",
+        "MEDITATION",
+        "PRACTICE"
+      ],
+      "curriculum_ids": [
+        "CURR-BOTA-CORE"
+      ],
+      "distinctives": [
+        "Stopniowane lekcje korespondencji i medytacji",
+        "Silny nacisk na tarot jako narzędzie nauki symbolicznej",
+        "Własna linia interpretacji i dydaktyki"
+      ],
+      "cautions": [
+        "Nie utożsamiać wszystkich przyporządkowań B.O.T.A. z Golden Dawn",
+        "Materiały kursowe chronione prawem autorskim"
+      ],
+      "source_ids": [
+        "SRC-CASE-TAROT",
+        "SRC-BOTA-ABOUT"
+      ]
+    },
+    {
+      "id": "SCHOOL-THELEMA",
+      "name": "A∴A∴ / Thelema",
+      "short_name": "Thelema",
+      "type": "modern_esoteric_current",
+      "profile_status": "historical_description",
+      "summary": "Nurt związany z Aleisterem Crowleyem, łączący praktyki jogiczne i magiczne z kabałą, tarotem Thotha oraz własną filozofią religijną.",
+      "pillars": [
+        "WILL",
+        "DISCIPLINE",
+        "PRACTICE"
+      ],
+      "curriculum_ids": [
+        "CURR-THELEMA-CORE"
+      ],
+      "distinctives": [
+        "Liber 777 jako tablica korespondencji",
+        "Tarot Thotha i specyficzne warianty przyporządkowań",
+        "Ćwiczenia kontemplacyjne, jogiczne i rytualne"
+      ],
+      "cautions": [
+        "A∴A∴, O.T.O. i szeroko rozumiana Thelema nie są tym samym podmiotem",
+        "Nie zakładać, że wszystkie współczesne linie mają identyczny program"
+      ],
+      "source_ids": [
+        "SRC-CROWLEY-777",
+        "SRC-CROWLEY-BOOK4"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-OHM-ABOUT",
+      "title": "OHM — About",
+      "url": "https://hermeticmysteries.org/about/",
+      "source_type": "official_school_page",
+      "supports": "Własny opis szkoły, jej trzy aspekty i obszary nauczania.",
+      "rights_status": "public_metadata_only"
+    },
+    {
+      "id": "SRC-OHM-KEYS",
+      "title": "Hermetic Keys to Initiation",
+      "url": "https://hermeticmysteries.org/",
+      "source_type": "official_course_listing",
+      "supports": "Publiczny opis kursu; bez kopiowania materiałów członkowskich.",
+      "rights_status": "public_metadata_only"
+    },
+    {
+      "id": "SRC-OHM-PATHS",
+      "title": "Paths of Wisdom",
+      "url": "https://hermeticmysteries.org/",
+      "source_type": "official_course_listing",
+      "supports": "Publiczny opis kursu 32 ścieżek i pathworkingu.",
+      "rights_status": "public_metadata_only"
+    },
+    {
+      "id": "SRC-REGARDIE-GD",
+      "title": "Israel Regardie — The Golden Dawn",
+      "source_type": "book",
+      "supports": "Publikowane źródło do historycznych i rytualnych struktur Golden Dawn.",
+      "rights_status": "bibliographic_reference"
+    },
+    {
+      "id": "SRC-GOODRICK-CLARKE",
+      "title": "Nicholas Goodrick-Clarke — The Western Esoteric Traditions",
+      "source_type": "book",
+      "supports": "Kontekst historyczny zachodniej ezoteryki.",
+      "rights_status": "bibliographic_reference"
+    },
+    {
+      "id": "SRC-CASE-TAROT",
+      "title": "Paul Foster Case — The Tarot: A Key to the Wisdom of the Ages",
+      "source_type": "book",
+      "supports": "Podejście Case'a do tarota i symboliki.",
+      "rights_status": "bibliographic_reference"
+    },
+    {
+      "id": "SRC-BOTA-ABOUT",
+      "title": "Builders of the Adytum — public information",
+      "source_type": "official_school_page",
+      "supports": "Publiczny opis szkoły i jej programu.",
+      "rights_status": "public_metadata_only"
+    },
+    {
+      "id": "SRC-CROWLEY-777",
+      "title": "Aleister Crowley — 777 and Other Qabalistic Writings",
+      "source_type": "book",
+      "supports": "Tablice korespondencji Crowleya.",
+      "rights_status": "bibliographic_reference"
+    },
+    {
+      "id": "SRC-CROWLEY-BOOK4",
+      "title": "Aleister Crowley — Book 4",
+      "source_type": "book",
+      "supports": "Kontekst praktyk i systemu Thelemy.",
+      "rights_status": "bibliographic_reference"
+    }
+  ],
+  "curricula": [
+    {
+      "id": "CURR-OHM-FOUNDATIONS",
+      "school_id": "SCHOOL-OHM",
+      "title": "Hermetic Keys to Initiation — public syllabus map",
+      "status": "public_outline_reconstruction",
+      "modules": [
+        "Podstawy kabały hermetycznej",
+        "Drzewo Życia i dziesięć sefirot",
+        "Korespondencje literowe i symboliczne",
+        "Astrologia hermetyczna",
+        "Tarot",
+        "Alchemia jako język symboliczny",
+        "Medytacja i funkcje świadomości",
+        "Praktyka rytualna — opis i bezpieczeństwo"
+      ],
+      "source_ids": [
+        "SRC-OHM-KEYS"
+      ],
+      "rights_note": "Mapa tematów z publicznego opisu; nie zawiera lekcji ani materiałów członkowskich."
+    },
+    {
+      "id": "CURR-OHM-PATHS",
+      "school_id": "SCHOOL-OHM",
+      "title": "Paths of Wisdom — mapa 32 ścieżek",
+      "status": "public_outline_reconstruction",
+      "modules": [
+        "Wprowadzenie do 32 ścieżek",
+        "Studium symboliki pojedynczej ścieżki",
+        "Pathworking jako praktyka wyobrażeniowa i kontemplacyjna",
+        "Dziennik obserwacji i krytyczna refleksja"
+      ],
+      "source_ids": [
+        "SRC-OHM-PATHS"
+      ],
+      "rights_note": "Nie odtwarza zamkniętych instrukcji kursu."
+    },
+    {
+      "id": "CURR-GD-CORE",
+      "school_id": "SCHOOL-GD",
+      "title": "Rdzeń dydaktyczny Golden Dawn — mapa ogólna",
+      "status": "secondary_source_outline",
+      "modules": [
+        "Kabała hermetyczna",
+        "Litery hebrajskie i 22 ścieżki",
+        "Tarot i astrologia",
+        "Cztery światy i elementy",
+        "Alchemia i geomancja",
+        "Rytuały pentagramu i heksagramu"
+      ],
+      "source_ids": [
+        "SRC-REGARDIE-GD",
+        "SRC-GOODRICK-CLARKE"
+      ]
+    },
+    {
+      "id": "CURR-BOTA-CORE",
+      "school_id": "SCHOOL-BOTA",
+      "title": "Rdzeń dydaktyczny B.O.T.A. — mapa ogólna",
+      "status": "bibliographic_outline",
+      "modules": [
+        "Tarot jako system symboliczny",
+        "Drzewo Życia",
+        "Medytacja nad symbolami",
+        "Astrologia i alchemia",
+        "Praca stopniowana"
+      ],
+      "source_ids": [
+        "SRC-CASE-TAROT",
+        "SRC-BOTA-ABOUT"
+      ]
+    },
+    {
+      "id": "CURR-THELEMA-CORE",
+      "school_id": "SCHOOL-THELEMA",
+      "title": "Rdzeń dydaktyczny Thelemy — mapa ogólna",
+      "status": "bibliographic_outline",
+      "modules": [
+        "Kabała i Liber 777",
+        "Tarot Thotha",
+        "Astrologia",
+        "Joga i praktyki kontemplacyjne",
+        "Magia ceremonialna",
+        "Etyka i kontekst filozoficzny Thelemy"
+      ],
+      "source_ids": [
+        "SRC-CROWLEY-777",
+        "SRC-CROWLEY-BOOK4"
+      ]
+    }
+  ],
+  "correspondence_sets": [
+    {
+      "id": "CORR-GD-22-TRUMPS",
+      "school_id": "SCHOOL-GD",
+      "title": "22 ścieżki: litery i Wielkie Arkana",
+      "status": "school_specific_traditional_mapping",
+      "items": [
+        {
+          "path": 1,
+          "letter": "Alef",
+          "card": "Głupiec",
+          "axis": "elemental",
+          "note": "Powietrze"
+        },
+        {
+          "path": 2,
+          "letter": "Bet",
+          "card": "Mag",
+          "axis": "planetary",
+          "note": "Merkury"
+        },
+        {
+          "path": 3,
+          "letter": "Gimel",
+          "card": "Kapłanka",
+          "axis": "planetary",
+          "note": "Księżyc"
+        },
+        {
+          "path": 4,
+          "letter": "Dalet",
+          "card": "Cesarzowa",
+          "axis": "planetary",
+          "note": "Wenus"
+        },
+        {
+          "path": 5,
+          "letter": "He",
+          "card": "Cesarz",
+          "axis": "zodiacal",
+          "note": "Baran"
+        },
+        {
+          "path": 6,
+          "letter": "Vav",
+          "card": "Kapłan",
+          "axis": "zodiacal",
+          "note": "Byk"
+        },
+        {
+          "path": 7,
+          "letter": "Zayin",
+          "card": "Kochankowie",
+          "axis": "zodiacal",
+          "note": "Bliźnięta"
+        },
+        {
+          "path": 8,
+          "letter": "Chet",
+          "card": "Rydwan",
+          "axis": "zodiacal",
+          "note": "Rak"
+        },
+        {
+          "path": 9,
+          "letter": "Tet",
+          "card": "Moc",
+          "axis": "zodiacal",
+          "note": "Lew"
+        },
+        {
+          "path": 10,
+          "letter": "Yod",
+          "card": "Pustelnik",
+          "axis": "zodiacal",
+          "note": "Panna"
+        },
+        {
+          "path": 11,
+          "letter": "Kaf",
+          "card": "Koło Fortuny",
+          "axis": "planetary",
+          "note": "Jowisz"
+        },
+        {
+          "path": 12,
+          "letter": "Lamed",
+          "card": "Sprawiedliwość",
+          "axis": "zodiacal",
+          "note": "Waga"
+        },
+        {
+          "path": 13,
+          "letter": "Mem",
+          "card": "Wisielec",
+          "axis": "elemental",
+          "note": "Woda"
+        },
+        {
+          "path": 14,
+          "letter": "Nun",
+          "card": "Śmierć",
+          "axis": "zodiacal",
+          "note": "Skorpion"
+        },
+        {
+          "path": 15,
+          "letter": "Samekh",
+          "card": "Umiarkowanie",
+          "axis": "zodiacal",
+          "note": "Strzelec"
+        },
+        {
+          "path": 16,
+          "letter": "Ayin",
+          "card": "Diabeł",
+          "axis": "zodiacal",
+          "note": "Koziorożec"
+        },
+        {
+          "path": 17,
+          "letter": "Pe",
+          "card": "Wieża",
+          "axis": "planetary",
+          "note": "Mars"
+        },
+        {
+          "path": 18,
+          "letter": "Tsadi",
+          "card": "Gwiazda",
+          "axis": "zodiacal",
+          "note": "Wodnik"
+        },
+        {
+          "path": 19,
+          "letter": "Qof",
+          "card": "Księżyc",
+          "axis": "zodiacal",
+          "note": "Ryby"
+        },
+        {
+          "path": 20,
+          "letter": "Resh",
+          "card": "Słońce",
+          "axis": "planetary",
+          "note": "Słońce"
+        },
+        {
+          "path": 21,
+          "letter": "Shin",
+          "card": "Sąd",
+          "axis": "elemental",
+          "note": "Ogień"
+        },
+        {
+          "path": 22,
+          "letter": "Tav",
+          "card": "Świat",
+          "axis": "planetary",
+          "note": "Saturn"
+        }
+      ],
+      "note": "Mapowanie Golden Dawn w przyjętym wariancie; kolejność numeracji ścieżek nie oznacza kolejności kart w talii."
+    }
+  ],
+  "rules": [
+    {
+      "id": "RULE-SCHOOL-ISOLATION",
+      "rule": "Każda korespondencja musi mieć school_id i correspondence_set_id; brak domyślnego mapowania uniwersalnego."
+    },
+    {
+      "id": "RULE-PROVENANCE",
+      "rule": "Każdy profil i curriculum wskazuje source_ids; twierdzenia szkoły oznaczamy jako SCHOOL_SELF_DESCRIPTION."
+    },
+    {
+      "id": "RULE-ANALOGY",
+      "rule": "Podobieństwo między szkołami nie dowodzi wspólnego pochodzenia ani identyczności."
+    },
+    {
+      "id": "RULE-UNKNOWN",
+      "rule": "Brak korespondencji zapisujemy jako UNKNOWN/null, nigdy jako zero."
+    },
+    {
+      "id": "RULE-RIGHTS",
+      "rule": "Nie kopiujemy treści kursów zamkniętych ani materiałów członkowskich."
+    }
+  ]
+}
