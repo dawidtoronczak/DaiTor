@@ -2,11 +2,6 @@ package org.daitor.syntax.psa.data
 
 /** Initial, intentionally small and auditable Ge–As–O dataset. */
 object GaaSeed {
-    val elements = listOf(
-        ElementEntity("Ge", "german", 32, 14, 4, "p", "metalloid_semiconductor", "[Ar] 3d10 4s2 4p2"),
-        ElementEntity("As", "arsen", 33, 15, 4, "p", "metalloid_semiconductor", "[Ar] 3d10 4s2 4p3")
-    )
-
     val materials = listOf(
         MaterialEntity(
             materialId = "compound:As2O3",
