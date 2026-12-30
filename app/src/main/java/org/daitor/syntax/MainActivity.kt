@@ -57,7 +57,7 @@ class MainActivity : Activity() {
         psaScope.launch {
             withContext(Dispatchers.IO) {
                 val dao = PsaDatabase.getInstance(applicationContext).psaDao()
-                if (dao.getElement("Ge") == null) dao.seedGaa()
+                if (dao.getElementCount() < 118) dao.seedInitialData()
             }
         }
     }
