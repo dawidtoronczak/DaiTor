@@ -43,6 +43,8 @@ jobs:
         run: node scripts/check-corpora.mjs
       - name: Validate mathematics and knowledge seed
         run: node scripts/check-knowledge.mjs
+      - name: Test Hermetic knowledge pack
+        run: node scripts/test-hermetic-knowledge.mjs
       - name: Test organization and topology engine
         run: node scripts/test-organization-engine.mjs
       - name: Test discrete transform core
