@@ -27,6 +27,6 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`
 
 ## Ważne ograniczenia wersji 0.1
 
-To jest pierwsza powłoka aplikacji. Interfejs SYNTAX LIVE nadal przechowuje swój prototypowy stan w localStorage WebView. Niezależny moduł PSA ma już lokalną bazę Room/SQLite (schema v1) dla elementów, izotopów, materiałów i relacji, z początkowym zestawem GAA. Synchronizacja dwukierunkowa, pełna baza 118 pierwiastków i izotopów, podpisywanie wydania oraz mechanizm aktualizacji pozostają do wdrożenia. Przed instalacją na telefonie należy uzyskać zielony wynik testów i builda w GitHub Actions.
+To jest pierwsza powłoka aplikacji. Interfejs SYNTAX LIVE nadal przechowuje swój prototypowy stan w localStorage WebView. Niezależny moduł PSA ma już lokalną bazę Room/SQLite (schema v2) dla elementów, izotopów, materiałów i relacji, z pełnym rekordem 118 pierwiastków oraz zestawem GAA. Synchronizacja dwukierunkowa, katalog izotopów, podpisywanie wydania oraz mechanizm aktualizacji pozostają do wdrożenia. Przed instalacją na telefonie należy uzyskać zielony wynik testów i builda w GitHub Actions.
 
 Package ID wydania: `org.daitor.syntax`. Wariant debug ma sufiks `.debug`.
