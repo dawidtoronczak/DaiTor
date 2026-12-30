@@ -23,7 +23,9 @@ data class ElementEntity(
     val block: String,
     val category: String,
     val electronConfiguration: String,
-    val evidenceLevel: String = EvidenceLevel.ESTABLISHED
+    /** Evidence grade for the electron configuration; superheavy predictions remain explicitly marked. */
+    val evidenceLevel: String = EvidenceLevel.ESTABLISHED,
+    val sourceUri: String = ""
 )
 
 @Entity(tableName = "isotopes", indices = [Index("elementSymbol"), Index(value = ["atomicNumber", "massNumber"], unique = true)])
