@@ -48,12 +48,11 @@ android {
         jvmTarget = "17"
     }
 
+    room {
+        schemaDirectory("$projectDir/schemas")
+    }
 }
 
 kapt {
     correctErrorTypes = true
-}
-
-room {
-    schemaDirectory("$projectDir/schemas")
 }
