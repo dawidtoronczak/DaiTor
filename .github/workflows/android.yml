@@ -56,5 +56,5 @@ jobs:
           name: syntax-debug-apk
           path: |
             app/build/outputs/apk/debug/app-debug.apk
-            app/schemas/*.json
+            app/schemas/**/*.json
           if-no-files-found: error
