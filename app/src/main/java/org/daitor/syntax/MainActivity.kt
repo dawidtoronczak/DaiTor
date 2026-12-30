@@ -40,6 +40,18 @@ class MainActivity : Activity() {
                     view: WebView,
                     request: WebResourceRequest
                 ) = assetLoader.shouldInterceptRequest(request.url)
+
+                override fun shouldOverrideUrlLoading(
+                    view: WebView,
+                    request: WebResourceRequest
+                ): Boolean {
+                    val uri = request.url
+                    return !(
+                        uri.scheme == "https" &&
+                            uri.host == "appassets.androidplatform.net" &&
+                            uri.path?.startsWith("/assets/") == true
+                    )
+                }
             }
             webChromeClient = WebChromeClient()
             isVerticalScrollBarEnabled = true
