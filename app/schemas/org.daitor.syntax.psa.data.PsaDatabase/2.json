@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "3990c5866ab91ebbcb931d35f55b8019",
+    "entities": [
+      {
+        "tableName": "elements",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`symbol` TEXT NOT NULL, `namePl` TEXT NOT NULL, `atomicNumber` INTEGER NOT NULL, `groupNumber` INTEGER, `periodNumber` INTEGER NOT NULL, `block` TEXT NOT NULL, `category` TEXT NOT NULL, `electronConfiguration` TEXT NOT NULL, `evidenceLevel` TEXT NOT NULL, `sourceUri` TEXT NOT NULL DEFAULT '', PRIMARY KEY(`symbol`))",
+        "fields": [
+          {"fieldPath":"symbol","columnName":"symbol","affinity":"TEXT","notNull":true},
+          {"fieldPath":"namePl","columnName":"namePl","affinity":"TEXT","notNull":true},
+          {"fieldPath":"atomicNumber","columnName":"atomicNumber","affinity":"INTEGER","notNull":true},
+          {"fieldPath":"groupNumber","columnName":"groupNumber","affinity":"INTEGER","notNull":false},
+          {"fieldPath":"periodNumber","columnName":"periodNumber","affinity":"INTEGER","notNull":true},
+          {"fieldPath":"block","columnName":"block","affinity":"TEXT","notNull":true},
+          {"fieldPath":"category","columnName":"category","affinity":"TEXT","notNull":true},
+          {"fieldPath":"electronConfiguration","columnName":"electronConfiguration","affinity":"TEXT","notNull":true},
+          {"fieldPath":"evidenceLevel","columnName":"evidenceLevel","affinity":"TEXT","notNull":true},
+          {"fieldPath":"sourceUri","columnName":"sourceUri","affinity":"TEXT","notNull":true,"defaultValue":"''"}
+        ],
+        "primaryKey":{"autoGenerate":false,"columnNames":["symbol"]},
+        "indices":[{"name":"index_elements_atomicNumber","unique":true,"columnNames":["atomicNumber"],"orders":[],"createSql":"CREATE UNIQUE INDEX IF NOT EXISTS `index_elements_atomicNumber` ON `${TABLE_NAME}` (`atomicNumber`)"}],
+        "foreignKeys":[]
+      },
+      {
+        "tableName":"isotopes",
+        "createSql":"CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`nuclideId` TEXT NOT NULL, `elementSymbol` TEXT NOT NULL, `atomicNumber` INTEGER NOT NULL, `massNumber` INTEGER NOT NULL, `neutronNumber` INTEGER NOT NULL, `stability` TEXT NOT NULL, `halfLifeSeconds` REAL, `evidenceLevel` TEXT NOT NULL, PRIMARY KEY(`nuclideId`))",
+        "fields":[
+          {"fieldPath":"nuclideId","columnName":"nuclideId","affinity":"TEXT","notNull":true},
+          {"fieldPath":"elementSymbol","columnName":"elementSymbol","affinity":"TEXT","notNull":true},
+          {"fieldPath":"atomicNumber","columnName":"atomicNumber","affinity":"INTEGER","notNull":true},
+          {"fieldPath":"massNumber","columnName":"massNumber","affinity":"INTEGER","notNull":true},
+          {"fieldPath":"neutronNumber","columnName":"neutronNumber","affinity":"INTEGER","notNull":true},
+          {"fieldPath":"stability","columnName":"stability","affinity":"TEXT","notNull":true},
+          {"fieldPath":"halfLifeSeconds","columnName":"halfLifeSeconds","affinity":"REAL","notNull":false},
+          {"fieldPath":"evidenceLevel","columnName":"evidenceLevel","affinity":"TEXT","notNull":true}
+        ],
+        "primaryKey":{"autoGenerate":false,"columnNames":["nuclideId"]},
+        "indices":[
+          {"name":"index_isotopes_elementSymbol","unique":false,"columnNames":["elementSymbol"],"orders":[],"createSql":"CREATE INDEX IF NOT EXISTS `index_isotopes_elementSymbol` ON `${TABLE_NAME}` (`elementSymbol`)"},
+          {"name":"index_isotopes_atomicNumber_massNumber","unique":true,"columnNames":["atomicNumber","massNumber"],"orders":[],"createSql":"CREATE UNIQUE INDEX IF NOT EXISTS `index_isotopes_atomicNumber_massNumber` ON `${TABLE_NAME}` (`atomicNumber`, `massNumber`)"}
+        ],
+        "foreignKeys":[]
+      },
+      {
+        "tableName":"materials",
+        "createSql":"CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`materialId` TEXT NOT NULL, `formula` TEXT NOT NULL, `displayNamePl` TEXT NOT NULL, `materialClass` TEXT NOT NULL, `structureType` TEXT NOT NULL, `hazard` TEXT NOT NULL, `notesPl` TEXT NOT NULL, PRIMARY KEY(`materialId`))",
+        "fields":[
+          {"fieldPath":"materialId","columnName":"materialId","affinity":"TEXT","notNull":true},
+          {"fieldPath":"formula","columnName":"formula","affinity":"TEXT","notNull":true},
+          {"fieldPath":"displayNamePl","columnName":"displayNamePl","affinity":"TEXT","notNull":true},
+          {"fieldPath":"materialClass","columnName":"materialClass","affinity":"TEXT","notNull":true},
+          {"fieldPath":"structureType","columnName":"structureType","affinity":"TEXT","notNull":true},
+          {"fieldPath":"hazard","columnName":"hazard","affinity":"TEXT","notNull":true},
+          {"fieldPath":"notesPl","columnName":"notesPl","affinity":"TEXT","notNull":true}
+        ],
+        "primaryKey":{"autoGenerate":false,"columnNames":["materialId"]},
+        "indices":[],
+        "foreignKeys":[]
+      },
+      {
+        "tableName":"relations",
+        "createSql":"CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`relationId` TEXT NOT NULL, `sourceId` TEXT NOT NULL, `targetId` TEXT NOT NULL, `relationType` TEXT NOT NULL, `evidenceLevel` TEXT NOT NULL, `descriptionPl` TEXT NOT NULL, PRIMARY KEY(`relationId`))",
+        "fields":[
+          {"fieldPath":"relationId","columnName":"relationId","affinity":"TEXT","notNull":true},
+          {"fieldPath":"sourceId","columnName":"sourceId","affinity":"TEXT","notNull":true},
+          {"fieldPath":"targetId","columnName":"targetId","affinity":"TEXT","notNull":true},
+          {"fieldPath":"relationType","columnName":"relationType","affinity":"TEXT","notNull":true},
+          {"fieldPath":"evidenceLevel","columnName":"evidenceLevel","affinity":"TEXT","notNull":true},
+          {"fieldPath":"descriptionPl","columnName":"descriptionPl","affinity":"TEXT","notNull":true}
+        ],
+        "primaryKey":{"autoGenerate":false,"columnNames":["relationId"]},
+        "indices":[
+          {"name":"index_relations_sourceId","unique":false,"columnNames":["sourceId"],"orders":[],"createSql":"CREATE INDEX IF NOT EXISTS `index_relations_sourceId` ON `${TABLE_NAME}` (`sourceId`)"},
+          {"name":"index_relations_targetId","unique":false,"columnNames":["targetId"],"orders":[],"createSql":"CREATE INDEX IF NOT EXISTS `index_relations_targetId` ON `${TABLE_NAME}` (`targetId`)"},
+          {"name":"index_relations_relationType","unique":false,"columnNames":["relationType"],"orders":[],"createSql":"CREATE INDEX IF NOT EXISTS `index_relations_relationType` ON `${TABLE_NAME}` (`relationType`)"}
+        ],
+        "foreignKeys":[]
+      }
+    ],
+    "views":[],
+    "setupQueries":[
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '3990c5866ab91ebbcb931d35f55b8019')"
+    ]
+  }
+}

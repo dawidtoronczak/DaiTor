@@ -47,6 +47,28 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .provider-card h3{margin-bottom:5px}.provider-card p{font-size:13px;color:var(--muted)}
 .provider-state{font-size:11px;letter-spacing:.7px;color:var(--accent)}
 @media(max-width:520px){.global-entry{top:52px}.global-entry .entry-row{flex-wrap:wrap}.global-entry select{flex:1}.global-entry input{flex-basis:100%;order:2}.global-entry button{flex:1;order:3}}
+
+.psa-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.psa-stat{background:#141d2a;border:1px solid var(--line);border-radius:10px;padding:10px}
+.psa-stat strong{display:block;color:var(--accent);font-size:20px}
+.psa-stat span{font-size:11px;color:var(--muted)}
+.psa-table{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;overflow-x:auto;padding:3px 0}
+.psa-cell{min-width:0;min-height:54px;padding:4px 2px;border-radius:6px;border:1px solid var(--line);background:#192838;color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.psa-cell b{font-size:15px}.psa-cell small{font-size:9px;color:var(--muted)}.psa-cell em{font-size:8px;color:var(--accent);font-style:normal}
+.psa-cell[data-block="s"]{background:#20364a}.psa-cell[data-block="p"]{background:#203d39}.psa-cell[data-block="d"]{background:#3a3042}.psa-cell[data-block="f"]{background:#3c3828}
+.psa-cell.selected{outline:2px solid var(--accent)}
+.psa-fblock{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;overflow-x:auto;margin:8px 0}
+.psa-fblock .psa-cell{min-height:48px}
+.psa-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.psa-detail-grid div{background:#111b28;border:1px solid var(--line);border-radius:8px;padding:9px}
+.psa-detail-grid small{display:block;color:var(--muted);font-size:11px}
+.psa-detail-grid strong{overflow-wrap:anywhere}
+.psa-toolbar{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.psa-toolbar input,.psa-toolbar select{margin:0}
+.psa-table-wrap{overflow-x:auto}
+.psa-record{padding:9px;border:1px solid var(--line);border-radius:8px;margin:6px 0;background:#111b28}
+@media(max-width:600px){.psa-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.psa-table{min-width:760px}.psa-fblock{min-width:650px}.psa-toolbar{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -77,8 +99,42 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
   <div class="home-tile"><strong id="homeSymbols">0</strong><span>Reprezentacje</span></div>
  </div>
  <div class="panel"><div class="tag">SZYBKI START</div><h3>Od idei do sprawdzalnego wyniku</h3><p>Przechwyć ideę w MIND, uporządkuj źródła w KNOWLEDGE, sformalizuj i wykonaj operację w WORKBENCH, a następnie zapisz model lub projekt.</p><button class="primary" data-open-workspace="mind">Otwórz MIND</button> <button data-open-workspace="workbench">Otwórz WORKBENCH</button></div>
- <div class="workspace-note">Stan techniczny: lokalny zapis oparty na localStorage. Room/SQLite, historia zdarzeń i synchronizacja nie są jeszcze wdrożone.</div>
+ <div class="workspace-note">Stan techniczny: ogólne moduły SYNTAX nadal zapisują dane w localStorage. PSA ma odrębną bazę Room/SQLite i natywny, tylko do odczytu most do interfejsu. Historia zdarzeń i synchronizacja dwukierunkowa pozostają do wdrożenia.</div>
 </section>
+
+<section id="psa">
+ <h2>PERIODIC STRUCTURE ATLAS — PSA</h2>
+ <p class="muted">Wielowarstwowy atlas pierwiastków, izotopów, materiałów i relacji. Dane pochodzą z lokalnej bazy Room/SQLite.</p>
+ <div class="psa-summary">
+  <div class="psa-stat"><strong id="psaElementCount">—</strong><span>PIERWIASTKI</span></div>
+  <div class="psa-stat"><strong id="psaIsotopeCount">—</strong><span>IZOTOPY W ZESTAWIE</span></div>
+  <div class="psa-stat"><strong id="psaMaterialCount">—</strong><span>MATERIAŁY</span></div>
+  <div class="psa-stat"><strong id="psaRelationCount">—</strong><span>RELACJE</span></div>
+ </div>
+ <div class="workspace-note" id="psaStatus">Oczekiwanie na lokalną bazę PSA…</div>
+ <div class="panel">
+  <div class="tag">UKŁAD OKRESOWY · 18 GRUP</div>
+  <div class="psa-toolbar">
+   <input id="psaSearch" placeholder="Szukaj nazwy lub symbolu…" autocomplete="off">
+   <select id="psaBlockFilter"><option value="">Wszystkie bloki</option><option value="s">Blok s</option><option value="p">Blok p</option><option value="d">Blok d</option><option value="f">Blok f</option></select>
+  </div>
+  <div class="psa-table-wrap"><div id="psaPeriodicGrid" class="psa-table"></div></div>
+  <p class="muted">Lantanowce i aktynowce są pokazane w osobnych rzędach. Ich przypisanie do grupy 3 w danych służy indeksowaniu, nie rozstrzyga sporu o układ grupy 3.</p>
+  <div class="tag">LANTANOWCE</div><div id="psaLanthanides" class="psa-fblock"></div>
+  <div class="tag">AKTYNOWCE</div><div id="psaActinides" class="psa-fblock"></div>
+ </div>
+ <div class="panel" id="psaElementDetail"><div class="tag">KARTA PIERWIASTKA</div><p class="muted">Wybierz pierwiastek z tabeli, aby zobaczyć jego konfigurację elektronową, izotopy i relacje.</p></div>
+ <div class="panel">
+  <div class="tag">KATALOG IZOTOPOWY · ZESTAW KONTROLNY</div>
+  <div id="psaIsotopeList"><p class="muted">Oczekiwanie na dane izotopowe…</p></div>
+ </div>
+ <div class="panel">
+  <div class="tag">MATERIAŁY I RELACJE · GAA</div>
+  <div id="psaMaterialList"><p class="muted">Oczekiwanie na dane materiałowe…</p></div>
+  <div id="psaRelationList"></div>
+ </div>
+</section>
+
 <section id="history">
  <h2>HISTORY — historia zmian</h2>
  <div class="workspace-note"><b>Etap wdrożenia 0.1:</b> pełna historia zdarzeń i wersjonowanie rekordów nie są jeszcze dostępne. Obecny zapis przechowuje aktualny stan danych lokalnych, a nie dziennik każdej zmiany.</div>
@@ -434,7 +490,7 @@ function addRecord(key,title,description,extra={}){
 const WORKSPACES={
  home:[["home","HOME"]],
  mind:[["mind","MIND"],["human","HUMAN"]],
- knowledge:[["atlas","ATLAS"],["corpora","CORPORA"],["cores","CORE ATLAS"],["representation","REPRESENTATION"],["translation","TRANSLATION"]],
+ knowledge:[["atlas","ATLAS"],["corpora","CORPORA"],["cores","CORE ATLAS"],["psa","PERIODIC STRUCTURE ATLAS"],["representation","REPRESENTATION"],["translation","TRANSLATION"]],
  workbench:[["lab","FUNCTION LAB"],["math","MATH"]],
  models:[["netu","NETU"],["blueprint","BLUEPRINT"],["cosmo","COSMO"]],
  projects:[["projects","PROJECTS"]],
@@ -652,5 +708,46 @@ async function loadBlueprint(){
  init();
 })();
 </script>
+
+<script>
+(function(){
+ let elements=[],isotopes=[],materials=[],relations=[],selectedSymbol=null;
+ const byId=id=>document.getElementById(id);
+ const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function stat(){byId("psaElementCount").textContent=elements.length;byId("psaIsotopeCount").textContent=isotopes.length;byId("psaMaterialCount").textContent=materials.length;byId("psaRelationCount").textContent=relations.length;}
+ function card(e){return '<button class="psa-cell" data-psa-symbol="'+safe(e.symbol)+'" data-block="'+safe(e.block)+'"><small>'+e.atomicNumber+'</small><b>'+safe(e.symbol)+'</b><em>'+safe(e.namePl)+'</em></button>';}
+ function renderTable(){
+  const q=byId("psaSearch").value.toLocaleLowerCase("pl"),block=byId("psaBlockFilter").value;
+  const filtered=elements.filter(e=>(!block||e.block===block)&&(!q||(e.symbol+" "+e.namePl).toLocaleLowerCase("pl").includes(q)));
+  const main=filtered.filter(e=>!(e.atomicNumber>=57&&e.atomicNumber<=71)&&!(e.atomicNumber>=89&&e.atomicNumber<=103));
+  byId("psaPeriodicGrid").innerHTML=main.map(e=>{const style='grid-column:'+e.groupNumber+';grid-row:'+e.periodNumber+';';return card(e).replace('class="psa-cell"','class="psa-cell'+(selectedSymbol===e.symbol?' selected':'')+'" style="'+style+'"');}).join("");
+  byId("psaLanthanides").innerHTML=filtered.filter(e=>e.atomicNumber>=57&&e.atomicNumber<=71).map(card).join("");
+  byId("psaActinides").innerHTML=filtered.filter(e=>e.atomicNumber>=89&&e.atomicNumber<=103).map(card).join("");
+ }
+ function renderDetail(symbol){
+  const e=elements.find(x=>x.symbol===symbol);if(!e)return;
+  selectedSymbol=symbol;renderTable();
+  const iso=isotopes.filter(x=>x.elementSymbol===symbol);
+  const rel=relations.filter(x=>x.sourceId===symbol||x.targetId===symbol);
+  byId("psaElementDetail").innerHTML='<div class="tag">KARTA PIERWIASTKA · Z='+e.atomicNumber+'</div><h3>'+safe(e.namePl)+' ('+safe(e.symbol)+')</h3><div class="psa-detail-grid"><div><small>Liczba atomowa</small><strong>'+e.atomicNumber+'</strong></div><div><small>Grupa / okres</small><strong>'+(e.groupNumber??"—")+' / '+e.periodNumber+'</strong></div><div><small>Blok</small><strong>'+safe(e.block)+'</strong></div><div><small>Kategoria</small><strong>'+safe(e.category)+'</strong></div><div><small>Konfiguracja elektronowa</small><strong>'+safe(e.electronConfiguration)+'</strong></div><div><small>Status konfiguracji</small><strong>'+safe(e.configurationEvidence)+'</strong></div></div><hr><h3>Izotopy w zestawie ('+iso.length+')</h3>'+(iso.map(x=>'<div class="psa-record"><b>'+safe(x.nuclideId)+'</b> · Z='+x.atomicNumber+' · N='+x.neutronNumber+' · '+safe(x.stability)+(x.halfLifeSeconds?' · T½='+x.halfLifeSeconds+' s':'')+(x.doublyMagic?' · PODWÓJNIE MAGICZNY':(x.magicProtonNumber?' · Z MAGICZNE':'')+(x.magicNeutronNumber?' · N MAGICZNE':''))+'</div>').join("")||'<p class="muted">Brak rekordów izotopowych tego pierwiastka w zestawie kontrolnym.</p>')+'<hr><h3>Relacje ('+rel.length+')</h3>'+(rel.map(x=>'<div class="psa-record">'+safe(x.relationType)+' · '+safe(x.sourceId)+' → '+safe(x.targetId)+'<br><small>'+safe(x.evidenceLevel)+' · '+safe(x.descriptionPl)+'</small></div>').join("")||'<p class="muted">Brak zapisanych relacji.</p>');
+ }
+ function renderIsotopes(){
+  byId("psaIsotopeList").innerHTML=isotopes.map(x=>'<div class="psa-record"><b>'+safe(x.nuclideId)+'</b> · Z='+x.atomicNumber+' · N='+x.neutronNumber+' · '+safe(x.stability)+(x.halfLifeSeconds?' · T½='+x.halfLifeSeconds+' s':'')+(x.doublyMagic?' · PODWÓJNIE MAGICZNY':(x.magicProtonNumber?' · Z MAGICZNE':'')+(x.magicNeutronNumber?' · N MAGICZNE':''))+'</div>').join("")||'<p class="muted">Brak rekordów.</p>';
+ }
+ function renderMaterials(){
+  byId("psaMaterialList").innerHTML=materials.map(x=>'<div class="psa-record"><b>'+safe(x.formula)+' — '+safe(x.displayNamePl)+'</b><br><small>'+safe(x.materialClass)+' · struktura: '+safe(x.structureType)+' · zagrożenie: '+safe(x.hazard)+'</small><p>'+safe(x.notesPl)+'</p></div>').join("")||'<p class="muted">Brak materiałów.</p>';
+  byId("psaRelationList").innerHTML=relations.map(x=>'<div class="psa-record"><b>'+safe(x.relationType)+'</b> · '+safe(x.sourceId)+' → '+safe(x.targetId)+'<br><small>'+safe(x.evidenceLevel)+' · '+safe(x.descriptionPl)+'</small></div>').join("");
+ }
+ document.addEventListener("syntax-psa-elements",e=>{elements=e.detail||[];stat();renderTable();byId("psaStatus").textContent="Baza Room gotowa · "+elements.length+" pierwiastków wczytanych.";});
+ document.addEventListener("syntax-psa-isotopes",e=>{isotopes=e.detail||[];stat();renderIsotopes();});
+ document.addEventListener("syntax-psa-materials",e=>{materials=e.detail||[];stat();renderMaterials();});
+ document.addEventListener("syntax-psa-relations",e=>{relations=e.detail||[];stat();renderMaterials();if(selectedSymbol)renderDetail(selectedSymbol);});
+ byId("psaSearch").addEventListener("input",renderTable);
+ byId("psaBlockFilter").addEventListener("change",renderTable);
+ document.addEventListener("click",e=>{const b=e.target.closest("[data-psa-symbol]");if(b)renderDetail(b.dataset.psaSymbol);});
+ document.addEventListener("click",e=>{const b=e.target.closest('#moduleNav button[data-tab="psa"]');if(b){if(window.SyntaxPSA){byId("psaStatus").textContent="Pobieranie danych z Room…";window.SyntaxPSA.loadSnapshot();}else{byId("psaStatus").textContent="Brak natywnego mostu danych. Otwórz moduł w aplikacji Android.";}}});
+})();
+</script>
+
 </body>
 </html>
