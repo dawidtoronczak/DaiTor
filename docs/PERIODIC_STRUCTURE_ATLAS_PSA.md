@@ -1,12 +1,12 @@
 # SYNTAX · Periodic Structure Atlas (PSA)
 
 ## Status
-PSA foundation, schema v2. The database seed contains all 118 currently recognized elements; isotope coverage and the UI are still incomplete.
+PSA foundation, schema v2. The database seed contains all 118 currently recognized elements, a nine-nuclide validation set and the initial GAA material graph. A read-only native-to-WebView bridge and a first periodic-table explorer view are included.
 
 ## Architecture
 - Android persistence: Room / SQLite, database file `syntax_psa.db`.
 - Package: `org.daitor.syntax.psa`.
-- `data`: Room entities, DAO, database singleton, curated GAA seed.
+- `data`: Room entities, DAO, database singleton, 118-element seed, isotope validation seed, curated GAA seed and read-only JavaScript bridge.
 - `domain`: pure nuclear-transition balance rules.
 - Evidence grades: `measured`, `established`, `predicted`, `analogy`, `hypothesis`.
 
@@ -15,6 +15,7 @@ PSA foundation, schema v2. The database seed contains all 118 currently recogniz
 - `isotopes`: Z, A, N, stability and optional half-life.
 - `materials`: formula, material class, structural descriptor and hazard note.
 - `relations`: directed graph edges with relation type and evidence grade.
+- `PsaJavascriptBridge`: read-only snapshot events for elements, isotopes, materials and relations; the local WebView does not write to Room.
 
 Relations are typed; a doping edge is not a nuclear transmutation, and a structural description is not a chemical reaction.
 
@@ -24,6 +25,11 @@ Relations are typed; a doping edge is not a nuclear transmutation, and a structu
 - Group and period fields follow the source's conventional 18-column arrangement. Lanthanoids and actinoids use group 3 as a practical indexing convention; group-3 placement remains a known representational issue in periodic-table design.
 - Base dataset: [Bowserinator/Periodic-Table-JSON](https://github.com/Bowserinator/Periodic-Table-JSON). The recognized element set and conventional group numbering are cross-checked against [IUPAC's periodic table](https://iupac.org/what-we-do/periodic-table/).
 - Unit tests check count, unique Z/symbols, complete range 1–118, Ge/As coordinates and predicted Fl configuration.
+
+## Isotope validation set
+- He-4, O-16, Ca-40, Ca-48, Ni-48, Ni-78, Sn-100, Sn-132 and Pb-208.
+- The seed records Z, A, N and stable/radioactive status; half-lives remain null until sourced from an evaluated nuclear dataset.
+- `NuclearShellNumbers` classifies the conventional magic numbers and doubly-magic examples. This is a shell-closure label, not a stability predictor.
 
 ## Initial GAA dataset
 - Ge: Z=32, group 14, period 4.
@@ -53,8 +59,8 @@ gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
 2. Add isotope catalog and evaluated decay branches with provenance.
 3. Add source citations, data-version metadata and import validation.
 4. Add material phase records and typed graph queries.
-5. Expose PSA views in the WebView/native UI.
-6. Add migration tests and run CI on supported Android toolchains.
+5. Extend the PSA view with layer filters, material graph navigation and source detail panels.
+6. Add Room migration tests and obtain a green CI run on supported Android toolchains.
 
 ## Safety
 Arsenic compounds are highly toxic. PSA stores hazard metadata for research and identification only; it does not provide preparation, handling or experimental instructions.
