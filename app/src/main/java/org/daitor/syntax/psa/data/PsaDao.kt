@@ -29,6 +29,15 @@ interface PsaDao {
     @Query("SELECT * FROM isotopes ORDER BY atomicNumber, massNumber")
     suspend fun getIsotopes(): List<IsotopeEntity>
 
+    @Query("SELECT COUNT(*) FROM isotopes")
+    suspend fun getIsotopeCount(): Int
+
+    @Query("SELECT COUNT(*) FROM materials")
+    suspend fun getMaterialCount(): Int
+
+    @Query("SELECT COUNT(*) FROM relations")
+    suspend fun getRelationCount(): Int
+
     @Query("SELECT * FROM isotopes WHERE elementSymbol = :symbol ORDER BY massNumber")
     suspend fun getIsotopesForElement(symbol: String): List<IsotopeEntity>
 
