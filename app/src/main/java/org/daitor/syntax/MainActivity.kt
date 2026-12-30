@@ -14,6 +14,8 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.daitor.syntax.psa.data.PsaDatabase
+import org.daitor.syntax.psa.data.PsaDao
+import org.daitor.syntax.psa.data.PsaJavascriptBridge
 
 class MainActivity : Activity() {
     private val psaScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -45,19 +47,30 @@ class MainActivity : Activity() {
         }
 
         setContentView(syntaxView)
-        initializePsa()
-        if (savedInstanceState == null) {
-            syntaxView.loadUrl("https://appassets.androidplatform.net/assets/syntax/index.html")
-        } else {
-            syntaxView.restoreState(savedInstanceState)
-        }
+        val psaDao = PsaDatabase.getInstance(applicationContext).psaDao()
+        syntaxView.addJavascriptInterface(
+            PsaJavascriptBridge(syntaxView, psaScope, psaDao),
+            "SyntaxPSA"
+        )
+        initializePsa(savedInstanceState, psaDao)
     }
 
-    private fun initializePsa() {
+    private fun initializePsa(savedInstanceState: Bundle?, dao: PsaDao) {
         psaScope.launch {
             withContext(Dispatchers.IO) {
-                val dao = PsaDatabase.getInstance(applicationContext).psaDao()
-                if (dao.getElementCount() < 118) dao.seedInitialData()
+                if (
+                    dao.getElementCount() < 118 ||
+                    dao.getIsotopeCount() < 9 ||
+                    dao.getMaterialCount() < 2 ||
+                    dao.getRelationCount() < 4
+                ) {
+                    dao.seedInitialData()
+                }
+            }
+            if (savedInstanceState == null) {
+                syntaxView.loadUrl("https://appassets.androidplatform.net/assets/syntax/index.html")
+            } else {
+                syntaxView.restoreState(savedInstanceState)
             }
         }
     }
