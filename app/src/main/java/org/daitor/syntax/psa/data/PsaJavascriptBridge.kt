@@ -8,6 +8,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
+import org.daitor.syntax.psa.domain.NuclearShellNumbers
 
 /**
  * Narrow, read-only bridge from the local WebView UI to the PSA Room database.
@@ -64,6 +65,11 @@ class PsaJavascriptBridge(
                     put("stability", item.stability)
                     put("halfLifeSeconds", item.halfLifeSeconds ?: JSONObject.NULL)
                     put("evidenceLevel", item.evidenceLevel)
+                    put("magicProtonNumber", NuclearShellNumbers.isMagicProtonNumber(item.atomicNumber))
+                    put("magicNeutronNumber", NuclearShellNumbers.isMagicNeutronNumber(item.neutronNumber))
+                    put("doublyMagic", NuclearShellNumbers.isDoublyMagic(
+                        org.daitor.syntax.psa.domain.Nuclide(item.atomicNumber, item.massNumber)
+                    ))
                 })
             }
             dispatch("syntax-psa-isotopes", payload)
