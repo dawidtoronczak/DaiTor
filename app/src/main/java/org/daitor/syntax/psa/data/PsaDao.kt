@@ -14,6 +14,18 @@ interface PsaDao {
     @Query("SELECT * FROM elements WHERE symbol = :symbol LIMIT 1")
     suspend fun getElement(symbol: String): ElementEntity?
 
+    @Query("SELECT COUNT(*) FROM elements")
+    suspend fun getElementCount(): Int
+
+    @Query("SELECT * FROM elements WHERE groupNumber = :groupNumber ORDER BY atomicNumber")
+    suspend fun getElementsByGroup(groupNumber: Int): List<ElementEntity>
+
+    @Query("SELECT * FROM elements WHERE block = :block ORDER BY atomicNumber")
+    suspend fun getElementsByBlock(block: String): List<ElementEntity>
+
+    @Query("SELECT * FROM elements WHERE symbol LIKE '%' || :query || '%' OR namePl LIKE '%' || :query || '%' ORDER BY atomicNumber")
+    suspend fun searchElements(query: String): List<ElementEntity>
+
     @Query("SELECT * FROM materials ORDER BY formula")
     suspend fun getMaterials(): List<MaterialEntity>
 
@@ -33,8 +45,8 @@ interface PsaDao {
     suspend fun insertRelations(items: List<RelationEntity>)
 
     @Transaction
-    suspend fun seedGaa() {
-        insertElements(GaaSeed.elements)
+    suspend fun seedInitialData() {
+        insertElements(PeriodicTableSeed.elements)
         insertMaterials(GaaSeed.materials)
         insertRelations(GaaSeed.relations)
     }
