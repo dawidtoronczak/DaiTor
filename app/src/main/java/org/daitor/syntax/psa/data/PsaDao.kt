@@ -26,6 +26,12 @@ interface PsaDao {
     @Query("SELECT * FROM elements WHERE symbol LIKE '%' || :query || '%' OR namePl LIKE '%' || :query || '%' ORDER BY atomicNumber")
     suspend fun searchElements(query: String): List<ElementEntity>
 
+    @Query("SELECT * FROM isotopes ORDER BY atomicNumber, massNumber")
+    suspend fun getIsotopes(): List<IsotopeEntity>
+
+    @Query("SELECT * FROM isotopes WHERE elementSymbol = :symbol ORDER BY massNumber")
+    suspend fun getIsotopesForElement(symbol: String): List<IsotopeEntity>
+
     @Query("SELECT * FROM materials ORDER BY formula")
     suspend fun getMaterials(): List<MaterialEntity>
 
@@ -39,6 +45,9 @@ interface PsaDao {
     suspend fun insertElements(items: List<ElementEntity>)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertIsotopes(items: List<IsotopeEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertMaterials(items: List<MaterialEntity>)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -47,6 +56,7 @@ interface PsaDao {
     @Transaction
     suspend fun seedInitialData() {
         insertElements(PeriodicTableSeed.elements)
+        insertIsotopes(IsotopeSeed.isotopes)
         insertMaterials(GaaSeed.materials)
         insertRelations(GaaSeed.relations)
     }
