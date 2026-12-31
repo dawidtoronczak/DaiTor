@@ -1,0 +1,552 @@
+{
+  "schema_version": "0.2.0",
+  "dataset_id": "DAO-HERMETIC-CELESTIAL-ATLAS-002",
+  "status": "research_seed_with_provenance",
+  "language": "pl",
+  "epistemic_policy": {
+    "historical_text_is_not_physical_cosmology": true,
+    "analogy_is_not_genealogy": true,
+    "school_self_description_is_not_independent_verification": true,
+    "regional_traditions_must_keep_community_and_language_context": true,
+    "astronomical_constellations_are_sky_regions_or_historical_figures_not_physical_clusters": true
+  },
+  "hermetic_cosmology": {
+    "corpus_context": {
+      "title": "Corpus Hermeticum",
+      "composition_window": "około I–III w. n.e. (datowanie poszczególnych traktatów jest zróżnicowane)",
+      "setting": "greckojęzyczne środowisko Egiptu rzymskiego; szczególnie ważne są kręgi aleksandryjskie, lecz nie należy sprowadzać każdego tekstu do jednego miejsca",
+      "authorship": "teksty pseudepigraficzne przypisywane Hermesowi Trismegistosowi; nie są dziełem jednego historycznego autora",
+      "genres": [
+        "dialog objawieniowy",
+        "kosmogonia",
+        "antropogonia",
+        "etyka i soteriologia",
+        "instrukcja kontemplacyjna"
+      ],
+      "source_ids": [
+        "SRC-CH-I",
+        "SRC-CH-XIII",
+        "SRC-NHC-VI6",
+        "SRC-HERMETIC-HISTORY"
+      ]
+    },
+    "concepts": [
+      {
+        "id": "HEIMARMENE",
+        "greek": "εἱμαρμένη",
+        "transliteration": "heimarmenē",
+        "polish": "los, konieczność losowa, porządek przeznaczenia",
+        "domain": "kosmologia i antropologia hermetyczna",
+        "definition": "W tekstach hermetycznych oznacza porządek konieczności i następstw, często powiązany z ruchem kosmicznym oraz działaniem siedmiu planetarnych Władców. Nie jest po prostu synonimem nowoczesnego determinizmu fizycznego.",
+        "functions": [
+          "opisuje uwarunkowanie życia cielesnego i psychicznego przez kosmos",
+          "łączy porządek astralny z doświadczeniem człowieka",
+          "tworzy problem wolności, poznania i etycznego samokształtowania"
+        ],
+        "distinctions": [
+          "heimarmenē nie jest tym samym co anankē we wszystkich kontekstach",
+          "nie wszystkie traktaty hermetyczne przedstawiają los identycznie",
+          "nie należy utożsamiać jej z prawami fizyki ani z astrologicznym horoskopem w jego nowoczesnej postaci"
+        ],
+        "related_ids": [
+          "SEVEN_GOVERNORS",
+          "SOUL_ASCENT",
+          "ANTHROPOS",
+          "OGDOAD"
+        ],
+        "epistemic_status": "HISTORICAL_DESCRIPTION"
+      },
+      {
+        "id": "SEVEN_GOVERNORS",
+        "greek": "ἑπτὰ διοικηταί (terminologia zależna od tekstu)",
+        "polish": "siedmiu Władców / zarządców",
+        "definition": "W Poimandresie siedem sfer lub ich Władców wiąże się z kosmicznym porządkiem i losem. Są powiązani z tradycyjnymi siedmioma ciałami niebieskimi widocznymi gołym okiem: Księżycem, Merkurym, Wenus, Słońcem, Marsem, Jowiszem i Saturnem.",
+        "caveat": "To kosmologia historyczna i symboliczna. Nie jest to współczesna klasyfikacja planet ani dowód, że planety fizycznie sterują ludzkim charakterem.",
+        "epistemic_status": "HISTORICAL_DESCRIPTION"
+      },
+      {
+        "id": "OGDOAD",
+        "greek": "Ὀγδοάς",
+        "polish": "Ósemka / Ósma sfera",
+        "definition": "W hermetycznych tekstach kosmologicznych Ogdoad oznacza poziom ósmy, przekraczający siedem niższych sfer planetarnych. W Poimandresie dusza po przejściu przez siedem stref dociera do Natury Ósmej i dołącza do bytów/ Mocy, które wysławiają Ojca.",
+        "caveat": "Ogdoad nie ma jednego identycznego znaczenia we wszystkich nurtach późnej starożytności. W tekstach gnostyckich może oznaczać inną strukturę kosmiczną; kontekst źródła musi być zachowany.",
+        "related_ids": [
+          "HEIMARMENE",
+          "SOUL_ASCENT",
+          "ENNEAD",
+          "DISCOURSE_EIGHTH_NINTH"
+        ],
+        "epistemic_status": "HISTORICAL_DESCRIPTION"
+      },
+      {
+        "id": "ENNEAD",
+        "greek": "Ἐννεάς",
+        "polish": "Dziewiątka / Dziewiąta sfera",
+        "definition": "W hermetycznym Dyskursie o Ósmym i Dziewiątym poziom dziewiąty jest przedstawiony jako wyższy wymiar kontemplacji i zjednoczenia z Boskim Umysłem. Ósmy i dziewiąty poziom są celem inicjacyjnego doświadczenia opisanego w traktacie.",
+        "caveat": "Nie wolno automatycznie dopisywać Enneady do każdego schematu Poimandresa: Poimandres I i Dyskurs o Ósmym i Dziewiątym to odrębne traktaty.",
+        "epistemic_status": "HISTORICAL_DESCRIPTION"
+      },
+      {
+        "id": "ANTHROPOS",
+        "greek": "Ἄνθρωπος",
+        "polish": "Człowiek archetypowy / Niebiański Człowiek",
+        "definition": "W Poimandresie Anthropos jest pierwotnym, archetypowym człowiekiem o boskim pochodzeniu i naturze. Widzi swoje odbicie w Naturze, zakochuje się w nim i wchodzi w relację z porządkiem materialnym. Opowieść wyjaśnia podwójną kondycję człowieka: boski lub noetyczny wymiar oraz śmiertelne, cielesne uwikłanie.",
+        "caveat": "To mit antropogoniczny konkretnego traktatu. Nie jest to historyczna antropologia ani opis biologicznego pochodzenia Homo sapiens.",
+        "related_ids": [
+          "POIMANDRES",
+          "HEIMARMENE",
+          "SOUL_ASCENT"
+        ],
+        "epistemic_status": "HISTORICAL_DESCRIPTION"
+      },
+      {
+        "id": "SOUL_ASCENT",
+        "greek": "ἄνοδος / ἀνάβασις (terminy ogólne dla wstępowania)",
+        "polish": "wędrówka / wstępowanie duszy",
+        "definition": "W Poimandresie I 24–26 po śmierci człowiek przechodzi przez siedem stref i oddaje każdej z nich właściwą jej energię lub wpływ: wzrost i zanik, złe knowania, pożądania, arogancję, zuchwałość, bogactwo zdobywane niegodziwie i fałsz. Po oczyszczeniu od tych sił dociera do Natury Ósmej, a następnie do Ojca.",
+        "caveat": "Szczegóły listy różnią się w przekładach. To soteriologiczny obraz oczyszczenia i przemiany, a nie zweryfikowany opis fizycznej podróży po śmierci.",
+        "stages": [
+          "śmierć i rozpad ciała",
+          "oddzielenie funkcji zmysłowych i namiętności",
+          "przejście przez siedem sfer",
+          "oddanie wpływów/energii każdej sferze",
+          "wejście w Ogdoad",
+          "kontemplacja i jedność z Ojcem"
+        ],
+        "epistemic_status": "HISTORICAL_DESCRIPTION"
+      },
+      {
+        "id": "DISCOURSE_EIGHTH_NINTH",
+        "greek": "Λόγος περὶ τῆς Ὀγδοάδος καὶ Ἐννεάδος (tytuł konwencjonalny)",
+        "polish": "Dyskurs o Ósmym i Dziewiątym",
+        "definition": "Traktat VI,6 z biblioteki z Nag Hammadi. Zachowany po koptyjsku jako przekład z greki. Dialog mistrza z uczniem przedstawia inicjacyjne doświadczenie przejścia do ósmego i dziewiątego poziomu oraz kontemplację Boskiego Nous.",
+        "caveat": "Nie jest to identyczny tekst z Poimandresem. Należy zachować osobne rekordy, choć oba należą do hermetycznego środowiska tekstowego.",
+        "epistemic_status": "HISTORICAL_DESCRIPTION"
+      },
+      {
+        "id": "HERMETIC_SYNCRETISM",
+        "polish": "Synkretyzm hermetyczny",
+        "definition": "Historyczne środowisko tekstów hermetycznych powstało w greckojęzycznym Egipcie epoki hellenistycznej i rzymskiej. Łączy egipskie autorytety pisma, świątynnej mądrości i boskiego skryby z greckim językiem filozofii, kosmologii, logiki i dialogu. W poszczególnych traktatach występują różne proporcje i źródła ideowe.",
+        "components": [
+          {
+            "tradition": "egipska",
+            "features": [
+              "Thot/Dżehuti jako bóg pisma i rachuby",
+              "autorytet kapłańskiej wiedzy",
+              "motywy kosmicznego ładu i boskiego objawienia"
+            ],
+            "status": "historical_context"
+          },
+          {
+            "tradition": "grecka",
+            "features": [
+              "Platońskie i średnioplatońskie słownictwo duszy, Nous i Demiurga",
+              "stoickie motywy kosmicznego porządku, pneuma i losu",
+              "dialog filozoficzny i terminologia logiczna"
+            ],
+            "status": "documented_intellectual_context"
+          },
+          {
+            "tradition": "żydowska i biblijna",
+            "features": [
+              "możliwe kontakty i wspólne środowisko późnoantycznego Egiptu",
+              "porównywalne tematy stworzenia i objawienia"
+            ],
+            "status": "comparative_context_not_automatic_direct_borrowing"
+          },
+          {
+            "tradition": "irańska i inne",
+            "features": [
+              "porównania dualizmu, losu i eschatologii"
+            ],
+            "status": "hypothesis_or_comparison_unless_source_specific"
+          }
+        ],
+        "caveat": "Synkretyzm nie oznacza bezładnego zmieszania ani jednej uniwersalnej doktryny. Wpływ bezpośredni wymaga świadectwa tekstowego, chronologii i kanału transmisji.",
+        "epistemic_status": "HISTORICAL_DESCRIPTION"
+      }
+    ],
+    "soul_ascent_comparison": {
+      "hermetic_poimandres": [
+        "siedem sfer",
+        "oddawanie energii/afektów",
+        "Ogdoad",
+        "zjednoczenie z Ojcem"
+      ],
+      "hermetic_discourse_vi6": [
+        "inicjacja prowadzona przez nauczyciela",
+        "Ogdoad i Ennead",
+        "aktywacja Nous i hymn"
+      ],
+      "platonist_comparanda": [
+        "wstępowanie duszy i oczyszczanie",
+        "hierarchie kosmiczne"
+      ],
+      "gnostic_comparanda": [
+        "przekraczanie archontycznych sfer w wybranych systemach"
+      ],
+      "caution": "Nie wszystkie teksty gnostyckie i hermetyczne podzielają tę samą mapę, teologię ani ocenę kosmosu."
+    }
+  },
+  "ptolemy": {
+    "author": "Klaudiusz Ptolemeusz",
+    "work": "Mathematike Syntaxis / Almagest",
+    "context": "Aleksandria, II wiek n.e.; katalog gwiazd w księgach VII–VIII",
+    "epoch": "około 137 n.e.",
+    "catalogue_entries": 1028,
+    "distinct_stars_approx": 1022,
+    "note": "Liczby różnią się w opracowaniach z powodu duplikatów, niepewnych identyfikacji i wariantów rękopiśmiennych.",
+    "method": [
+      "gwiazdy opisane względem figur konstelacji",
+      "długość i szerokość ekliptyczna",
+      "oszacowanie jasności w skali od 1 do 6",
+      "katalog uporządkowany w 48 figurach"
+    ],
+    "groups": [
+      {
+        "id": "NORTHERN_21",
+        "label": "Konstelacje północne",
+        "count": 21,
+        "names": [
+          [
+            "Andromeda",
+            "Andromeda"
+          ],
+          [
+            "Aquarius",
+            "Wodnik"
+          ],
+          [
+            "Aquila",
+            "Orzeł"
+          ],
+          [
+            "Argo Navis",
+            "Okręt Argo"
+          ],
+          [
+            "Aries",
+            "Baran"
+          ],
+          [
+            "Auriga",
+            "Woźnica"
+          ],
+          [
+            "Boötes",
+            "Wolarz"
+          ],
+          [
+            "Cancer",
+            "Rak"
+          ],
+          [
+            "Canis Major",
+            "Wielki Pies"
+          ],
+          [
+            "Canis Minor",
+            "Mały Pies"
+          ],
+          [
+            "Cassiopeia",
+            "Kasjopeja"
+          ],
+          [
+            "Cepheus",
+            "Cefeusz"
+          ],
+          [
+            "Corona Borealis",
+            "Korona Północna"
+          ],
+          [
+            "Cygnus",
+            "Łabędź"
+          ],
+          [
+            "Delphinus",
+            "Delfin"
+          ],
+          [
+            "Draco",
+            "Smok"
+          ],
+          [
+            "Equuleus",
+            "Źrebię"
+          ],
+          [
+            "Gemini",
+            "Bliźnięta"
+          ],
+          [
+            "Hercules",
+            "Herkules"
+          ],
+          [
+            "Lyra",
+            "Lutnia"
+          ],
+          [
+            "Pegasus",
+            "Pegaz"
+          ]
+        ]
+      },
+      {
+        "id": "ZODIACAL_12",
+        "label": "Konstelacje zodiakalne",
+        "count": 12,
+        "names": [
+          [
+            "Pisces",
+            "Ryby"
+          ],
+          [
+            "Taurus",
+            "Byk"
+          ],
+          [
+            "Aries",
+            "Baran"
+          ],
+          [
+            "Cancer",
+            "Rak"
+          ],
+          [
+            "Leo",
+            "Lew"
+          ],
+          [
+            "Virgo",
+            "Panna"
+          ],
+          [
+            "Libra",
+            "Waga"
+          ],
+          [
+            "Scorpius",
+            "Skorpion"
+          ],
+          [
+            "Sagittarius",
+            "Strzelec"
+          ],
+          [
+            "Capricornus",
+            "Koziorożec"
+          ],
+          [
+            "Aquarius",
+            "Wodnik"
+          ],
+          [
+            "Gemini",
+            "Bliźnięta"
+          ]
+        ],
+        "note": "Kolejność katalogu Ptolemeusza i kolejność wzdłuż ekliptyki to dwie różne rzeczy. Współczesny zestaw 12 nazw nie oznacza równych obszarów nieba."
+      },
+      {
+        "id": "SOUTHERN_15",
+        "label": "Konstelacje południowe",
+        "count": 15,
+        "names": [
+          [
+            "Ara",
+            "Ołtarz"
+          ],
+          [
+            "Centaurus",
+            "Centaur"
+          ],
+          [
+            "Corona Australis",
+            "Korona Południowa"
+          ],
+          [
+            "Corvus",
+            "Kruk"
+          ],
+          [
+            "Crater",
+            "Puchar"
+          ],
+          [
+            "Eridanus",
+            "Erydan"
+          ],
+          [
+            "Hydra",
+            "Hydra"
+          ],
+          [
+            "Lepus",
+            "Zając"
+          ],
+          [
+            "Lupus",
+            "Wilk"
+          ],
+          [
+            "Ophiuchus",
+            "Wężownik"
+          ],
+          [
+            "Orion",
+            "Orion"
+          ],
+          [
+            "Piscis Austrinus",
+            "Ryba Południowa"
+          ],
+          [
+            "Sagitta",
+            "Strzała"
+          ],
+          [
+            "Serpens",
+            "Wąż"
+          ],
+          [
+            "Triangulum",
+            "Trójkąt"
+          ]
+        ]
+      }
+    ],
+    "caveats": [
+      "Ptolemeuszowe figury nie były współczesnymi obszarami z granicami IAU.",
+      "Argo Navis była jedną konstelacją; współcześnie jej obszar jest podzielony na Carina, Puppis i Vela.",
+      "Ptolemeusz nie wymienia współczesnej konstelacji Wężownika jako trzynastego znaku zodiaku; w jego katalogu Ophiuchus jest jedną z konstelacji południowych względem katalogowego podziału, choć leży przy ekliptyce.",
+      "Ptolemeuszowa lista i katalog gwiazd nie są pełną mapą całego nieba południowego, którego wiele obszarów było niewidocznych z Aleksandrii."
+    ],
+    "source_ids": [
+      "SRC-PTOLEMY-UMICH",
+      "SRC-PTOLEMY-CATALOG-STUDY",
+      "SRC-ALMAGEST-TRANSLATION"
+    ]
+  },
+  "hevelius": {
+    "person": "Johannes Hevelius (Jan Heweliusz, 1611–1687)",
+    "city": "Gdańsk",
+    "atlas": "Firmamentum Sobiescianum sive Uranographia",
+    "companion_work": "Prodromus Astronomiae",
+    "publication": "pośmiertnie w 1690 r.; płyty i część materiału przygotowane wcześniej, atlas datowany także na 1687",
+    "observatory": "prywatne obserwatorium przy domu i browarze w Gdańsku; rozbudowane instrumentarium, obserwacje głównie bez lunetowych celowników",
+    "historical_context": [
+      "Hevelius był gdańskim astronomem, browarnikiem i urzędnikiem miejskim, finansującym znaczną część pracy z własnych środków.",
+      "W 1664 r. został członkiem Royal Society.",
+      "W latach 1670. trwał spór o dokładność pomiarów pozycji gwiazd bez teleskopowych przyrządów celowniczych; Edmund Halley odwiedził Heveliusza w 1679 r. i porównał wyniki.",
+      "Pożar 26 września 1679 r. zniszczył dom, obserwatorium, instrumenty i część rękopisów; Hevelius odbudował obserwatorium.",
+      "Po śmierci Heveliusza jego żona Catherina Elisabetha Koopman-Hevelius (1647–1693), astronomka i współpracowniczka, przygotowała i doprowadziła do publikacji katalog i atlas w 1690 r."
+    ],
+    "atlas_features": {
+      "chart_count": "54 plansze dwustronicowe oraz 2 duże planisfery w opisach zbiorów; katalogi mogą inaczej liczyć arkusze i plansze",
+      "constellations_depicted": 73,
+      "perspective": "figury pokazane z zewnątrz sfery niebieskiej, jak na globusie; orientacja bywa odwrócona względem widoku obserwatora patrzącego w niebo",
+      "new_constellations_still_recognized": [
+        "Canes Venatici",
+        "Lacerta",
+        "Leo Minor",
+        "Lynx",
+        "Scutum",
+        "Sextans",
+        "Vulpecula"
+      ],
+      "historical_or_obsolete": [
+        "Cerberus",
+        "Mons Maenalus",
+        "Triangulum Minor"
+      ],
+      "dedication": "Scutum Sobiescianum — Tarcza Sobieskiego, na cześć Jana III Sobieskiego"
+    },
+    "sources": [
+      "SRC-HEVELIUS-UNESCO",
+      "SRC-HEVELIUS-HAO",
+      "SRC-HEVELIUS-OU",
+      "SRC-ELISABETHA-BIO"
+    ]
+  },
+  "source_catalog": [
+    {
+      "id": "SRC-CH-I",
+      "title": "Corpus Hermeticum I (Poimandres), §§ 1–26",
+      "url": "https://www.hermetyk.pl/sites/default/files/files/Corpus-Hermeticum-I-Poimandres.pdf",
+      "type": "primary_text_translation",
+      "supports": "Kosmogonia, Anthropos, siedmiu Władców, los i wstępowanie duszy."
+    },
+    {
+      "id": "SRC-CH-XIII",
+      "title": "Corpus Hermeticum XIII",
+      "type": "primary_text",
+      "supports": "Odrodzenie, nous, oczyszczenie i tradycja hermetycznej inicjacji."
+    },
+    {
+      "id": "SRC-NHC-VI6",
+      "title": "Nag Hammadi Codex VI,6 — Discourse on the Eighth and Ninth",
+      "url": "https://gnosis.org/naghamm/discorse.html",
+      "type": "primary_text_translation",
+      "supports": "Ogdoad, Ennead, dialog inicjacyjny i doświadczenie Nous."
+    },
+    {
+      "id": "SRC-HERMETIC-HISTORY",
+      "title": "Harvard CSWR — Corpus Hermeticum I",
+      "url": "https://cswr.hds.harvard.edu/news/2026/02/13/corpus-hermeticum-i",
+      "type": "academic_context",
+      "supports": "Datowanie, kontekst rzymskiego Egiptu, Anthropos i siedmiu Władców."
+    },
+    {
+      "id": "SRC-PTOLEMY-UMICH",
+      "title": "University of Michigan — Ptolemy’s Catalogue of Stars",
+      "url": "https://www.early-astronomy-um.org/ancient_ptolemy.php",
+      "type": "academic_collection",
+      "supports": "48 konstelacji, katalog i epoka 137 n.e."
+    },
+    {
+      "id": "SRC-PTOLEMY-CATALOG-STUDY",
+      "title": "Anatomical identifications of stars: Textual descriptions in Ptolemy's star catalogue",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0039368121001898",
+      "type": "academic_article",
+      "supports": "1028 wpisów, 48 figur i podział 21+12+15; charakter figur."
+    },
+    {
+      "id": "SRC-ALMAGEST-TRANSLATION",
+      "title": "Ptolemy’s Almagest, translated and annotated",
+      "url": "https://content.ttn.place/upload/files/2021/11/3lrcyDPAoXm6zTp59Wty_16_10243505080ce09b2f774a7d2dd015cc_file.pdf",
+      "type": "primary_text_translation",
+      "supports": "Katalog gwiazd i opisy pozycji w figurach."
+    },
+    {
+      "id": "SRC-HEVELIUS-UNESCO",
+      "title": "UNESCO Portal to the Heritage of Astronomy — Hevelius",
+      "url": "https://web.astronomicalheritage.net/show-entity?identity=101&idsubentity=1",
+      "type": "institutional_history",
+      "supports": "Obserwatoria, pożar 1679, publikacje, instrumenty i konstelacje Heveliusa."
+    },
+    {
+      "id": "SRC-HEVELIUS-HAO",
+      "title": "High Altitude Observatory — Johannes Hevelius (1611–1687)",
+      "url": "https://www2.hao.ucar.edu/education/scientists/johannes-hevelius-1611-1687",
+      "type": "institutional_biography",
+      "supports": "Biografia, spór o pomiary, Halley, pożar i pośmiertna publikacja."
+    },
+    {
+      "id": "SRC-HEVELIUS-OU",
+      "title": "University of Oklahoma — The Firmament of King Sobiesci",
+      "url": "https://galileo.ou.edu/exhibits/firmament-king-sobiesci-or-map-heavens.html",
+      "type": "collection_catalogue",
+      "supports": "Atlas, liczba plansz, 73 konstelacje i Tarcza Sobieskiego."
+    },
+    {
+      "id": "SRC-ELISABETHA-BIO",
+      "title": "Biographical Encyclopedia of Astronomers — Catherina Elisabetha Koopman Hevelius",
+      "url": "https://mathshistory.st-andrews.ac.uk/BEA/hevelius_koopman_bea.pdf",
+      "type": "academic_biography",
+      "supports": "Udział Elisabethy w obserwacjach, redukcji danych i publikacji."
+    }
+  ]
+}
