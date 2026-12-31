@@ -284,6 +284,50 @@
         "COMPARATIVE-SYMBOLIC"
       ],
       "note": "Seed badawczy Heimarmenē/Ogdoad/Ennead/Anthropos, wędrówki duszy, synkretyzmu hermetycznego, 48 konstelacji Ptolemeusza i atlasu Heweliusza; dane rozdzielone od astronomii współczesnej."
+    },
+    {
+      "id": "DAO-INTERACTIVE-ATLAS",
+      "name": "DAO Interactive Atlas Interface",
+      "state": "IMPLEMENTED",
+      "version": "0.1.0",
+      "entry_points": [
+        "app/src/main/assets/syntax/dao-interactive-atlas.js",
+        "app/src/main/assets/syntax/index.html"
+      ],
+      "depends_on": [
+        "KNOWLEDGE-ARCHITECTURE",
+        "HERMETIC-CELESTIAL-ATLAS"
+      ],
+      "note": "Lokalny interfejs wyszukiwania, eksploracji węzłów i relacji oraz podglądu korpusów. Bez zewnętrznego połączenia i bez zmiany trwałości danych."
+    },
+    {
+      "id": "DAO-WU-WEI-PROTOCOL",
+      "name": "DAO Wu Wei Evolution Protocol",
+      "state": "IMPLEMENTED",
+      "version": "0.1.0",
+      "entry_points": [
+        "app/src/main/assets/syntax/dao-interactive-atlas.js",
+        "docs/DAO_INTERACTIVE_ATLAS_0.1.md"
+      ],
+      "depends_on": [
+        "DAO-INTERACTIVE-ATLAS"
+      ],
+      "note": "Operacyjna zasada projektowa: obserwuj, podążaj za przepływem danych, równoważ, rozwijaj; metafora inspirowana Wu Wei, nie twierdzenie o historycznej doktrynie DAO."
+    },
+    {
+      "id": "DAO-ENERGY-MATERIALS",
+      "name": "DAO Energy & Materials Atlas",
+      "state": "IMPLEMENTED",
+      "version": "0.1.0",
+      "entry_points": [
+        "app/src/main/assets/syntax/dao-energy-materials.json",
+        "app/src/main/assets/syntax/dao-interactive-atlas.js"
+      ],
+      "depends_on": [
+        "CHEMISTRY-GEOCHEMISTRY",
+        "PERIODIC-STRUCTURE-ATLAS"
+      ],
+      "note": "Badawczy atlas technologii magazynowania energii, chemii ogniw, materiałów, BMS i recyklingu; poziomy dojrzałości są opisowe i wymagają wersjonowanych źródeł."
     }
   ],
   "knowledge_nodes": [
@@ -759,6 +803,66 @@
         "SRC-EGYPT-OGDOAD-UCL"
       ],
       "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "WU-WEI-PROTOCOL",
+      "title": "Wu Wei — protokół ewolucji DAO",
+      "domain": "PHILOSOPHY_SYSTEMS",
+      "epistemic_status": "INTERPRETATION",
+      "statement": "DAO używa Wu Wei jako metafory projektowej: obserwuj stan, rozpoznaj przepływ, zachowaj równowagę i rozwijaj system bez wymuszania nieuzasadnionych relacji.",
+      "caveat": "To współczesna adaptacja zasady do projektowania DAO, a nie twierdzenie, że historyczny taoizm opisywał architekturę oprogramowania.",
+      "source_refs": [
+        "project_conversation:wu-wei-dao-protocol"
+      ],
+      "source_review": "INTERPRETIVE_DESIGN_PRINCIPLE"
+    },
+    {
+      "id": "DAO-ENERGY-STORAGE",
+      "title": "Magazynowanie energii",
+      "domain": "ENERGY_TECHNOLOGY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Systemy magazynowania energii obejmują technologie elektrochemiczne, elektryczne, mechaniczne i chemiczne; dobór zależy od mocy, pojemności, czasu rozładowania, sprawności, kosztu, bezpieczeństwa i cyklu życia.",
+      "caveat": "Nie istnieje jedna technologia najlepsza dla wszystkich zastosowań; porównania wymagają wspólnych jednostek i warunków testowych.",
+      "source_refs": [
+        "dao-energy-materials:taxonomy"
+      ],
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "DAO-BATTERY-CHEMISTRY",
+      "title": "Chemia i architektura ogniw",
+      "domain": "CHEMISTRY_ELECTROCHEMISTRY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Ogniwo akumulatorowe obejmuje elektrodę ujemną, dodatnią, elektrolit, separator i kolektory prądowe; reakcje redoks i transport jonów determinują napięcie, pojemność, moc i trwałość.",
+      "caveat": "Szczegóły reakcji, składu i bezpieczeństwa są zależne od konkretnej chemii oraz konstrukcji ogniwa.",
+      "source_refs": [
+        "dao-energy-materials:cell-architecture"
+      ],
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "DAO-BATTERY-MANAGEMENT",
+      "title": "BMS — zarządzanie baterią",
+      "domain": "ENERGY_ENGINEERING",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Battery Management System monitoruje i nadzoruje parametry pakietu, m.in. napięcia, temperatury, prądy, stan naładowania i stan zdrowia; może sterować balansowaniem i zabezpieczeniami.",
+      "caveat": "Zakres funkcji zależy od konstrukcji BMS; estymacje SOC i SOH są obarczone niepewnością.",
+      "source_refs": [
+        "dao-energy-materials:bms"
+      ],
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "DAO-BATTERY-RECYCLING",
+      "title": "Recykling i obieg materiałów bateryjnych",
+      "domain": "MATERIALS_CIRCULARITY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Odzysk materiałów z baterii może wykorzystywać procesy pirometalurgiczne, hydrometalurgiczne, bezpośredni odzysk materiału katodowego oraz przygotowanie i sortowanie mechaniczne.",
+      "caveat": "Wydajność, wpływ środowiskowy i opłacalność zależą od chemii, skali, logistyki i jakości strumienia wejściowego.",
+      "source_refs": [
+        "dao-energy-materials:recycling"
+      ],
+      "source_review": "SOURCE_REVIEW_REQUIRED"
     }
   ],
   "relations": [
@@ -995,6 +1099,42 @@
       "epistemic_status": "HISTORICAL_DESCRIPTION",
       "claim": "Thot był głównym bóstwem Khemenu/Hermopolis, ośrodka związanego z egipską kosmogonią Ósemki; kontekst ten należy odróżniać od bezpośredniej treści traktatów hermetycznych.",
       "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-WUWEI-ATLAS",
+      "from_id": "WU-WEI-PROTOCOL",
+      "to_id": "DAO-INTERACTIVE-ATLAS",
+      "relation_type": "STR",
+      "epistemic_status": "INTERPRETATION",
+      "claim": "Wu Wei służy jako zasada projektowa interfejsu: eksploracja ma podążać za stanem danych i nie wymuszać połączeń.",
+      "source_review": "INTERPRETIVE_DESIGN_PRINCIPLE"
+    },
+    {
+      "id": "REL-ENERGY-CHEMISTRY",
+      "from_id": "DAO-ENERGY-STORAGE",
+      "to_id": "DAO-BATTERY-CHEMISTRY",
+      "relation_type": "PHY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "Chemia ogniwa jest jednym z podstawowych poziomów opisu elektrochemicznego magazynowania energii.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-ENERGY-BMS",
+      "from_id": "DAO-BATTERY-CHEMISTRY",
+      "to_id": "DAO-BATTERY-MANAGEMENT",
+      "relation_type": "STR",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "BMS nadzoruje pracę ogniw i pakietu, wykorzystując pomiary oraz modele stanu.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-ENERGY-RECYCLING",
+      "from_id": "DAO-BATTERY-CHEMISTRY",
+      "to_id": "DAO-BATTERY-RECYCLING",
+      "relation_type": "TRN",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "Skład chemiczny i konstrukcja baterii wpływają na możliwości jej demontażu i odzysku materiałów.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
     }
   ],
   "research_tracks": [
@@ -1129,6 +1269,34 @@
         "Jak modelować ciemne mgławice jako obiekty obserwacyjne?",
         "Jak zapisywać regionalne nazwy, warianty językowe i cykle ekologiczne bez uogólniania?",
         "Jak oddzielić porównanie metod mapowania od twierdzeń o wspólnym pochodzeniu?"
+      ]
+    },
+    {
+      "id": "TRACK-DAO-WU-WEI",
+      "name": "Wu Wei — ewolucja bez wymuszania",
+      "node_ids": [
+        "WU-WEI-PROTOCOL",
+        "DAO-RING-12"
+      ],
+      "questions": [
+        "Jak wykrywać nieuzasadnione relacje i nadmierne dopasowanie?",
+        "Jak zachować ślad zmian, nie blokując iteracyjnego rozwoju?"
+      ]
+    },
+    {
+      "id": "TRACK-ENERGY-MATERIALS",
+      "name": "Energia, ogniwa i materiały przyszłości",
+      "node_ids": [
+        "DAO-ENERGY-STORAGE",
+        "DAO-BATTERY-CHEMISTRY",
+        "DAO-BATTERY-MANAGEMENT",
+        "DAO-BATTERY-RECYCLING",
+        "REE-FAMILY"
+      ],
+      "questions": [
+        "Jak porównywać technologie przy wspólnych parametrach i warunkach testu?",
+        "Jak skład elektrod, elektrolitu i separatora wpływa na bezpieczeństwo i trwałość?",
+        "Jak zamknąć obieg materiałów i ograniczyć straty?"
       ]
     }
   ]
