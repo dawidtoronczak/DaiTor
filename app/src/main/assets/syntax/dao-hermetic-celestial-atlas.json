@@ -209,76 +209,28 @@
         "count": 21,
         "names": [
           [
-            "Andromeda",
-            "Andromeda"
+            "Ursa Minor",
+            "Mała Niedźwiedzica"
           ],
           [
-            "Aquarius",
-            "Wodnik"
-          ],
-          [
-            "Aquila",
-            "Orzeł"
-          ],
-          [
-            "Argo Navis",
-            "Okręt Argo"
-          ],
-          [
-            "Aries",
-            "Baran"
-          ],
-          [
-            "Auriga",
-            "Woźnica"
-          ],
-          [
-            "Boötes",
-            "Wolarz"
-          ],
-          [
-            "Cancer",
-            "Rak"
-          ],
-          [
-            "Canis Major",
-            "Wielki Pies"
-          ],
-          [
-            "Canis Minor",
-            "Mały Pies"
-          ],
-          [
-            "Cassiopeia",
-            "Kasjopeja"
-          ],
-          [
-            "Cepheus",
-            "Cefeusz"
-          ],
-          [
-            "Corona Borealis",
-            "Korona Północna"
-          ],
-          [
-            "Cygnus",
-            "Łabędź"
-          ],
-          [
-            "Delphinus",
-            "Delfin"
+            "Ursa Major",
+            "Wielka Niedźwiedzica"
           ],
           [
             "Draco",
             "Smok"
           ],
           [
-            "Equuleus",
-            "Źrebię"
+            "Cepheus",
+            "Cefeusz"
           ],
           [
-            "Gemini",
-            "Bliźnięta"
+            "Boötes",
+            "Wolarz"
+          ],
+          [
+            "Corona Borealis",
+            "Korona Północna"
           ],
           [
             "Hercules",
@@ -289,8 +241,56 @@
             "Lutnia"
           ],
           [
+            "Cygnus",
+            "Łabędź"
+          ],
+          [
+            "Cassiopeia",
+            "Kasjopeja"
+          ],
+          [
+            "Andromeda",
+            "Andromeda"
+          ],
+          [
+            "Perseus",
+            "Perseusz"
+          ],
+          [
+            "Auriga",
+            "Woźnica"
+          ],
+          [
+            "Ophiuchus",
+            "Wężownik"
+          ],
+          [
+            "Serpens",
+            "Wąż"
+          ],
+          [
+            "Sagitta",
+            "Strzała"
+          ],
+          [
+            "Aquila",
+            "Orzeł"
+          ],
+          [
+            "Delphinus",
+            "Delfin"
+          ],
+          [
+            "Equuleus",
+            "Źrebię"
+          ],
+          [
             "Pegasus",
             "Pegaz"
+          ],
+          [
+            "Triangulum",
+            "Trójkąt"
           ]
         ]
       },
@@ -300,16 +300,16 @@
         "count": 12,
         "names": [
           [
-            "Pisces",
-            "Ryby"
+            "Aries",
+            "Baran"
           ],
           [
             "Taurus",
             "Byk"
           ],
           [
-            "Aries",
-            "Baran"
+            "Gemini",
+            "Bliźnięta"
           ],
           [
             "Cancer",
@@ -344,11 +344,11 @@
             "Wodnik"
           ],
           [
-            "Gemini",
-            "Bliźnięta"
+            "Pisces",
+            "Ryby"
           ]
         ],
-        "note": "Kolejność katalogu Ptolemeusza i kolejność wzdłuż ekliptyki to dwie różne rzeczy. Współczesny zestaw 12 nazw nie oznacza równych obszarów nieba."
+        "note": "Lista uporządkowana wzdłuż ekliptyki; nie oznacza dwunastu równych obszarów nieba ani kolejności katalogowej we wszystkich rękopisach."
       },
       {
         "id": "SOUTHERN_15",
@@ -356,64 +356,64 @@
         "count": 15,
         "names": [
           [
-            "Ara",
-            "Ołtarz"
+            "Argo Navis",
+            "Okręt Argo"
           ],
           [
-            "Centaurus",
-            "Centaur"
-          ],
-          [
-            "Corona Australis",
-            "Korona Południowa"
-          ],
-          [
-            "Corvus",
-            "Kruk"
-          ],
-          [
-            "Crater",
-            "Puchar"
-          ],
-          [
-            "Eridanus",
-            "Erydan"
-          ],
-          [
-            "Hydra",
-            "Hydra"
-          ],
-          [
-            "Lepus",
-            "Zając"
-          ],
-          [
-            "Lupus",
-            "Wilk"
-          ],
-          [
-            "Ophiuchus",
-            "Wężownik"
+            "Cetus",
+            "Wieloryb"
           ],
           [
             "Orion",
             "Orion"
           ],
           [
+            "Eridanus",
+            "Erydan"
+          ],
+          [
+            "Lepus",
+            "Zając"
+          ],
+          [
+            "Canis Major",
+            "Wielki Pies"
+          ],
+          [
+            "Canis Minor",
+            "Mały Pies"
+          ],
+          [
+            "Hydra",
+            "Hydra"
+          ],
+          [
+            "Crater",
+            "Puchar"
+          ],
+          [
+            "Corvus",
+            "Kruk"
+          ],
+          [
+            "Centaurus",
+            "Centaur"
+          ],
+          [
+            "Lupus",
+            "Wilk"
+          ],
+          [
+            "Ara",
+            "Ołtarz"
+          ],
+          [
+            "Corona Australis",
+            "Korona Południowa"
+          ],
+          [
             "Piscis Austrinus",
             "Ryba Południowa"
-          ],
-          [
-            "Sagitta",
-            "Strzała"
-          ],
-          [
-            "Serpens",
-            "Wąż"
-          ],
-          [
-            "Triangulum",
-            "Trójkąt"
           ]
         ]
       }
