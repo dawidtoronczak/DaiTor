@@ -43,6 +43,8 @@ jobs:
         run: node scripts/test-dao-node-dynamics.mjs
       - name: Test integrated DAO knowledge registry
         run: node scripts/test-dao-knowledge-integration.mjs
+      - name: Test hermetic and celestial atlas seed
+        run: node scripts/test-dao-hermetic-celestial-atlas.mjs
       - name: Validate independent corpus registry
         run: node scripts/check-corpora.mjs
       - name: Validate mathematics and knowledge seed
