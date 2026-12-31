@@ -20,6 +20,9 @@ const daoEngine = fs.readFileSync("app/src/main/assets/syntax/dao-node-dynamics.
 new vm.Script(daoEngine, { filename: "dao-node-dynamics.js" });
 const repEngine = fs.readFileSync("app/src/main/assets/syntax/representation-engine.js", "utf8");
 const translationEngine = fs.readFileSync("app/src/main/assets/syntax/translation-engine.js", "utf8");
+const daoKnowledgeEngine = fs.readFileSync("app/src/main/assets/syntax/dao-knowledge-integration.js", "utf8");
 new vm.Script(repEngine, { filename: "representation-engine.js" });
 new vm.Script(translationEngine, { filename: "translation-engine.js" });
+new vm.Script(daoKnowledgeEngine, { filename: "dao-knowledge-integration.js" });
+if (!html.includes('<script src="dao-knowledge-integration.js"></script>')) throw new Error("Brak integracyjnego silnika wiedzy DAO w WebView.");
 console.log("SYNTAX WebView: składnia JavaScript poprawna; wymagane elementy NETU, Representation, Translation i DAO Dynamics obecne.");
