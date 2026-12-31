@@ -12,7 +12,7 @@ while ((scriptMatch = scriptPattern.exec(html)) !== null) {
   new vm.Script(scriptMatch[2], { filename: file + "#inline-script-" + inlineCount });
 }
 if (inlineCount === 0) throw new Error("Nie znaleziono kompletnego skryptu inline.");
-const requiredIds = ["dao-studio", "daoGeometrySvg", "daoGeometryList", "daoAstroInbox", "daoAstroSave", "daoAiPanel", "daoCopyContext", "netuNodesList", "netuEdgesList", "axisMatrixView", "addNode", "addEdge", "buildAxisMatrix", "corpusSearch", "corpusTypeFilter", "corpusList", "corpusDetail", "nodeCorpora", "repDisplay", "repScript", "repLanguage", "repTranslit", "repIPA", "addRepresentation", "repInspect", "inspectRepresentation", "representationList", "trSourceProfile", "trTargetProfile", "trMapping", "trInput", "runTranslation", "trResult", "daoPerturbIndex", "daoPerturbDegrees", "runDaoDynamics", "daoDynamicsSummary", "daoDynamicsSvg", "daoDynamicsDetails"];
+const requiredIds = ["dao-studio", "daoGeometrySvg", "daoGeometryList", "daoAstroInbox", "daoAstroSave", "daoAiPanel", "daoCopyContext", "daoMeshDensity", "daoMetricDual", "daoTopologyMeta", "daoOpenChatGPT", "netuNodesList", "netuEdgesList", "axisMatrixView", "addNode", "addEdge", "buildAxisMatrix", "corpusSearch", "corpusTypeFilter", "corpusList", "corpusDetail", "nodeCorpora", "repDisplay", "repScript", "repLanguage", "repTranslit", "repIPA", "addRepresentation", "repInspect", "inspectRepresentation", "representationList", "trSourceProfile", "trTargetProfile", "trMapping", "trInput", "runTranslation", "trResult", "daoPerturbIndex", "daoPerturbDegrees", "runDaoDynamics", "daoDynamicsSummary", "daoDynamicsSvg", "daoDynamicsDetails"];
 for (const id of requiredIds) {
   if (!html.includes('id="' + id + '"')) throw new Error("Brak elementu HTML: " + id);
 }
