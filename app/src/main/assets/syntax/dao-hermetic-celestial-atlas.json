@@ -28,7 +28,9 @@
         "SRC-CH-XIII",
         "SRC-NHC-VI6",
         "SRC-HERMETIC-HISTORY",
-        "SRC-CH-XIII"
+        "SRC-CH-XIII",
+        "SRC-HERMETIC-SYNCRETISM-BRILL",
+        "SRC-RENAISSANCE-HERMETISM-CAMBRIDGE"
       ]
     },
     "concepts": [
@@ -70,12 +72,13 @@
         "greek": "Ὀγδοάς",
         "polish": "Ósemka / Ósma sfera",
         "definition": "W hermetycznych tekstach kosmologicznych Ogdoad oznacza poziom ósmy, przekraczający siedem niższych sfer planetarnych. W Poimandresie dusza po przejściu przez siedem stref dociera do Natury Ósmej i dołącza do bytów/ Mocy, które wysławiają Ojca.",
-        "caveat": "Ogdoad nie ma jednego identycznego znaczenia we wszystkich nurtach późnej starożytności. W tekstach gnostyckich może oznaczać inną strukturę kosmiczną; kontekst źródła musi być zachowany.",
+        "caveat": "W hermetycznym Poimandresie Ogdoad oznacza poziom ósmy ponad siedmioma sferami; nie jest tożsamy z egipską Hermopolitańską Ósemką bóstw. Zbieżność nazwy wymaga analizy historycznej, nie dowodzi identyczności doktryn.",
         "related_ids": [
           "HEIMARMENE",
           "SOUL_ASCENT",
           "ENNEAD",
-          "DISCOURSE_EIGHTH_NINTH"
+          "DISCOURSE_EIGHTH_NINTH",
+          "HERMOPOLITAN_OGDOAD"
         ],
         "epistemic_status": "HISTORICAL_DESCRIPTION"
       },
@@ -165,6 +168,41 @@
         ],
         "caveat": "Synkretyzm nie oznacza bezładnego zmieszania ani jednej uniwersalnej doktryny. Wpływ bezpośredni wymaga świadectwa tekstowego, chronologii i kanału transmisji.",
         "epistemic_status": "HISTORICAL_DESCRIPTION"
+      },
+      {
+        "id": "HERMOPOLITAN_OGDOAD",
+        "greek": "Ὀγδοάς (późniejszy termin grecki dla egipskiej Achtheit)",
+        "polish": "Hermopolitańska Ósemka",
+        "definition": "Egipska kosmogonia Hermopolis opisuje osiem pierwotnych bóstw w czterech parach męskich i żeńskich, personifikujących stan przed stworzeniem: praocean, bezkres/czas, ciemność i ukrycie lub inny aspekt niebytu zależnie od wersji źródłowej.",
+        "pairs": [
+          {
+            "male": "Nun",
+            "female": "Naunet",
+            "domain": "praocean"
+          },
+          {
+            "male": "Heh",
+            "female": "Hauhet/Hehet",
+            "domain": "bezkres / nieskończoność"
+          },
+          {
+            "male": "Kek",
+            "female": "Kauket/Keket",
+            "domain": "ciemność"
+          },
+          {
+            "male": "Tenem",
+            "female": "Tenemet",
+            "domain": "błądzenie / brak kierunku; w późniejszych wariantach para mogła zostać zastąpiona przez Amun i Amaunet (ukrycie)"
+          }
+        ],
+        "cosmogony": "Pierwotne wody, wyniesienie prapagórka i pojawienie się jaja lub kwiatu lotosu; z tego procesu wyłania się bóstwo słoneczne, które inicjuje uporządkowany świat.",
+        "caveat": "Warianty czwórtej pary i szczegóły kosmogonii zmieniają się w czasie i między źródłami. To odrębna tradycja od hermetycznej Ósmej sfery.",
+        "epistemic_status": "HISTORICAL_DESCRIPTION",
+        "source_ids": [
+          "SRC-EGYPT-OGDOAD-MUNICH",
+          "SRC-EGYPT-OGDOAD-UCL"
+        ]
       }
     ],
     "soul_ascent_comparison": {
@@ -187,7 +225,59 @@
         "przekraczanie archontycznych sfer w wybranych systemach"
       ],
       "caution": "Nie wszystkie teksty gnostyckie i hermetyczne podzielają tę samą mapę, teologię ani ocenę kosmosu."
-    }
+    },
+    "syncretism_timeline": [
+      {
+        "period": "Egipt faraoński, przed epoką hellenistyczną",
+        "event": "Rozwój kultu Thota/Dżehutiego i lokalnej kosmogonii Hermopolis; Hermopolitańska Ósemka jest starszą, odrębną tradycją egipską.",
+        "status": "historical_context",
+        "source_ids": [
+          "SRC-EGYPT-OGDOAD-MUNICH",
+          "SRC-EGYPT-OGDOAD-UCL"
+        ]
+      },
+      {
+        "period": "Epoka hellenistyczna, od końca IV w. p.n.e.",
+        "event": "Greckie i egipskie bóstwa bywają utożsamiane; Hermes i Thot tworzą podstawę postaci Hermesa Trismegistosa w środowisku grecko-egipskim.",
+        "status": "historical_synthesis",
+        "source_ids": [
+          "SRC-HERMETIC-SYNCRETISM-BRILL"
+        ]
+      },
+      {
+        "period": "I–III w. n.e.",
+        "event": "Powstają greckojęzyczne traktaty hermetyczne w wielokulturowym Egipcie rzymskim; teksty łączą motywy egipskie z językiem filozofii greckiej.",
+        "status": "historical_description",
+        "source_ids": [
+          "SRC-HERMETIC-HISTORY",
+          "SRC-HERMETIC-SYNCRETISM-BRILL"
+        ]
+      },
+      {
+        "period": "XV w.",
+        "event": "Odnalezienie greckich traktatów Corpus Hermeticum i przekład Marsilia Ficina; Hermes Trismegistos zostaje odczytany jako pradawny mędrzec i świadek prisca theologia.",
+        "status": "historical_reception",
+        "source_ids": [
+          "SRC-RENAISSANCE-HERMETISM-CAMBRIDGE"
+        ]
+      },
+      {
+        "period": "1614",
+        "event": "Isaac Casaubon argumentuje na podstawie języka i odniesień historycznych, że Corpus Hermeticum powstało w późnej starożytności, a nie w czasach Mojżesza.",
+        "status": "historical_reception",
+        "source_ids": [
+          "SRC-RENAISSANCE-HERMETISM-CAMBRIDGE"
+        ]
+      },
+      {
+        "period": "XIX–XXI w.",
+        "event": "Nowoczesne szkoły i nurty ezoteryczne adaptują hermetyzm, kabałę, tarot, astrologię i rytuał na różne sposoby; nie stanowią jednej nieprzerwanej instytucji od starożytności.",
+        "status": "historical_description",
+        "source_ids": [
+          "SRC-RENAISSANCE-HERMETISM-CAMBRIDGE"
+        ]
+      }
+    ]
   },
   "ptolemy": {
     "author": "Klaudiusz Ptolemeusz",
@@ -569,6 +659,34 @@
       "url": "https://www.ngarrngga.org/case-study/case-study-1-the-celestial-emu",
       "type": "community_connected_education_resource",
       "supports": "Warianty nazw Gawarrgrgy/Gawarghoo, Dhinawan, sylwetka z Coalsack, Scorpius, Sagittarius, Ophiuchus i Aquila oraz cykl sezonowy."
+    },
+    {
+      "id": "SRC-EGYPT-OGDOAD-MUNICH",
+      "title": "The Ogdoad of Hermopolis — University of Munich",
+      "url": "https://www.hermopolis.gwi.uni-muenchen.de/the-ogdoad-of-hermopolis/",
+      "type": "egyptological_research_project",
+      "supports": "Osiem bóstw w parach, warianty czwartej pary i kosmogonia Hermopolis."
+    },
+    {
+      "id": "SRC-EGYPT-OGDOAD-UCL",
+      "title": "UCL Digital Egypt — Gods and goddesses in ancient Egypt: creation",
+      "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/religion/deitiescreation.html",
+      "type": "university_egyptology_resource",
+      "supports": "Wczesne i późniejsze warianty czterech par, kontekst Khemenu/Hermopolis."
+    },
+    {
+      "id": "SRC-HERMETIC-SYNCRETISM-BRILL",
+      "title": "Beginning with Hermes: Origins and cultural context of Hermeticism",
+      "url": "https://brill.com/display/book/9789004500433/BP000014.pdf",
+      "type": "academic_monograph_chapter",
+      "supports": "Synteza grecko-egipska, greckie filozoficzne składniki hermetyzmu, ostrożność wobec przypisywania źródeł."
+    },
+    {
+      "id": "SRC-RENAISSANCE-HERMETISM-CAMBRIDGE",
+      "title": "Cambridge Handbook — Renaissance Hermetism",
+      "url": "https://www.cambridge.org/core/books/abs/cambridge-handbook-of-western-mysticism-and-esotericism/renaissance-hermetism/1157C1288F0DE7091BDC8B7B4E7FEAF9",
+      "type": "academic_handbook",
+      "supports": "Rozróżnienie starożytnych Hermetica i późniejszego hermetyzmu neoaleksandryjskiego."
     }
   ],
   "indigenous_astronomy": {
