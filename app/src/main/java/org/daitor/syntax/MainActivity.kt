@@ -137,6 +137,13 @@ class MainActivity : Activity() {
     }
     private inner class DaoShareBridge {
         @JavascriptInterface
+        fun openChatGPT() {
+            runOnUiThread {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://chatgpt.com")))
+            }
+        }
+
+        @JavascriptInterface
         fun shareText(text: String) {
             if (text.isBlank() || text.length > MAX_SHARED_TEXT_CHARS) return
             runOnUiThread {
