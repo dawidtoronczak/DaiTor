@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10151f">
-<title>SYNTAX LIVE</title>
+<title>DAO · SYNTAX LIVE</title>
 <style>
 :root{color-scheme:dark;--bg:#10151f;--panel:#192231;--line:#2b3a4e;--txt:#edf3fb;--muted:#9aabc0;--accent:#65d6c4}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui, sans-serif}
@@ -47,7 +47,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .provider-card h3{margin-bottom:5px}.provider-card p{font-size:13px;color:var(--muted)}
 .provider-state{font-size:11px;letter-spacing:.7px;color:var(--accent)}
 @media(max-width:520px){.global-entry{top:52px}.global-entry .entry-row{flex-wrap:wrap}.global-entry select{flex:1}.global-entry input{flex-basis:100%;order:2}.global-entry button{flex:1;order:3}}
-</style>
+.dao-card{border:1px solid var(--line);border-radius:11px;padding:12px;background:#141d2a;min-width:0}.dao-card h3{margin:5px 0}.dao-card p{font-size:13px;color:var(--muted)}.dao-card button{margin-top:7px}.dao-meta{font-size:11px;color:var(--accent);letter-spacing:.5px}.dao-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.dao-chip{border:1px solid var(--line);border-radius:8px;padding:8px;background:#101925;font-size:12px}.dao-link{border:0;background:transparent;color:var(--accent);padding:4px;text-align:left}.dao-flow-step{font-size:22px;color:var(--accent);margin:7px 0}</style>
 </head>
 <body>
 <header>
@@ -56,6 +56,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 </header>
 <nav id="nav" aria-label="Główne przestrzenie">
  <button class="active" data-workspace="home">HOME</button>
+ <button data-workspace="dao">DAO</button>
  <button data-workspace="mind">MIND</button>
  <button data-workspace="knowledge">KNOWLEDGE</button>
  <button data-workspace="workbench">WORKBENCH</button>
@@ -351,6 +352,16 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
   <p id="backupStatus" class="muted"></p>
  </div>
 </section>
+
+<section id="dao-atlas">
+ <h2>DAO — interaktywny atlas</h2><p class="muted">Węzły wiedzy, relacje, ścieżki badawcze i źródła. Wyszukiwanie działa lokalnie; otwieraj węzły, aby zobaczyć ich status i powiązania.</p>
+ <div class="home-grid" id="daoAtlasStats"></div>
+ <div class="panel"><div class="row"><div><label for="daoAtlasSearch">Szukaj w atlasie</label><input id="daoAtlasSearch" placeholder="np. Ogdoad, wodór, Ptolemeusz, bateria…"></div><div><label for="daoAtlasDomain">Dziedzina</label><select id="daoAtlasDomain"><option value="">Wszystkie dziedziny</option></select></div></div>
+ <div class="row"><div><label for="daoAtlasStatus">Status wiedzy</label><select id="daoAtlasStatus"><option value="">Wszystkie statusy</option></select></div><div><label for="daoAtlasType">Zakres</label><select id="daoAtlasType"><option value="all">Wszystkie rekordy</option><option value="hermetic">Atlas hermetyczno-niebiański</option></select></div></div><div id="daoAtlasList" class="provider-grid" aria-live="polite"></div></div>
+ <div class="panel" id="daoAtlasDetail" hidden aria-live="polite"></div><div class="panel"><div class="tag">ŚCIEŻKI BADAWCZE</div><div id="daoAtlasTracks"></div></div>
+</section>
+<section id="dao-flow"><h2>Wu Wei — droga ewolucji DAO</h2><p class="muted">Zasada projektowa: system rozwija się przez obserwację i świadome dostosowanie, nie przez wymuszanie podobieństw.</p><div class="panel" id="daoFlowStage"></div><div class="row"><button id="daoFlowPrev">Poprzedni krok</button><button class="primary" id="daoFlowNext">Następny krok</button></div><div class="panel"><div class="tag">ZASADA OCHRONNA</div><p>Nieznane nie oznacza zera. Analogia nie oznacza pochodzenia. Symbol nie jest pomiarem fizycznym. Każda zmiana zachowuje proweniencję i możliwość audytu.</p></div></section>
+<section id="dao-energy"><h2>Energy & Materials — atlas energii</h2><p class="muted">Od elektrochemii ogniwa przez materiały i BMS po recykling. Poziom dojrzałości jest orientacyjny, nie jest rankingiem.</p><div class="home-grid" id="daoEnergyStats"></div><div class="panel"><label for="daoEnergySearch">Szukaj technologii lub materiału</label><input id="daoEnergySearch" placeholder="litowo-jonowe, przepływowe, separator…"><div id="daoEnergyList" class="provider-grid"></div></div><div class="panel" id="daoEnergyDetail" hidden></div><div class="panel"><div class="tag">ARCHITEKTURA OGNIWA</div><div id="daoCellArchitecture" class="provider-grid"></div></div><div class="panel"><div class="tag">CYKL ŻYCIA</div><ol id="daoEnergyWorkflow"></ol></div></section>
 </main>
 <footer>SYNTAX LIVE · lokalna wersja jednoosobowa · dane przechowywane w tej przeglądarce</footer>
 <script src="representation-engine.js"></script>
@@ -456,7 +467,8 @@ const WORKSPACES={
  models:[["netu","NETU"],["blueprint","BLUEPRINT"],["cosmo","COSMO"]],
  projects:[["projects","PROJECTS"]],
  history:[["history","HISTORY"]],
- settings:[["ai","AI CORE"],["backup","BACKUP"]]
+ settings:[["ai","AI CORE"],["backup","BACKUP"]],
+ dao:[["dao-atlas","ATLAS"],["dao-flow","WU WEI"],["dao-energy","ENERGY"]]
 };
 function showModule(tab){
  document.querySelectorAll("main section").forEach(x=>x.classList.toggle("active",x.id===tab));
@@ -707,5 +719,6 @@ async function loadBlueprint(){
 })();
 </script>
 
+<script src="dao-interactive-atlas.js"></script>
 </body>
 </html>

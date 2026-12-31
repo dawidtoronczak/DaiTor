@@ -266,6 +266,68 @@
         "HERMETIC-KNOWLEDGE"
       ],
       "note": "Gematria, izopsefia, abżad, I Ching, Luoshu, Wu Xing i tradycje religijne pozostają osobnymi zbiorami."
+    },
+    {
+      "id": "HERMETIC-CELESTIAL-ATLAS",
+      "name": "Hermetic & Celestial Knowledge Atlas",
+      "state": "SPECIFICATION",
+      "version": "0.2.0",
+      "entry_points": [
+        "app/src/main/assets/syntax/dao-hermetic-celestial-atlas.json",
+        "docs/DAO_HERMETIC_CELESTIAL_ATLAS_0.2.md",
+        "scripts/test-dao-hermetic-celestial-atlas.mjs"
+      ],
+      "depends_on": [
+        "HERMETIC-KNOWLEDGE",
+        "CELESTIAL-COORDINATES",
+        "CORPUS-REGISTRY",
+        "COMPARATIVE-SYMBOLIC"
+      ],
+      "note": "Seed badawczy Heimarmenē/Ogdoad/Ennead/Anthropos, wędrówki duszy, synkretyzmu hermetycznego, 48 konstelacji Ptolemeusza i atlasu Heweliusza; dane rozdzielone od astronomii współczesnej."
+    },
+    {
+      "id": "DAO-INTERACTIVE-ATLAS",
+      "name": "DAO Interactive Atlas Interface",
+      "state": "IMPLEMENTED",
+      "version": "0.1.0",
+      "entry_points": [
+        "app/src/main/assets/syntax/dao-interactive-atlas.js",
+        "app/src/main/assets/syntax/index.html"
+      ],
+      "depends_on": [
+        "KNOWLEDGE-ARCHITECTURE",
+        "HERMETIC-CELESTIAL-ATLAS"
+      ],
+      "note": "Lokalny interfejs wyszukiwania, eksploracji węzłów i relacji oraz podglądu korpusów. Bez zewnętrznego połączenia i bez zmiany trwałości danych."
+    },
+    {
+      "id": "DAO-WU-WEI-PROTOCOL",
+      "name": "DAO Wu Wei Evolution Protocol",
+      "state": "IMPLEMENTED",
+      "version": "0.1.0",
+      "entry_points": [
+        "app/src/main/assets/syntax/dao-interactive-atlas.js",
+        "docs/DAO_INTERACTIVE_ATLAS_0.1.md"
+      ],
+      "depends_on": [
+        "DAO-INTERACTIVE-ATLAS"
+      ],
+      "note": "Operacyjna zasada projektowa: obserwuj, podążaj za przepływem danych, równoważ, rozwijaj; metafora inspirowana Wu Wei, nie twierdzenie o historycznej doktrynie DAO."
+    },
+    {
+      "id": "DAO-ENERGY-MATERIALS",
+      "name": "DAO Energy & Materials Atlas",
+      "state": "IMPLEMENTED",
+      "version": "0.1.0",
+      "entry_points": [
+        "app/src/main/assets/syntax/dao-energy-materials.json",
+        "app/src/main/assets/syntax/dao-interactive-atlas.js"
+      ],
+      "depends_on": [
+        "CHEMISTRY-GEOCHEMISTRY",
+        "PERIODIC-STRUCTURE-ATLAS"
+      ],
+      "note": "Badawczy atlas technologii magazynowania energii, chemii ogniw, materiałów, BMS i recyklingu; poziomy dojrzałości są opisowe i wymagają wersjonowanych źródeł."
     }
   ],
   "knowledge_nodes": [
@@ -583,6 +645,237 @@
         "project_conversation:chinese-classical-systems"
       ],
       "source_review": "PRIMARY_HISTORICAL_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "HEIMARMENE",
+      "title": "Heimarmenē — los i kosmiczna konieczność",
+      "domain": "HISTORY_OF_RELIGION",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Greckie pojęcie losu i konieczności w kosmologii hermetycznej, wiązane z porządkiem siedmiu Władców i życiem w świecie cielesnym.",
+      "caveat": "Nie jest współczesnym determinizmem fizycznym ani dowodem wpływu planet na osobowość.",
+      "source_refs": [
+        "SRC-CH-I",
+        "SRC-HERMETIC-HISTORY"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "OGDOAD",
+      "title": "Ogdoad — Ósmy poziom",
+      "domain": "HISTORY_OF_RELIGION",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "W Poimandresie poziom przekraczający siedem sfer; cel wstępowania duszy po oddaniu wpływów siedmiu stref.",
+      "caveat": "Nie utożsamiać ze wszystkimi gnostyckimi koncepcjami Ogdoady ani z Enneadą.",
+      "source_refs": [
+        "SRC-CH-I",
+        "SRC-NHC-VI6"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "ENNEAD",
+      "title": "Ennead — Dziewiąty poziom",
+      "domain": "HISTORY_OF_RELIGION",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Dziewiąty poziom wyraźny w Dyskursie o Ósmym i Dziewiątym, związany z doświadczeniem Boskiego Nous.",
+      "caveat": "Nie dopisywać do każdego wariantu kosmologii Poimandresa.",
+      "source_refs": [
+        "SRC-NHC-VI6"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "ANTHROPOS",
+      "title": "Anthropos — Człowiek archetypowy",
+      "domain": "HISTORY_OF_RELIGION",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Pierwotny boski Człowiek w Poimandresie, którego wejście w Naturę wyjaśnia podwójną kondycję człowieka.",
+      "caveat": "Mit antropogoniczny, nie biologia człowieka.",
+      "source_refs": [
+        "SRC-CH-I",
+        "SRC-HERMETIC-HISTORY"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "SOUL-ASCENT",
+      "title": "Wędrówka duszy przez siedem sfer",
+      "domain": "HISTORY_OF_RELIGION",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Soteriologiczny opis przejścia przez siedem stref, oddawania ich wpływów i wejścia do Ogdoad.",
+      "caveat": "Religijna mapa przemiany, nie empiryczny opis pośmiertnej podróży.",
+      "source_refs": [
+        "SRC-CH-I",
+        "SRC-NHC-VI6"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "HERMETIC-SYNCRETISM",
+      "title": "Synkretyzm hermetyczny",
+      "domain": "HISTORY_OF_RELIGION",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Greckojęzyczne środowisko Egiptu łączyło egipskie autorytety Thota i tradycje pisma z greckimi formami dialogu oraz terminologią filozoficzną.",
+      "caveat": "Nie jest jedną niezmienną szkołą; wpływy żydowskie i irańskie wymagają osobnych dowodów.",
+      "source_refs": [
+        "SRC-HERMETIC-HISTORY",
+        "SRC-CH-I"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "PTOLEMAIC-48",
+      "title": "48 konstelacji katalogu Ptolemeusza",
+      "domain": "HISTORY_OF_ASTRONOMY",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Almagest VII–VIII porządkuje 48 tradycyjnych figur: 21 północnych, 12 zodiakalnych i 15 południowych.",
+      "caveat": "Figury Ptolemeusza nie mają granic IAU i nie są 88 współczesnymi konstelacjami.",
+      "source_refs": [
+        "SRC-PTOLEMY-UMICH",
+        "SRC-PTOLEMY-CATALOG-STUDY",
+        "SRC-ALMAGEST-TRANSLATION"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "HEVELIUS-ATLAS",
+      "title": "Jan Heweliusz — Firmamentum Sobiescianum",
+      "domain": "HISTORY_OF_ASTRONOMY",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Pośmiertny atlas z 1690 r. opracowany po pracy obserwacyjnej Heweliusza; edycję i publikację doprowadziła Elisabetha Koopman-Hevelius.",
+      "caveat": "Daty 1687/1690 i liczba plansz różnią się w opisach bibliograficznych; zachować kontekst wydania.",
+      "source_refs": [
+        "SRC-HEVELIUS-UNESCO",
+        "SRC-HEVELIUS-HAO",
+        "SRC-HEVELIUS-OU",
+        "SRC-ELISABETHA-BIO"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "CERBERUS-HEVELIUS",
+      "title": "Cerberus — historyczna figura Heweliusza",
+      "domain": "HISTORY_OF_ASTRONOMY",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Nieoficjalna figura umieszczona przez Heweliusza w dłoni Herkulesa; nie należy do współczesnego zestawu 88 konstelacji.",
+      "caveat": "Gwiazdy tej figury są obecnie przypisane do Herkulesa.",
+      "source_refs": [
+        "SRC-HEVELIUS-UNESCO",
+        "SRC-HEVELIUS-OU"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "GAMILARAAY-EMU-SKY",
+      "title": "Gawarrgrgy / Gawarghoo — Niebiański Emu",
+      "domain": "CULTURAL_ASTRONOMY",
+      "epistemic_status": "TRADITIONAL_CLAIM",
+      "statement": "Regionalna tradycja Kamilaroi/Gamilaraay i Euahlayi odczytuje sylwetkę emu z ciemnych obszarów Drogi Mlecznej; powiązanie z ziemskim Dhinawan i cyklem sezonowym jest udokumentowane w opracowaniach etnoastronomicznych.",
+      "caveat": "Zachować źródłowe warianty Gawarrgrgy/Gawarghoo i odrębny wariant Wiradjuri Gugurmin; nie uogólniać na wszystkie społeczności ani nie publikować wiedzy ograniczonej.",
+      "source_refs": [
+        "SRC-FULLER-EMU-2014",
+        "SRC-NGARRNGGA-EMU"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "PTOLEMAIC-ARGO",
+      "title": "Argo Navis — historyczna konstelacja",
+      "domain": "HISTORY_OF_ASTRONOMY",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Argo Navis była jedną z 48 figur Ptolemeusza; w XVIII w. jej obszar rozdzielono na Carina, Puppis i Vela.",
+      "caveat": "Pyxis nie jest jedną z trzech części Argo Navis.",
+      "source_refs": [
+        "SRC-PTOLEMY-UMICH",
+        "SRC-HEVELIUS-OU"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "HERMOPOLITAN-OGDOAD",
+      "title": "Hermopolitańska Ósemka — egipska kosmogonia",
+      "domain": "EGYPTOLOGY",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Osiem pierwotnych bóstw w czterech parach personifikuje stan przed stworzeniem; warianty czwartej pary obejmują Tenem/Tenemet oraz późniejsze Amun/Amaunet.",
+      "caveat": "Nie utożsamiać z hermetyczną Ogdoadą jako Ósmą sferą ponad siedmioma sferami planetarnymi; zachować chronologię i warianty źródłowe.",
+      "source_refs": [
+        "SRC-EGYPT-OGDOAD-MUNICH",
+        "SRC-EGYPT-OGDOAD-UCL"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "WU-WEI-PROTOCOL",
+      "title": "Wu Wei — protokół ewolucji DAO",
+      "domain": "PHILOSOPHY_SYSTEMS",
+      "epistemic_status": "INTERPRETATION",
+      "statement": "DAO używa Wu Wei jako metafory projektowej: obserwuj stan, rozpoznaj przepływ, zachowaj równowagę i rozwijaj system bez wymuszania nieuzasadnionych relacji.",
+      "caveat": "To współczesna adaptacja zasady do projektowania DAO, a nie twierdzenie, że historyczny taoizm opisywał architekturę oprogramowania.",
+      "source_refs": [
+        "project_conversation:wu-wei-dao-protocol"
+      ],
+      "source_review": "INTERPRETIVE_DESIGN_PRINCIPLE"
+    },
+    {
+      "id": "DAO-ENERGY-STORAGE",
+      "title": "Magazynowanie energii",
+      "domain": "ENERGY_TECHNOLOGY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Systemy magazynowania energii obejmują technologie elektrochemiczne, elektryczne, mechaniczne i chemiczne; dobór zależy od mocy, pojemności, czasu rozładowania, sprawności, kosztu, bezpieczeństwa i cyklu życia.",
+      "caveat": "Nie istnieje jedna technologia najlepsza dla wszystkich zastosowań; porównania wymagają wspólnych jednostek i warunków testowych.",
+      "source_refs": [
+        "dao-energy-materials:taxonomy"
+      ],
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "DAO-BATTERY-CHEMISTRY",
+      "title": "Chemia i architektura ogniw",
+      "domain": "CHEMISTRY_ELECTROCHEMISTRY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Ogniwo akumulatorowe obejmuje elektrodę ujemną, dodatnią, elektrolit, separator i kolektory prądowe; reakcje redoks i transport jonów determinują napięcie, pojemność, moc i trwałość.",
+      "caveat": "Szczegóły reakcji, składu i bezpieczeństwa są zależne od konkretnej chemii oraz konstrukcji ogniwa.",
+      "source_refs": [
+        "dao-energy-materials:cell-architecture"
+      ],
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "DAO-BATTERY-MANAGEMENT",
+      "title": "BMS — zarządzanie baterią",
+      "domain": "ENERGY_ENGINEERING",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Battery Management System monitoruje i nadzoruje parametry pakietu, m.in. napięcia, temperatury, prądy, stan naładowania i stan zdrowia; może sterować balansowaniem i zabezpieczeniami.",
+      "caveat": "Zakres funkcji zależy od konstrukcji BMS; estymacje SOC i SOH są obarczone niepewnością.",
+      "source_refs": [
+        "dao-energy-materials:bms"
+      ],
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "DAO-BATTERY-RECYCLING",
+      "title": "Recykling i obieg materiałów bateryjnych",
+      "domain": "MATERIALS_CIRCULARITY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Odzysk materiałów z baterii może wykorzystywać procesy pirometalurgiczne, hydrometalurgiczne, bezpośredni odzysk materiału katodowego oraz przygotowanie i sortowanie mechaniczne.",
+      "caveat": "Wydajność, wpływ środowiskowy i opłacalność zależą od chemii, skali, logistyki i jakości strumienia wejściowego.",
+      "source_refs": [
+        "dao-energy-materials:recycling"
+      ],
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "DAO-INTERACTIVE-ATLAS",
+      "title": "Interaktywny atlas DAO",
+      "domain": "KNOWLEDGE_SYSTEMS",
+      "epistemic_status": "COMPUTATIONALLY_VERIFIED",
+      "statement": "Lokalny interfejs umożliwia wyszukiwanie i filtrowanie węzłów rejestru, podgląd jawnych relacji, ścieżek badawczych oraz eksplorację atlasu energii i protokołu Wu Wei.",
+      "caveat": "To interfejs eksploracyjny dla istniejących danych, nie pełny edytor grafu, baza źródeł ani system synchronizacji.",
+      "source_refs": [
+        "app/src/main/assets/syntax/index.html",
+        "app/src/main/assets/syntax/dao-interactive-atlas.js"
+      ],
+      "source_review": "IMPLEMENTED_AND_TESTED"
     }
   ],
   "relations": [
@@ -711,6 +1004,150 @@
       "epistemic_status": "SCIENTIFIC_MODEL",
       "claim": "Postacie chemiczne wodoru zależą od warunków środowiska i reakcji geochemicznych.",
       "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-HEIMARMENE-SEVEN",
+      "from_id": "HEIMARMENE",
+      "to_id": "OGDOAD",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "W hermetycznej kosmologii porządek losu i siedmiu stref stanowi tło, które dusza przekracza w drodze ku Ogdoad.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-ANTHROPOS-ASCENT",
+      "from_id": "ANTHROPOS",
+      "to_id": "SOUL-ASCENT",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Antropogonia Anthroposa i wstępowanie duszy są odrębnymi częściami soteriologii Poimandresa.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-ASCENT-OGDOAD",
+      "from_id": "SOUL-ASCENT",
+      "to_id": "OGDOAD",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "W Poimandresie przejście przez siedem stref prowadzi do Natury Ósmej.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-OGDOAD-ENNEAD",
+      "from_id": "OGDOAD",
+      "to_id": "ENNEAD",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Dyskurs o Ósmym i Dziewiątym zestawia poziom ósmy i dziewiąty; nie jest to automatycznie schemat każdego traktatu.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-HERMETIC-SYNTHESIS",
+      "from_id": "HERMETIC-SYNCRETISM",
+      "to_id": "ANTHROPOS",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Motyw Anthroposa jest poświadczony w hermetycznym korpusie powstałym w środowisku greckojęzycznego Egiptu.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-PTOLEMY-ARGO",
+      "from_id": "PTOLEMAIC-48",
+      "to_id": "PTOLEMAIC-ARGO",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Argo Navis należy do tradycyjnych 48 figur katalogu Ptolemeusza.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-HEVELIUS-CERBER",
+      "from_id": "HEVELIUS-ATLAS",
+      "to_id": "CERBERUS-HEVELIUS",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Atlas Heweliusza dokumentuje historyczną figurę Cerberusa.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-EMU-DARK-SKY",
+      "from_id": "GAMILARAAY-EMU-SKY",
+      "to_id": "PTOLEMAIC-48",
+      "relation_type": "ANA",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Porównanie odczytywania ciemnych mgławic z tradycją figur gwiezdnych jest analogią metod mapowania, nie genealogią.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-ARGO-MODERN-SPLIT",
+      "from_id": "PTOLEMAIC-ARGO",
+      "to_id": "HEVELIUS-ATLAS",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Dawne atlasowe przedstawienia Argo Navis należą do historii kartografii nieba, odrębnej od podziału Lacaille'a.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-SYNCRETISM-HERMETIC-CORPUS",
+      "from_id": "HERMETIC-SYNCRETISM",
+      "to_id": "HEIMARMENE",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Pojęcie heimarmenē należy analizować w greckojęzycznym i egipskim kontekście późnoantycznych tekstów hermetycznych.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-EGYPT-HERMETIC-OGDOAD",
+      "from_id": "HERMOPOLITAN-OGDOAD",
+      "to_id": "OGDOAD",
+      "relation_type": "ANA",
+      "epistemic_status": "ANALOGY",
+      "claim": "Egipska grupa ośmiu bóstw i hermetyczna Ósma sfera dzielą nazwę i kontekst egipski, lecz oznaczają odmienne struktury; możliwe przetworzenie motywu wymaga dalszej analizy tekstowej.",
+      "source_review": "SOURCE_LINKED_COMPARATIVE_HYPOTHESIS"
+    },
+    {
+      "id": "REL-HERMETIC-SYNCRETISM-THOTH",
+      "from_id": "HERMETIC-SYNCRETISM",
+      "to_id": "HERMOPOLITAN-OGDOAD",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Thot był głównym bóstwem Khemenu/Hermopolis, ośrodka związanego z egipską kosmogonią Ósemki; kontekst ten należy odróżniać od bezpośredniej treści traktatów hermetycznych.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-WUWEI-ATLAS",
+      "from_id": "WU-WEI-PROTOCOL",
+      "to_id": "DAO-INTERACTIVE-ATLAS",
+      "relation_type": "STR",
+      "epistemic_status": "INTERPRETATION",
+      "claim": "Wu Wei służy jako zasada projektowa interfejsu: eksploracja ma podążać za stanem danych i nie wymuszać połączeń.",
+      "source_review": "INTERPRETIVE_DESIGN_PRINCIPLE"
+    },
+    {
+      "id": "REL-ENERGY-CHEMISTRY",
+      "from_id": "DAO-ENERGY-STORAGE",
+      "to_id": "DAO-BATTERY-CHEMISTRY",
+      "relation_type": "PHY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "Chemia ogniwa jest jednym z podstawowych poziomów opisu elektrochemicznego magazynowania energii.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-ENERGY-BMS",
+      "from_id": "DAO-BATTERY-CHEMISTRY",
+      "to_id": "DAO-BATTERY-MANAGEMENT",
+      "relation_type": "STR",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "BMS nadzoruje pracę ogniw i pakietu, wykorzystując pomiary oraz modele stanu.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-ENERGY-RECYCLING",
+      "from_id": "DAO-BATTERY-CHEMISTRY",
+      "to_id": "DAO-BATTERY-RECYCLING",
+      "relation_type": "TRN",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "Skład chemiczny i konstrukcja baterii wpływają na możliwości jej demontażu i odzysku materiałów.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
     }
   ],
   "research_tracks": [
@@ -799,6 +1236,80 @@
       "questions": [
         "Jak odtwarzać chronologię i warianty bez zlewania tradycji?",
         "Które relacje są udokumentowaną transmisją, a które tylko analogią?"
+      ]
+    },
+    {
+      "id": "TRACK-HERMETIC-COSMOLOGY",
+      "name": "Hermetyczna kosmologia, los i wstępowanie duszy",
+      "node_ids": [
+        "HEIMARMENE",
+        "OGDOAD",
+        "ENNEAD",
+        "ANTHROPOS",
+        "SOUL-ASCENT",
+        "HERMETIC-SYNCRETISM",
+        "HERMOPOLITAN-OGDOAD"
+      ],
+      "questions": [
+        "Jak różnią się funkcje heimarmenē w Poimandresie i pozostałych traktatach?",
+        "Jak rozdzielić Ogdoadę i Enneadę między odrębne teksty hermetyczne i gnostyckie?",
+        "Jakie konkretne terminy i motywy można przypisać egipskiemu kontekstowi, a jakie greckiej filozofii?"
+      ]
+    },
+    {
+      "id": "TRACK-PTOLEMY-HEVELIUS",
+      "name": "Od 48 figur Ptolemeusza do atlasu Heweliusza",
+      "node_ids": [
+        "PTOLEMAIC-48",
+        "PTOLEMAIC-ARGO",
+        "HEVELIUS-ATLAS",
+        "CERBERUS-HEVELIUS"
+      ],
+      "questions": [
+        "Jak zmieniały się nazwy i granice figur w rękopisach, globusach i atlasach?",
+        "Które gwiazdy historycznej figury Cerberus należą dziś do Herkulesa?",
+        "Jakie różnice wynikają z widoku zewnętrznego globu i widoku obserwatora z Ziemi?"
+      ]
+    },
+    {
+      "id": "TRACK-INDIGENOUS-DARK-SKY",
+      "name": "Astronomia ciemnego nieba i tradycje regionalne",
+      "node_ids": [
+        "GAMILARAAY-EMU-SKY",
+        "PTOLEMAIC-48"
+      ],
+      "questions": [
+        "Jak modelować ciemne mgławice jako obiekty obserwacyjne?",
+        "Jak zapisywać regionalne nazwy, warianty językowe i cykle ekologiczne bez uogólniania?",
+        "Jak oddzielić porównanie metod mapowania od twierdzeń o wspólnym pochodzeniu?"
+      ]
+    },
+    {
+      "id": "TRACK-DAO-WU-WEI",
+      "name": "Wu Wei — ewolucja bez wymuszania",
+      "node_ids": [
+        "WU-WEI-PROTOCOL",
+        "DAO-RING-12"
+      ],
+      "questions": [
+        "Jak wykrywać nieuzasadnione relacje i nadmierne dopasowanie?",
+        "Jak zachować ślad zmian, nie blokując iteracyjnego rozwoju?"
+      ]
+    },
+    {
+      "id": "TRACK-ENERGY-MATERIALS",
+      "name": "Energia, ogniwa i materiały przyszłości",
+      "node_ids": [
+        "DAO-ENERGY-STORAGE",
+        "DAO-BATTERY-CHEMISTRY",
+        "DAO-BATTERY-MANAGEMENT",
+        "DAO-BATTERY-RECYCLING",
+        "REE-FAMILY"
+      ],
+      "questions": [
+        "Jak porównywać technologie przy wspólnych parametrach i warunkach testu?",
+        "Jak skład elektrod, elektrolitu i separatora wpływa na bezpieczeństwo i trwałość?",
+        "Jak zamknąć obieg materiałów i ograniczyć straty?"
       ]
     }
   ]

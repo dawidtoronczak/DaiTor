@@ -1,0 +1,184 @@
+{
+  "schema_version": "0.1.0",
+  "dataset_id": "DAO-ENERGY-MATERIALS-001",
+  "status": "research_seed_source_review_required",
+  "language": "pl",
+  "epistemic_note": "To mapa orientacyjna technologii, nie ranking ani porada zakupowa. Poziomy dojrzałości są ogólne i zależne od producenta, chemii, skali oraz zastosowania; wymagają aktualizacji na podstawie źródeł.",
+  "dimensions": [
+    "chemia ogniwa",
+    "gęstość energii",
+    "gęstość mocy",
+    "sprawność cyklu",
+    "żywotność i liczba cykli",
+    "bezpieczeństwo",
+    "koszt całego cyklu życia",
+    "dostępność materiałów",
+    "recykling"
+  ],
+  "technologies": [
+    {
+      "id": "LITHIUM-ION",
+      "name": "Akumulatory litowo-jonowe",
+      "family": "elektrochemiczne",
+      "maturity": "wdrożone komercyjnie",
+      "principle": "Odwracalne przenoszenie jonów litu między elektrodami podczas ładowania i rozładowania.",
+      "strengths": [
+        "wysoka gęstość energii w wielu odmianach",
+        "szeroki ekosystem produkcji i elektroniki",
+        "duża liczba wariantów katod i anod"
+      ],
+      "constraints": [
+        "wymagają kontroli temperatury i napięć",
+        "parametry i ryzyko zależą od chemii, np. LFP lub NMC",
+        "łańcuch dostaw i recykling pozostają istotnymi wyzwaniami"
+      ],
+      "caveat": "Li-ion to rodzina chemii, nie jeden identyczny typ ogniwa."
+    },
+    {
+      "id": "SODIUM-ION",
+      "name": "Akumulatory sodowo-jonowe",
+      "family": "elektrochemiczne",
+      "maturity": "wczesne wdrożenia i skalowanie",
+      "principle": "Transport jonów sodu między elektrodami; wykorzystuje sód jako nośnik ładunku.",
+      "strengths": [
+        "sód jest szeroko dostępny",
+        "potencjał ograniczenia zależności od litu",
+        "interesujące zastosowania stacjonarne i w wybranych pojazdach"
+      ],
+      "constraints": [
+        "zwykle niższa gęstość energii niż w czołowych Li-ion",
+        "zróżnicowana dojrzałość dostawców i konstrukcji"
+      ],
+      "caveat": "Dojrzałość komercyjna zależy od konkretnego producenta i rynku."
+    },
+    {
+      "id": "SOLID-STATE",
+      "name": "Ogniwa ze stałym elektrolitem",
+      "family": "elektrochemiczne",
+      "maturity": "rozwój i demonstratory / pilotaże",
+      "principle": "Zastąpienie ciekłego elektrolitu materiałem stałym przewodzącym jony.",
+      "strengths": [
+        "potencjał zwiększenia bezpieczeństwa w określonych konstrukcjach",
+        "możliwość zastosowania anod o wysokiej pojemności"
+      ],
+      "constraints": [
+        "problemy interfejsów i kontaktu elektrod z elektrolitem",
+        "trudności produkcji, trwałości i skalowania"
+      ],
+      "caveat": "Nie należy traktować wszystkich deklarowanych ogniw solid-state jako jednakowo dojrzałych."
+    },
+    {
+      "id": "FLOW-BATTERY",
+      "name": "Akumulatory przepływowe",
+      "family": "elektrochemiczne",
+      "maturity": "wdrożenia komercyjne w wybranych zastosowaniach",
+      "principle": "Aktywne materiały elektrolitów są przechowywane w zbiornikach i przepompowywane przez stos elektrochemiczny.",
+      "strengths": [
+        "możliwość niezależnego skalowania energii i mocy",
+        "przydatność do długiego magazynowania stacjonarnego"
+      ],
+      "constraints": [
+        "niższa gęstość energii objętościowej",
+        "pompy, zbiorniki i infrastruktura zwiększają złożoność"
+      ],
+      "caveat": "Różne chemie przepływowe mają różne profile kosztu i trwałości."
+    },
+    {
+      "id": "SUPERCAPACITOR",
+      "name": "Superkondensatory",
+      "family": "elektryczne / elektrochemiczne",
+      "maturity": "wdrożone komercyjnie",
+      "principle": "Magazynowanie energii głównie przez separację ładunku na granicy elektroda–elektrolit; w części typów także reakcje powierzchniowe.",
+      "strengths": [
+        "bardzo duża moc i szybkie ładowanie",
+        "wysoka trwałość cykliczna",
+        "dobrze nadają się do krótkich impulsów"
+      ],
+      "constraints": [
+        "niższa gęstość energii niż akumulatory",
+        "napięcie zmienia się silnie wraz ze stanem naładowania"
+      ],
+      "caveat": "Superkondensator uzupełnia baterię w innych zakresach mocy i czasu."
+    },
+    {
+      "id": "HYDROGEN-FUEL-CELL",
+      "name": "Wodorowe ogniwa paliwowe",
+      "family": "konwersja elektrochemiczna",
+      "maturity": "wdrożenia niszowe i infrastruktura rozwijana",
+      "principle": "Elektrochemiczna konwersja wodoru i tlenu do energii elektrycznej, ciepła i wody.",
+      "strengths": [
+        "możliwość szybkiego uzupełniania paliwa w odpowiedniej infrastrukturze",
+        "zastosowania stacjonarne i transportowe w określonych niszach"
+      ],
+      "constraints": [
+        "sprawność całego łańcucha zależy od produkcji, sprężania, transportu i konwersji wodoru",
+        "koszt i infrastruktura"
+      ],
+      "caveat": "Ogniwo paliwowe nie jest baterią wtórną; wymaga dostarczania paliwa."
+    },
+    {
+      "id": "BATTERY-RECYCLING",
+      "name": "Recykling baterii",
+      "family": "procesy materiałowe",
+      "maturity": "procesy przemysłowe; technologie i skala zróżnicowane",
+      "principle": "Demontaż, sortowanie, separacja i odzysk metali lub materiałów elektrod z zużytych ogniw.",
+      "strengths": [
+        "odzysk części surowców krytycznych",
+        "ograniczanie odpadów i potencjalne domknięcie obiegu"
+      ],
+      "constraints": [
+        "bezpieczeństwo rozładowania i demontażu",
+        "różne chemie utrudniają standaryzację",
+        "koszt logistyki i przygotowania wsadu"
+      ],
+      "caveat": "Nie każda technologia odzyskuje wszystkie materiały z taką samą wydajnością."
+    }
+  ],
+  "cell_architecture": [
+    {
+      "id": "ANODE",
+      "name": "Anoda / elektroda ujemna",
+      "role": "Miejsce reakcji utleniania podczas rozładowania w typowym opisie ogniwa."
+    },
+    {
+      "id": "CATHODE",
+      "name": "Katoda / elektroda dodatnia",
+      "role": "Miejsce reakcji redukcji podczas rozładowania; materiały katodowe silnie wpływają na napięcie i pojemność."
+    },
+    {
+      "id": "ELECTROLYTE",
+      "name": "Elektrolit",
+      "role": "Umożliwia transport jonów między elektrodami i powinien ograniczać przewodzenie elektronów."
+    },
+    {
+      "id": "SEPARATOR",
+      "name": "Separator",
+      "role": "Oddziela fizycznie elektrody, ograniczając zwarcie, a w typowych ogniwach przepuszcza jony."
+    },
+    {
+      "id": "CURRENT-COLLECTORS",
+      "name": "Kolektory prądowe",
+      "role": "Odprowadzają i doprowadzają elektrony do obwodu zewnętrznego."
+    },
+    {
+      "id": "BMS",
+      "name": "BMS",
+      "role": "Monitorowanie, estymacja stanu, balansowanie i zabezpieczenia pakietu — zależnie od konstrukcji."
+    }
+  ],
+  "workflow": [
+    "surowce i rafinacja",
+    "synteza materiałów elektrod",
+    "produkcja elektrod i ogniw",
+    "formowanie i testy jakości",
+    "integracja pakietu i BMS",
+    "eksploatacja i diagnostyka",
+    "ponowne użycie lub recykling"
+  ],
+  "open_questions": [
+    "Jak porównywać Wh/kg, Wh/L, W/kg, sprawność i trwałość przy tych samych warunkach?",
+    "Jak rozdzielić bezpieczeństwo chemii ogniwa od bezpieczeństwa pakietu?",
+    "Które materiały są krytyczne dla każdej chemii?",
+    "Jak porównać recykling pirometalurgiczny, hydrometalurgiczny i bezpośredni?"
+  ]
+}
