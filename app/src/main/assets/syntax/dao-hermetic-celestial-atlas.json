@@ -27,7 +27,8 @@
         "SRC-CH-I",
         "SRC-CH-XIII",
         "SRC-NHC-VI6",
-        "SRC-HERMETIC-HISTORY"
+        "SRC-HERMETIC-HISTORY",
+        "SRC-CH-XIII"
       ]
     },
     "concepts": [
@@ -547,6 +548,124 @@
       "url": "https://mathshistory.st-andrews.ac.uk/BEA/hevelius_koopman_bea.pdf",
       "type": "academic_biography",
       "supports": "Udział Elisabethy w obserwacjach, redukcji danych i publikacji."
+    },
+    {
+      "id": "SRC-CH-XIII",
+      "title": "Corpus Hermeticum XIII — Rebirth",
+      "url": "https://cswr.hds.harvard.edu/news/2026/07/07/corpus-hermeticum-xiii",
+      "type": "academic_primary_text_commentary",
+      "supports": "Odrodzenie duchowe, dwanaście udręk materii, Nous i odniesienie do Ósmej."
+    },
+    {
+      "id": "SRC-FULLER-EMU-2014",
+      "title": "Fuller, Anderson, Norris & Trudgett (2014), The Emu sky knowledge of the Kamilaroi and Euahlayi peoples",
+      "url": "https://opus.lib.uts.edu.au/handle/10453/115981",
+      "type": "peer_reviewed_ethnoastronomy",
+      "supports": "Udokumentowana regionalna wiedza o Niebiańskim Emu, ciemnych obszarach Drogi Mlecznej i cyklu sezonowym."
+    },
+    {
+      "id": "SRC-NGARRNGGA-EMU",
+      "title": "Ngarrngga — Case Study 1: The Celestial Emu",
+      "url": "https://www.ngarrngga.org/case-study/case-study-1-the-celestial-emu",
+      "type": "community_connected_education_resource",
+      "supports": "Warianty nazw Gawarrgrgy/Gawarghoo, Dhinawan, sylwetka z Coalsack, Scorpius, Sagittarius, Ophiuchus i Aquila oraz cykl sezonowy."
     }
-  ]
+  ],
+  "indigenous_astronomy": {
+    "region": "Kamilaroi/Gamilaraay and Euahlayi, northern New South Wales; compare separately with Wiradjuri",
+    "entities": [
+      {
+        "id": "GAWARRGRGY",
+        "name_variants": [
+          "Gawarrgrgy",
+          "Gawarghoo"
+        ],
+        "language_context": [
+          "Kamilaroi",
+          "Euahlayi"
+        ],
+        "meaning": "Niebiański Emu",
+        "epistemic_status": "DOCUMENTED_CULTURAL_TRADITION",
+        "source_ids": [
+          "SRC-FULLER-EMU-2014",
+          "SRC-NGARRNGGA-EMU"
+        ]
+      },
+      {
+        "id": "DHINAWAN",
+        "name_variants": [
+          "Dhinawan"
+        ],
+        "language_context": [
+          "Kamilaroi",
+          "Euahlayi"
+        ],
+        "meaning": "emu ziemski",
+        "epistemic_status": "DOCUMENTED_LANGUAGE_AND_CULTURAL_CONTEXT",
+        "source_ids": [
+          "SRC-FULLER-EMU-2014",
+          "SRC-NGARRNGGA-EMU"
+        ]
+      },
+      {
+        "id": "GUGURMIN",
+        "name_variants": [
+          "Gugurmin"
+        ],
+        "language_context": [
+          "Wiradjuri"
+        ],
+        "meaning": "Niebiański Emu w odrębnej tradycji Wiradjuri",
+        "epistemic_status": "DOCUMENTED_REGIONAL_VARIANT",
+        "source_ids": [
+          "SRC-NGARRNGGA-EMU"
+        ]
+      }
+    ],
+    "sky_morphology": {
+      "basis": "ciemne obszary Drogi Mlecznej (obłoki pyłu przesłaniające tło gwiazd), nie linie łączące jasne gwiazdy",
+      "components": [
+        "Coalsack Nebula przy Crux jako głowa",
+        "ciemne pasma w kierunku Scorpius i Sagittarius jako tułów",
+        "obszar w kierunku Ophiuchus i Aquila jako nogi"
+      ],
+      "caution": "To opis tradycji Kamilaroi/Euahlayi udokumentowanej w źródłach; nie jest uniwersalną wersją wszystkich australijskich tradycji."
+    },
+    "seasonal_cycle": [
+      {
+        "period": "kwiecień–maj",
+        "sky_description": "Emu pojawia się wieczorem jako postać ścigająca samca; początek sezonu lęgowego.",
+        "ecological_relation": "łączenie par i składanie jaj; tradycyjny okres zbierania jaj opisany w źródle"
+      },
+      {
+        "period": "czerwiec–lipiec",
+        "sky_description": "Sylwetka układa się bardziej poziomo.",
+        "ecological_relation": "samiec wysiaduje jaja; ograniczenie zbierania jaj, gdy rozwijają się zarodki"
+      },
+      {
+        "period": "sierpień–wrzesień",
+        "sky_description": "Sylwetka staje się bardziej pionowa, głową w dół.",
+        "ecological_relation": "wykluwanie piskląt i opieka samca"
+      },
+      {
+        "period": "październik–listopad",
+        "sky_description": "Emu jest interpretowany jako siedzący przy niebiańskim wodopoju.",
+        "ecological_relation": "związek z billabong/wodopojem i oczekiwaniem deszczów"
+      }
+    ],
+    "language_policy": {
+      "preferred_source_forms": [
+        "Gawarrgrgy",
+        "Gawarghoo",
+        "Dhinawan",
+        "Gugurmin"
+      ],
+      "note": "Nie normalizować wcześniejszego zapisu Gawarrgay do jednej formy bez konsultacji z właściwą społecznością i źródłem. Zachować formę dokładnie tak, jak występuje w źródle.",
+      "cultural_safety": "Nie dodawać treści ceremonialnych poufnych ani nieprzeznaczonych do publicznego obiegu."
+    },
+    "sources": [
+      "SRC-FULLER-EMU-2014",
+      "SRC-NGARRNGGA-EMU"
+    ]
+  }
 }
