@@ -8,12 +8,14 @@ const end = html.indexOf("</script>", start);
 if (start < 0 || end < 0) throw new Error("Nie znaleziono kompletnego skryptu inline.");
 const source = html.slice(start + "<script>".length, end);
 new vm.Script(source, { filename: file + "#inline-script" });
-const requiredIds = ["netuNodesList", "netuEdgesList", "axisMatrixView", "addNode", "addEdge", "buildAxisMatrix", "corpusSearch", "corpusTypeFilter", "corpusList", "corpusDetail", "nodeCorpora", "repDisplay", "repScript", "repLanguage", "repTranslit", "repIPA", "addRepresentation", "repInspect", "inspectRepresentation", "representationList", "trSourceProfile", "trTargetProfile", "trMapping", "trInput", "runTranslation", "trResult"];
+const requiredIds = ["netuNodesList", "netuEdgesList", "axisMatrixView", "addNode", "addEdge", "buildAxisMatrix", "corpusSearch", "corpusTypeFilter", "corpusList", "corpusDetail", "nodeCorpora", "repDisplay", "repScript", "repLanguage", "repTranslit", "repIPA", "addRepresentation", "repInspect", "inspectRepresentation", "representationList", "trSourceProfile", "trTargetProfile", "trMapping", "trInput", "runTranslation", "trResult", "daoPerturbIndex", "daoPerturbDegrees", "runDaoDynamics", "daoDynamicsSummary", "daoDynamicsSvg", "daoDynamicsDetails"];
 for (const id of requiredIds) {
   if (!html.includes('id="' + id + '"')) throw new Error("Brak elementu HTML: " + id);
 }
+const daoEngine = fs.readFileSync("app/src/main/assets/syntax/dao-node-dynamics.js", "utf8");
+new vm.Script(daoEngine, { filename: "dao-node-dynamics.js" });
 const repEngine = fs.readFileSync("app/src/main/assets/syntax/representation-engine.js", "utf8");
 const translationEngine = fs.readFileSync("app/src/main/assets/syntax/translation-engine.js", "utf8");
 new vm.Script(repEngine, { filename: "representation-engine.js" });
 new vm.Script(translationEngine, { filename: "translation-engine.js" });
-console.log("SYNTAX WebView: składnia JavaScript poprawna; wymagane elementy NETU, Representation i Translation obecne.");
+console.log("SYNTAX WebView: składnia JavaScript poprawna; wymagane elementy NETU, Representation, Translation i DAO Dynamics obecne.");
