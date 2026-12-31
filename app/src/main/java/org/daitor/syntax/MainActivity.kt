@@ -92,7 +92,7 @@ class MainActivity : Activity() {
     private fun copySharedImage(uri: Uri, mimeType: String): String? {
         val extension = android.webkit.MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType)
             ?.takeIf { it.matches(Regex("[A-Za-z0-9]{1,8}")) } ?: "img"
-        val fileName = "\${UUID.randomUUID()}.$extension"
+        val fileName = "${UUID.randomUUID()}.$extension"
         val destination = File(sharedFilesDir, fileName)
         return try {
             val input = contentResolver.openInputStream(uri) ?: return null
