@@ -116,3 +116,14 @@ Każdy termin językowy i nazwa kulturowa wymaga pola językowego, wariantu zapi
 - High Altitude Observatory, Johannes Hevelius.
 - University of Oklahoma, The Firmament of King Sobiesci.
 - Biographical Encyclopedia of Astronomers, Catherina Elisabetha Koopman Hevelius.
+
+
+## 11. Uzupełnienie: Niebiański Emu i języki Kamilaroi/Euahlayi
+
+Warianty zapisane w źródłach edukacyjnych i etnoastronomicznych to Gawarrgrgy/Gawarghoo dla Niebiańskiego Emu w kontekście Kamilaroi/Euahlayi, Dhinawan dla emu ziemskiego oraz Gugurmin w odrębnej tradycji Wiradjuri. Wcześniejszy wariant zapisu Gawarrgay nie jest automatycznie normalizowany: rejestr zachowuje formy źródłowe.
+
+Sylwetka Gawarrgrgy jest odczytywana z ciemnych obszarów Drogi Mlecznej: Coalsack przy Crux jako głowa, ciemne pasma w kierunku Scorpius i Sagittarius jako tułów, a obszary w kierunku Ophiuchus i Aquila jako nogi. Nie jest to figura zbudowana z linii łączących jasne gwiazdy.
+
+Źródła opisują regionalny kalendarz: kwiecień–maj — łączenie par i składanie jaj; czerwiec–lipiec — samiec wysiaduje; sierpień–wrzesień — wykluwanie i opieka nad pisklętami; październik–listopad — obraz ptaka przy niebiańskim wodopoju. To lokalny system wiedzy, nie uniwersalny kalendarz wszystkich ludów rdzennych Australii.
+
+Źródła: Fuller, Anderson, Norris & Trudgett (2014), https://opus.lib.uts.edu.au/handle/10453/115981; Ngarrngga, https://www.ngarrngga.org/case-study/case-study-1-the-celestial-emu. Wszelkie terminy i treści należy zachowywać z proweniencją językową i poszanowaniem zasad społeczności.
