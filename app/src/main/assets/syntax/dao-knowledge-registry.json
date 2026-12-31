@@ -746,6 +746,19 @@
         "SRC-HEVELIUS-OU"
       ],
       "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "HERMOPOLITAN-OGDOAD",
+      "title": "Hermopolitańska Ósemka — egipska kosmogonia",
+      "domain": "EGYPTOLOGY",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Osiem pierwotnych bóstw w czterech parach personifikuje stan przed stworzeniem; warianty czwartej pary obejmują Tenem/Tenemet oraz późniejsze Amun/Amaunet.",
+      "caveat": "Nie utożsamiać z hermetyczną Ogdoadą jako Ósmą sferą ponad siedmioma sferami planetarnymi; zachować chronologię i warianty źródłowe.",
+      "source_refs": [
+        "SRC-EGYPT-OGDOAD-MUNICH",
+        "SRC-EGYPT-OGDOAD-UCL"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
     }
   ],
   "relations": [
@@ -963,6 +976,24 @@
       "relation_type": "HIS",
       "epistemic_status": "HISTORICAL_DESCRIPTION",
       "claim": "Pojęcie heimarmenē należy analizować w greckojęzycznym i egipskim kontekście późnoantycznych tekstów hermetycznych.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-EGYPT-HERMETIC-OGDOAD",
+      "from_id": "HERMOPOLITAN-OGDOAD",
+      "to_id": "OGDOAD",
+      "relation_type": "ANA",
+      "epistemic_status": "ANALOGY",
+      "claim": "Egipska grupa ośmiu bóstw i hermetyczna Ósma sfera dzielą nazwę i kontekst egipski, lecz oznaczają odmienne struktury; możliwe przetworzenie motywu wymaga dalszej analizy tekstowej.",
+      "source_review": "SOURCE_LINKED_COMPARATIVE_HYPOTHESIS"
+    },
+    {
+      "id": "REL-HERMETIC-SYNCRETISM-THOTH",
+      "from_id": "HERMETIC-SYNCRETISM",
+      "to_id": "HERMOPOLITAN-OGDOAD",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Thot był głównym bóstwem Khemenu/Hermopolis, ośrodka związanego z egipską kosmogonią Ósemki; kontekst ten należy odróżniać od bezpośredniej treści traktatów hermetycznych.",
       "source_review": "SOURCE_LINKED_RESEARCH_SEED"
     }
   ],
