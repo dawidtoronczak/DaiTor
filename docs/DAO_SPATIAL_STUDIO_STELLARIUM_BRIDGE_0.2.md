@@ -13,7 +13,7 @@ W aktualnej iteracji: obrót modelu, rzut prostokątny i stereograficzny, podsta
 Android ACTION_SEND przyjmuje text/plain i image/*. Kotlin kopiuje obrazy do prywatnego katalogu (limit 20 MiB), kolejkuje udostępnienie do gotowości WebView i wysyła zdarzenie syntax:share. Użytkownik może zapisać materiał jako SYNTAX-ASTRO/1.0. Brakujące wartości pozostają null; aplikacja nadawcy jest UNKNOWN, ponieważ sam kanał Android Share nie potwierdza jej tożsamości. To nie jest bezpośrednie API Stellarium.
 
 ## ChatGPT
-DAO udostępnia węzeł ChatGPT Companion: otwiera oficjalną stronę/aplikację i przygotowuje kontekst do ręcznego skopiowania. Nie osadza sesji ChatGPT ani nie używa subskrypcji ChatGPT jako API. Bezpieczna integracja API wymaga osobnego backendu/gateway i przechowywania sekretów poza APK.
+DAO udostępnia węzeł ChatGPT Companion: otwiera oficjalną stronę/aplikację oraz przekazuje przygotowany kontekst przez systemowy arkusz udostępniania Androida — użytkownik wybiera ChatGPT. Nie osadza sesji ChatGPT ani nie używa subskrypcji ChatGPT jako API. Bezpieczna integracja API wymaga osobnego backendu/gateway i przechowywania sekretów poza APK.
 
 ## Bezpieczeństwo i granice
 - Nie dodano szerokich uprawnień do pamięci ani lokalizacji.
@@ -28,3 +28,9 @@ node scripts/test-dao-spatial-studio.mjs
 node scripts/test-android-share-bridge.mjs
 node scripts/check-webview.mjs
 gradle --no-daemon :app:assembleDebug
+
+
+## Źródła klasyfikacji brył
+- Wolfram MathWorld, Archimedean Solid: https://mathworld.wolfram.com/ArchimedeanSolid.html
+- Wolfram MathWorld, Catalan Solid: https://mathworld.wolfram.com/CatalanSolid.html
+- Stanford Polyhedra: https://xenon.stanford.edu/~hwatheod/polyhedra/polyhedra.html
