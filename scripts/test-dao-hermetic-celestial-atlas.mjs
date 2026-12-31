@@ -31,6 +31,7 @@ assert.equal(atlas.hevelius.atlas_features.new_constellations_still_recognized.l
 assert.equal(atlas.hermetic_cosmology.concepts.find(x=>x.id==="OGDOAD").epistemic_status,"HISTORICAL_DESCRIPTION");
 assert.ok(atlas.source_catalog.length >= 13);
 assert.equal(new Set(atlas.source_catalog.map(s=>s.id)).size,atlas.source_catalog.length,"duplicate source IDs");
+assert.ok(atlas.source_catalog.some(s=>s.id==="SRC-CH-XIII"&&s.url),"canonical Corpus Hermeticum XIII source missing");
 const sourceIds = new Set(atlas.source_catalog.map(s=>s.id));
 for (const id of atlas.hermetic_cosmology.corpus_context.source_ids) assert.ok(sourceIds.has(id), "missing hermetic source "+id);
 for (const id of atlas.indigenous_astronomy.sources) assert.ok(sourceIds.has(id), "missing indigenous source "+id);
