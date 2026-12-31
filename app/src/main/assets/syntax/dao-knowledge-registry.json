@@ -723,14 +723,14 @@
     },
     {
       "id": "GAMILARAAY-EMU-SKY",
-      "title": "Gawarrgay — Niebiański Emu",
+      "title": "Gawarrgrgy / Gawarghoo — Niebiański Emu",
       "domain": "CULTURAL_ASTRONOMY",
       "epistemic_status": "TRADITIONAL_CLAIM",
-      "statement": "Regionalna tradycja astronomiczna Kamilaroi/Gamilaraay i Euahlayi odczytuje sylwetkę emu z ciemnych obszarów Drogi Mlecznej.",
-      "caveat": "Nazwy, warianty, kalendarze i dostępność wiedzy muszą zachować lokalną proweniencję i konsultację społeczności.",
+      "statement": "Regionalna tradycja Kamilaroi/Gamilaraay i Euahlayi odczytuje sylwetkę emu z ciemnych obszarów Drogi Mlecznej; powiązanie z ziemskim Dhinawan i cyklem sezonowym jest udokumentowane w opracowaniach etnoastronomicznych.",
+      "caveat": "Zachować źródłowe warianty Gawarrgrgy/Gawarghoo i odrębny wariant Wiradjuri Gugurmin; nie uogólniać na wszystkie społeczności ani nie publikować wiedzy ograniczonej.",
       "source_refs": [
-        "FULLER_2014",
-        "NGARRNGGA_EMU"
+        "SRC-FULLER-EMU-2014",
+        "SRC-NGARRNGGA-EMU"
       ],
       "source_review": "CURATED_SEED_SOURCE_LINKED"
     },
