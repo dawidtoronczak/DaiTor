@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+const manifest=fs.readFileSync("app/src/main/AndroidManifest.xml","utf8");
+const activity=fs.readFileSync("app/src/main/java/org/daitor/syntax/MainActivity.kt","utf8");
+const html=fs.readFileSync("app/src/main/assets/syntax/index.html","utf8");
+assert.match(manifest,/android:launchMode="singleTop"/);
+assert.match(manifest,/android:mimeType="text\/plain"/);
+assert.match(manifest,/android:mimeType="image\/\*"/);
+assert.match(activity,/Intent\.ACTION_SEND/);
+assert.match(activity,/MAX_SHARED_IMAGE_BYTES = 20L \* 1024L \* 1024L/);
+assert.match(activity,/InternalStoragePathHandler/);
+assert.match(activity,/syntax:share/);
+assert.match(activity,/MAX_SHARED_TEXT_CHARS = 20000/);
+assert.match(activity,/JSONObject\.quote/);
+assert.match(html,/window\.addEventListener\("syntax:share"/);
+assert.match(html,/daoAstroSave/);
+assert.match(html,/sourceVerified:false/);
+console.log("DAO Android Share Bridge: 12 assertions passed.");
