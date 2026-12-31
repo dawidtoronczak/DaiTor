@@ -12,10 +12,13 @@ while ((scriptMatch = scriptPattern.exec(html)) !== null) {
   new vm.Script(scriptMatch[2], { filename: file + "#inline-script-" + inlineCount });
 }
 if (inlineCount === 0) throw new Error("Nie znaleziono kompletnego skryptu inline.");
-const requiredIds = ["netuNodesList", "netuEdgesList", "axisMatrixView", "addNode", "addEdge", "buildAxisMatrix", "corpusSearch", "corpusTypeFilter", "corpusList", "corpusDetail", "nodeCorpora", "repDisplay", "repScript", "repLanguage", "repTranslit", "repIPA", "addRepresentation", "repInspect", "inspectRepresentation", "representationList", "trSourceProfile", "trTargetProfile", "trMapping", "trInput", "runTranslation", "trResult", "daoPerturbIndex", "daoPerturbDegrees", "runDaoDynamics", "daoDynamicsSummary", "daoDynamicsSvg", "daoDynamicsDetails"];
+const requiredIds = ["dao-studio", "daoGeometrySvg", "daoGeometryList", "daoAstroInbox", "daoAstroSave", "daoAiPanel", "daoCopyContext", "netuNodesList", "netuEdgesList", "axisMatrixView", "addNode", "addEdge", "buildAxisMatrix", "corpusSearch", "corpusTypeFilter", "corpusList", "corpusDetail", "nodeCorpora", "repDisplay", "repScript", "repLanguage", "repTranslit", "repIPA", "addRepresentation", "repInspect", "inspectRepresentation", "representationList", "trSourceProfile", "trTargetProfile", "trMapping", "trInput", "runTranslation", "trResult", "daoPerturbIndex", "daoPerturbDegrees", "runDaoDynamics", "daoDynamicsSummary", "daoDynamicsSvg", "daoDynamicsDetails"];
 for (const id of requiredIds) {
   if (!html.includes('id="' + id + '"')) throw new Error("Brak elementu HTML: " + id);
 }
+const spatialEngine = fs.readFileSync("app/src/main/assets/syntax/dao-spatial-studio.js", "utf8");
+new vm.Script(spatialEngine, { filename: "dao-spatial-studio.js" });
+if (!html.includes('<script src="dao-spatial-studio.js"></script>')) throw new Error("Brak DAO Spatial Studio w WebView.");
 const daoEngine = fs.readFileSync("app/src/main/assets/syntax/dao-node-dynamics.js", "utf8");
 new vm.Script(daoEngine, { filename: "dao-node-dynamics.js" });
 const repEngine = fs.readFileSync("app/src/main/assets/syntax/representation-engine.js", "utf8");
