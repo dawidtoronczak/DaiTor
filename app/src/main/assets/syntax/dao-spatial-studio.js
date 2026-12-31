@@ -104,7 +104,7 @@ $("daoGeometryList").addEventListener("click",e=>{const b=e.target.closest("[dat
 $("daoGeometryFamily").addEventListener("change",renderCatalogue);
 document.querySelectorAll("[data-rotate]").forEach(b=>b.addEventListener("click",()=>{rotation[b.dataset.rotate]+=.26;renderGeometry();}));
 document.querySelectorAll("[data-projection]").forEach(b=>b.addEventListener("click",()=>{projection=b.dataset.projection;document.querySelectorAll("[data-projection]").forEach(x=>x.classList.toggle("active",x===b));renderGeometry();}));
-$("daoSliceToggle").addEventListener("click",()=>{sliceOn=!sliceOn;$("daoSliceToggle").textContent="Przekrój: "+(sliceOn?"wł.":"wył.");renderGeometry();});$("daoSliceLevel").addEventListener("input",renderGeometry);
+$("daoSliceToggle").addEventListener("click",()=>{sliceOn=!sliceOn;$("daoSliceToggle").textContent="Przekrój: "+(sliceOn?"wł.":"wył.");renderGeometry();});$("daoSliceLevel").addEventListener("input",renderGeometry);$("daoMeshDensity").addEventListener("input",renderGeometry);
 document.querySelectorAll("[data-domain]").forEach(b=>b.addEventListener("click",()=>{domain=b.dataset.domain;document.querySelectorAll("[data-domain]").forEach(x=>x.classList.toggle("active",x===b));renderIntersection();}));
 document.querySelectorAll("[data-axis]").forEach(b=>b.addEventListener("click",()=>{axis=b.dataset.axis;document.querySelectorAll("[data-axis]").forEach(x=>x.classList.toggle("active",x===b));renderIntersection();}));
 document.querySelectorAll("[data-dao-app]").forEach(b=>b.addEventListener("click",()=>setApp(b.dataset.daoApp)));document.querySelectorAll("[data-dao-tool]").forEach(b=>b.addEventListener("click",()=>setTool(b.dataset.daoTool)));
