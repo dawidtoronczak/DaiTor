@@ -13,7 +13,7 @@ assert.match(activity,/InternalStoragePathHandler/);
 assert.match(activity,/syntax:share/);
 assert.match(activity,/MAX_SHARED_TEXT_CHARS = 20000/);
 assert.match(activity,/JSONObject\.quote/);
-assert.match(html,/window\.addEventListener\("syntax:share"/);
+assert.match(studio,/window\.addEventListener\("syntax:share"/);
 assert.match(html,/daoAstroSave/);
 assert.match(studio,/sourceVerified:false/);
 assert.match(activity,/fun openChatGPT\(\)/);
