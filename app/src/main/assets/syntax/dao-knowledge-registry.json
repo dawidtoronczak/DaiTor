@@ -863,6 +863,19 @@
         "dao-energy-materials:recycling"
       ],
       "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "DAO-INTERACTIVE-ATLAS",
+      "title": "Interaktywny atlas DAO",
+      "domain": "KNOWLEDGE_SYSTEMS",
+      "epistemic_status": "COMPUTATIONALLY_VERIFIED",
+      "statement": "Lokalny interfejs umożliwia wyszukiwanie i filtrowanie węzłów rejestru, podgląd jawnych relacji, ścieżek badawczych oraz eksplorację atlasu energii i protokołu Wu Wei.",
+      "caveat": "To interfejs eksploracyjny dla istniejących danych, nie pełny edytor grafu, baza źródeł ani system synchronizacji.",
+      "source_refs": [
+        "app/src/main/assets/syntax/index.html",
+        "app/src/main/assets/syntax/dao-interactive-atlas.js"
+      ],
+      "source_review": "IMPLEMENTED_AND_TESTED"
     }
   ],
   "relations": [
