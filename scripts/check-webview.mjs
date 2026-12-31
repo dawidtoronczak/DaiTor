@@ -3,11 +3,11 @@ import vm from "node:vm";
 
 const file = "app/src/main/assets/syntax/index.html";
 const html = fs.readFileSync(file, "utf8");
-const scriptPattern = /<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi;
+const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
 let scriptMatch;
 let inlineCount = 0;
 while ((scriptMatch = scriptPattern.exec(html)) !== null) {
-  if (/\\bsrc\\s*=/.test(scriptMatch[1])) continue;
+  if (/\bsrc\s*=/.test(scriptMatch[1])) continue;
   inlineCount += 1;
   new vm.Script(scriptMatch[2], { filename: file + "#inline-script-" + inlineCount });
 }
