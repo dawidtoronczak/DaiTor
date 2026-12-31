@@ -571,9 +571,10 @@
     },
     {
       "id": "SRC-CH-XIII",
-      "title": "Corpus Hermeticum XIII",
+      "title": "Corpus Hermeticum XIII — Rebirth",
       "type": "primary_text",
-      "supports": "Odrodzenie, nous, oczyszczenie i tradycja hermetycznej inicjacji."
+      "supports": "Odrodzenie, nous, oczyszczenie i tradycja hermetycznej inicjacji. Odrodzenie duchowe, dwanaście udręk materii, Nous i odniesienie do Ósmej.",
+      "url": "https://cswr.hds.harvard.edu/news/2026/07/07/corpus-hermeticum-xiii"
     },
     {
       "id": "SRC-NHC-VI6",
@@ -637,13 +638,6 @@
       "url": "https://mathshistory.st-andrews.ac.uk/BEA/hevelius_koopman_bea.pdf",
       "type": "academic_biography",
       "supports": "Udział Elisabethy w obserwacjach, redukcji danych i publikacji."
-    },
-    {
-      "id": "SRC-CH-XIII",
-      "title": "Corpus Hermeticum XIII — Rebirth",
-      "url": "https://cswr.hds.harvard.edu/news/2026/07/07/corpus-hermeticum-xiii",
-      "type": "academic_primary_text_commentary",
-      "supports": "Odrodzenie duchowe, dwanaście udręk materii, Nous i odniesienie do Ósmej."
     },
     {
       "id": "SRC-FULLER-EMU-2014",
