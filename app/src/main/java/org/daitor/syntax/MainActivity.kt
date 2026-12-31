@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -34,6 +35,7 @@ class MainActivity : Activity() {
             settings.domStorageEnabled = true
             settings.allowFileAccess = false
             settings.allowContentAccess = false
+            addJavascriptInterface(DaoShareBridge(), "DAOAndroid")
             webViewClient = object : WebViewClient() {
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) =
                     assetLoader.shouldInterceptRequest(request.url)
@@ -133,6 +135,20 @@ class MainActivity : Activity() {
         if (::syntaxView.isInitialized) syntaxView.destroy()
         super.onDestroy()
     }
+    private inner class DaoShareBridge {
+        @JavascriptInterface
+        fun shareText(text: String) {
+            if (text.isBlank() || text.length > MAX_SHARED_TEXT_CHARS) return
+            runOnUiThread {
+                val share = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, text)
+                }
+                startActivity(Intent.createChooser(share, "Przekaż kontekst DAO"))
+            }
+        }
+    }
+
     private companion object {
         const val MAX_SHARED_IMAGE_BYTES = 20L * 1024L * 1024L
         const val MAX_SHARED_TEXT_CHARS = 20000
