@@ -28,8 +28,8 @@ function convexFaces(v){const groups=new Map(),eps=1e-5;for(let i=0;i<v.length;i
 }
 function shapeVertices(id){
  let v=baseVertices(id);if(v)return v;
- const trunc={"truncated-tetrahedron":"tetrahedron","truncated-cube":"cube","truncated-octahedron":"octahedron","truncated-dodecahedron":"dodecahedron","truncated-icosahedron":"icosahedron"};
- if(trunc[id])return truncateVertices(baseVertices(trunc[id]),1/(2+Math.SQRT2));
+ const trunc={"truncated-tetrahedron":["tetrahedron",1/3],"truncated-cube":["cube",1/(2+Math.SQRT2)],"truncated-octahedron":["octahedron",1/3],"truncated-dodecahedron":["dodecahedron",1/(2+Math.sqrt(3))],"truncated-icosahedron":["icosahedron",1/(2+Math.sqrt((5+Math.sqrt(5))/2))]};
+ if(trunc[id])return truncateVertices(baseVertices(trunc[id][0]),trunc[id][1]);
  const rect={"cuboctahedron":"cube","icosidodecahedron":"dodecahedron"};if(rect[id])return rectifyVertices(baseVertices(rect[id]));
  const tri={"small-rhombicuboctahedron":"cube","truncated-cuboctahedron":"cube","truncated-icosidodecahedron":"dodecahedron","small-rhombicosidodecahedron":"dodecahedron"};if(tri[id])return truncateVertices(baseVertices(tri[id]),.18);
  return null;
