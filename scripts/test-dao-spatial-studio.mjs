@@ -4,6 +4,8 @@ const require=createRequire(import.meta.url);
 const engine=require("../app/src/main/assets/syntax/dao-spatial-studio.js");
 const byId=id=>engine.catalogue.find(x=>x.id===id);
 assert.equal(engine.catalogue.filter(x=>x.family==="platonic").length,5);
+assert.equal(engine.catalogue.filter(x=>x.family==="archimedean").length,13);
+assert.equal(engine.catalogue.filter(x=>x.family==="catalan").length,13);
 assert.equal(byId("cube").v-byId("cube").e+byId("cube").f,2);
 assert.equal(byId("tesseract").dimension,4);
 assert.equal(byId("torus").euler,0);
