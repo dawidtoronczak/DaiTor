@@ -22,7 +22,7 @@ assert.ok(engine.createGeometry("cube").includes("<line"));
 assert.ok(engine.createGeometry("metatrons-cube").includes("<circle"));
 assert.ok(engine.createGeometry("sierpinski-carpet").includes("<rect"));
 const obs=engine.normalizeShare({text:"Orion",mimeType:"text/plain",receivedAt:123});
-assert.equal(obs.schema,"SYNTAX-ASTRO/1.0");
+assert.equal(obs.schema,"SYNTAX-ASTRO/1.1");
 assert.equal(obs.source.application,"UNKNOWN");
 assert.equal(obs.coordinates.raDeg,null);
 assert.equal(obs.rawText,"Orion");

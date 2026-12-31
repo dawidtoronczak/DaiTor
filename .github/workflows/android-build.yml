@@ -49,6 +49,8 @@ jobs:
         run: node scripts/test-dao-interactive-atlas.mjs
       - name: Test DAO Spatial Studio
         run: node scripts/test-dao-spatial-studio.mjs
+      - name: Test DAO Geometry Lab and AI gateway
+        run: node scripts/test-dao-geometry-lab.mjs
       - name: Test Android Share Bridge
         run: node scripts/test-android-share-bridge.mjs
       - name: Validate independent corpus registry
