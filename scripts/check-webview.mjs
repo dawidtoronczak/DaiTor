@@ -3,11 +3,15 @@ import vm from "node:vm";
 
 const file = "app/src/main/assets/syntax/index.html";
 const html = fs.readFileSync(file, "utf8");
-const start = html.indexOf("<script>");
-const end = html.indexOf("</script>", start);
-if (start < 0 || end < 0) throw new Error("Nie znaleziono kompletnego skryptu inline.");
-const source = html.slice(start + "<script>".length, end);
-new vm.Script(source, { filename: file + "#inline-script" });
+const scriptPattern = /<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi;
+let scriptMatch;
+let inlineCount = 0;
+while ((scriptMatch = scriptPattern.exec(html)) !== null) {
+  if (/\\bsrc\\s*=/.test(scriptMatch[1])) continue;
+  inlineCount += 1;
+  new vm.Script(scriptMatch[2], { filename: file + "#inline-script-" + inlineCount });
+}
+if (inlineCount === 0) throw new Error("Nie znaleziono kompletnego skryptu inline.");
 const requiredIds = ["netuNodesList", "netuEdgesList", "axisMatrixView", "addNode", "addEdge", "buildAxisMatrix", "corpusSearch", "corpusTypeFilter", "corpusList", "corpusDetail", "nodeCorpora", "repDisplay", "repScript", "repLanguage", "repTranslit", "repIPA", "addRepresentation", "repInspect", "inspectRepresentation", "representationList", "trSourceProfile", "trTargetProfile", "trMapping", "trInput", "runTranslation", "trResult", "daoPerturbIndex", "daoPerturbDegrees", "runDaoDynamics", "daoDynamicsSummary", "daoDynamicsSvg", "daoDynamicsDetails"];
 for (const id of requiredIds) {
   if (!html.includes('id="' + id + '"')) throw new Error("Brak elementu HTML: " + id);
