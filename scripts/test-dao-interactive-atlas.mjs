@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
 const engine=require("../app/src/main/assets/syntax/dao-interactive-atlas.js");
 const registry=JSON.parse(fs.readFileSync("app/src/main/assets/syntax/dao-knowledge-registry.json","utf8"));
 const energy=JSON.parse(fs.readFileSync("app/src/main/assets/syntax/dao-energy-materials.json","utf8"));
