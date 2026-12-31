@@ -30,3 +30,11 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`
 To jest pierwsza powłoka aplikacji. Baza danych nadal korzysta z localStorage WebView; Room/SQLite, synchronizacja dwukierunkowa, podpisywanie wydania i mechanizm aktualizacji nie są jeszcze wdrożone. Przed instalacją na telefonie należy wykonać i sprawdzić build w GitHub Actions.
 
 Package ID wydania: `org.daitor.syntax`. Wariant debug ma sufiks `.debug`.
+
+## DAO — zintegrowana mapa wiedzy 0.1
+
+- Rejestr modułów, węzłów wiedzy, relacji i ścieżek badawczych: `app/src/main/assets/syntax/dao-knowledge-registry.json`.
+- Odczytowy silnik integracyjny WebView: `dao-knowledge-integration.js` (`window.SyntaxDaoKnowledge`).
+- Specyfikacja i granice epistemiczne: `docs/DAO_INTEGRATED_KNOWLEDGE_ARCHITECTURE_0.1.md`.
+- Test integralności rejestru: `node scripts/test-dao-knowledge-integration.mjs`.
+- Rejestr rozróżnia implementacje w `main`, scalone moduły, otwarte PR-y i zadania badawcze. Nie oznacza otwartych PR-ów jako funkcji wdrożonych.
