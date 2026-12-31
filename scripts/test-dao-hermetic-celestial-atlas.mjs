@@ -14,6 +14,8 @@ assert.ok(audit.research_track_count >= 7);
 assert.equal(db.getModule("HERMETIC-CELESTIAL-ATLAS").state,"SPECIFICATION");
 assert.ok(db.getKnowledgeNode("HEIMARMENE"));
 assert.ok(db.getKnowledgeNode("OGDOAD"));
+assert.ok(db.getKnowledgeNode("HERMOPOLITAN-OGDOAD"));
+assert.equal(db.getRelationsFor("HERMOPOLITAN-OGDOAD").find(r=>r.id==="REL-EGYPT-HERMETIC-OGDOAD").relation_type,"ANA");
 assert.ok(db.getKnowledgeNode("ANTHROPOS"));
 assert.ok(db.getKnowledgeNode("SOUL-ASCENT"));
 assert.ok(db.getKnowledgeNode("PTOLEMAIC-48"));
