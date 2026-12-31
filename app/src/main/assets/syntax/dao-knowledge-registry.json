@@ -1,0 +1,805 @@
+{
+  "schema_version": "0.1.0",
+  "dataset_id": "DAO-INTEGRATED-KNOWLEDGE-MAP-001",
+  "status": "initial_integrated_registry",
+  "language": "pl",
+  "policy": {
+    "single_source_of_truth": "Knowledge nodes are stored once; modules, catalogues and views reference stable IDs.",
+    "epistemic_separation": true,
+    "analogy_is_not_causation": true,
+    "symbolic_correspondence_is_not_physical_equivalence": true,
+    "unknown_is_not_zero": true,
+    "no_inferred_weights": true,
+    "no_external_network_required": true,
+    "source_review": "Scientific and historical claims without curated primary references remain flagged SOURCE_REVIEW_REQUIRED."
+  },
+  "module_states": [
+    "IMPLEMENTED",
+    "MERGED_MODULE",
+    "OPEN_PULL_REQUEST",
+    "SPECIFICATION",
+    "RESEARCH_BACKLOG",
+    "INVENTORY_ONLY"
+  ],
+  "epistemic_statuses": [
+    "MATHEMATICAL_DEFINITION",
+    "COMPUTATIONALLY_VERIFIED",
+    "SCIENTIFIC_MODEL",
+    "HISTORICAL_DESCRIPTION",
+    "TRADITIONAL_CLAIM",
+    "HYPOTHESIS",
+    "INTERPRETATION",
+    "ANALOGY",
+    "UNVERIFIED"
+  ],
+  "modules": [
+    {
+      "id": "DAO-NODE-DYNAMICS",
+      "name": "DAO Node Dynamics Engine",
+      "state": "IMPLEMENTED",
+      "version": "0.1.0",
+      "entry_points": [
+        "app/src/main/assets/syntax/dao-node-dynamics.js",
+        "docs/DAO_NODE_DYNAMICS_ENGINE_0.1.md"
+      ],
+      "depends_on": [],
+      "note": "Statyczna geometria pierścienia 12 węzłów i pomiar pojedynczego zaburzenia; bez modelu siłowego."
+    },
+    {
+      "id": "KNOWLEDGE-ARCHITECTURE",
+      "name": "Architektura wiedzy",
+      "state": "SPECIFICATION",
+      "version": "0.1",
+      "entry_points": [
+        "docs/SYNTAX_KNOWLEDGE_ARCHITECTURE_0.1.md",
+        "app/src/main/assets/syntax/knowledge-schema.json"
+      ],
+      "depends_on": [],
+      "note": "Model węzłów, katalogów, relacji, źródeł i pochodzenia."
+    },
+    {
+      "id": "CORPUS-REGISTRY",
+      "name": "Rejestr niezależnych korpusów",
+      "state": "IMPLEMENTED",
+      "version": "0.2",
+      "entry_points": [
+        "app/src/main/assets/syntax/corpus-registry.json",
+        "scripts/check-corpora.mjs"
+      ],
+      "depends_on": [
+        "KNOWLEDGE-ARCHITECTURE"
+      ],
+      "note": "Korpusy pozostają odrębne; wagi i rankingi są odroczone."
+    },
+    {
+      "id": "HERMETIC-KNOWLEDGE",
+      "name": "Pakiet wiedzy hermetycznej",
+      "state": "MERGED_MODULE",
+      "version": "0.1.0",
+      "entry_points": [
+        "app/src/main/assets/syntax/hermetic-knowledge-pack.json",
+        "app/src/main/assets/syntax/hermetic-knowledge-engine.js",
+        "scripts/test-hermetic-knowledge.mjs"
+      ],
+      "depends_on": [
+        "CORPUS-REGISTRY"
+      ],
+      "note": "PR #17 scalony; OHM, Golden Dawn, B.O.T.A. i Thelema są rozdzielone."
+    },
+    {
+      "id": "PERIODIC-STRUCTURE-ATLAS",
+      "name": "Periodic Structure Atlas",
+      "state": "OPEN_PULL_REQUEST",
+      "version": "0.1",
+      "entry_points": [
+        "PR #16",
+        "feature/periodic-structure-atlas-psa"
+      ],
+      "depends_on": [
+        "KNOWLEDGE-ARCHITECTURE"
+      ],
+      "note": "118 pierwiastków, izotopy i Room schema v2 są w otwartym PR; nie są jeszcze częścią main."
+    },
+    {
+      "id": "COSMIC-SUPEREGO",
+      "name": "Cosmic Superego Engine",
+      "state": "OPEN_PULL_REQUEST",
+      "version": "0.1.0",
+      "entry_points": [
+        "PR #15",
+        "feature/cosmic-superego-engine-0.1"
+      ],
+      "depends_on": [
+        "CORPUS-REGISTRY",
+        "DAO-NODE-DYNAMICS"
+      ],
+      "note": "Geometria hybrydowa, 13 kotwic, dwa korpusy i wariant korespondencji tarota; symboliczna wizualizacja."
+    },
+    {
+      "id": "UNIFIED-WORKSPACE",
+      "name": "Unified Workspace / COSMOS",
+      "state": "OPEN_PULL_REQUEST",
+      "version": "0.3",
+      "entry_points": [
+        "PR #14",
+        "feat/syntax-unified-workspace-cosmos-0.3"
+      ],
+      "depends_on": [
+        "KNOWLEDGE-ARCHITECTURE"
+      ],
+      "note": "Powłoka workspace i renderer demonstracyjny; nie jest jeszcze planetarium."
+    },
+    {
+      "id": "DELTA-PROJECTION",
+      "name": "Keter–Stellarium Delta Projection",
+      "state": "OPEN_PULL_REQUEST",
+      "version": "0.1",
+      "entry_points": [
+        "PR #7",
+        "feat/delta-projection-engine-keter-stellarium"
+      ],
+      "depends_on": [
+        "DAO-NODE-DYNAMICS"
+      ],
+      "note": "Wymaga jawnej kalibracji układów odniesienia i jednostek."
+    },
+    {
+      "id": "STELLARIUM-SHARE",
+      "name": "Android Stellarium Share Bridge",
+      "state": "OPEN_PULL_REQUEST",
+      "version": "1.0",
+      "entry_points": [
+        "PR #6",
+        "feat/android-stellarium-share-bridge"
+      ],
+      "depends_on": [
+        "UNIFIED-WORKSPACE"
+      ],
+      "note": "Udostępnianie danych przez Android Share; bez automatycznego rozpoznawania źródła."
+    },
+    {
+      "id": "BALANCED-TERNARY",
+      "name": "Balanced Ternary Codec",
+      "state": "OPEN_PULL_REQUEST",
+      "version": "0.1",
+      "entry_points": [
+        "PR #8",
+        "feat/balanced-ternary-codec"
+      ],
+      "depends_on": [
+        "KNOWLEDGE-ARCHITECTURE"
+      ],
+      "note": "Kodowanie liczb całkowitych w cyfrach -1, 0, +1; PR wymaga osobnego przeglądu."
+    },
+    {
+      "id": "HYDROGEN-CYCLE",
+      "name": "Hydrogen Cycle Engine",
+      "state": "RESEARCH_BACKLOG",
+      "version": "0.1-proposed",
+      "entry_points": [
+        "DAO knowledge map"
+      ],
+      "depends_on": [
+        "PERIODIC-STRUCTURE-ATLAS"
+      ],
+      "note": "Stany H/H2/H+, plazma, izotopy, przemiany kosmiczne i geochemiczne."
+    },
+    {
+      "id": "SOLAR-SYSTEM-ORIGIN",
+      "name": "Solar System Origin & Migration",
+      "state": "RESEARCH_BACKLOG",
+      "version": "0.1-proposed",
+      "entry_points": [
+        "DAO knowledge map"
+      ],
+      "depends_on": [
+        "HYDROGEN-CYCLE",
+        "PERIODIC-STRUCTURE-ATLAS"
+      ],
+      "note": "Dysk protoplanetarny, linia śniegu, migracja olbrzymów, Pas Planetoid, Kuipera i Obłok Oorta."
+    },
+    {
+      "id": "PLANETARY-RING-FIELD",
+      "name": "Planetary Ring & Field Engine",
+      "state": "RESEARCH_BACKLOG",
+      "version": "0.1-proposed",
+      "entry_points": [
+        "DAO knowledge map"
+      ],
+      "depends_on": [
+        "HYDROGEN-CYCLE",
+        "SOLAR-SYSTEM-ORIGIN"
+      ],
+      "note": "Pierścienie cząstek, magnetosfery, prądy pierścieniowe, rezonanse i wymiana z księżycami."
+    },
+    {
+      "id": "CELESTIAL-COORDINATES",
+      "name": "Celestial Coordinate Engine",
+      "state": "RESEARCH_BACKLOG",
+      "version": "0.1-proposed",
+      "entry_points": [
+        "DAO knowledge map"
+      ],
+      "depends_on": [
+        "UNIFIED-WORKSPACE"
+      ],
+      "note": "Ekliptyka, współrzędne obserwatora, zodiak tropikalny i granice konstelacji."
+    },
+    {
+      "id": "CHEMISTRY-GEOCHEMISTRY",
+      "name": "Chemistry & Geochemistry Atlas",
+      "state": "RESEARCH_BACKLOG",
+      "version": "0.1-proposed",
+      "entry_points": [
+        "DAO knowledge map"
+      ],
+      "depends_on": [
+        "PERIODIC-STRUCTURE-ATLAS",
+        "HYDROGEN-CYCLE"
+      ],
+      "note": "Rodziny pierwiastków, REE, związki, minerały, redoks, chemia koordynacyjna i obieg wodoru."
+    },
+    {
+      "id": "CHALDEAN-HISTORY",
+      "name": "Korpus mezopotamski i porządek chaldejski",
+      "state": "INVENTORY_ONLY",
+      "version": "0.1",
+      "entry_points": [
+        "app/src/main/assets/syntax/corpus-registry.json"
+      ],
+      "depends_on": [
+        "CORPUS-REGISTRY"
+      ],
+      "note": "Korpus istnieje jako kontener; rekonstrukcja źródeł, wariantów i datowania pozostaje zadaniem badawczym."
+    },
+    {
+      "id": "COMPARATIVE-SYMBOLIC",
+      "name": "Korpusy porównawcze: kabała, języki literowo-liczbowe i Chiny",
+      "state": "INVENTORY_ONLY",
+      "version": "0.1",
+      "entry_points": [
+        "app/src/main/assets/syntax/corpus-registry.json",
+        "app/src/main/assets/syntax/hermetic-knowledge-pack.json"
+      ],
+      "depends_on": [
+        "CORPUS-REGISTRY",
+        "HERMETIC-KNOWLEDGE"
+      ],
+      "note": "Gematria, izopsefia, abżad, I Ching, Luoshu, Wu Xing i tradycje religijne pozostają osobnymi zbiorami."
+    }
+  ],
+  "knowledge_nodes": [
+    {
+      "id": "DAO-RING-12",
+      "title": "Pierścień 12 węzłów DAO",
+      "domain": "GEOMETRY",
+      "epistemic_status": "COMPUTATIONALLY_VERIFIED",
+      "statement": "Dwanaście równomiernych węzłów na okręgu jednostkowym ma odstęp 30 stopni; pojedyncze przesunięcie o 5 stopni daje luki 25 i 35 stopni oraz dziesięć luk po 30 stopni.",
+      "caveat": "Model statycznej geometrii; nie dowodzi stabilności dynamicznej ani fizycznego mechanizmu pierścieni.",
+      "source_refs": [
+        "docs/DAO_NODE_DYNAMICS_ENGINE_0.1.md"
+      ],
+      "source_review": "IMPLEMENTED_AND_TESTED"
+    },
+    {
+      "id": "ZODIAC-TROPICAL-RING",
+      "title": "Tropikalny pierścień dwunastu znaków",
+      "domain": "ASTRONOMY_MATHEMATICS",
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "statement": "Zodiak tropikalny dzieli ekliptykę na dwanaście równych sektorów po 30 stopni, liczonych od punktu równonocy wiosennej.",
+      "caveat": "Znaki tropikalne nie są tym samym co rzeczywiste konstelacje; konstelacje mają nierówne granice, a ekliptyka przecina również Wężownika.",
+      "source_refs": [
+        "project_conversation:zodiac-and-ecliptic"
+      ],
+      "source_review": "PRIMARY_ASTRONOMY_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "HYDROGEN-COSMIC-ORIGIN",
+      "title": "Pierwotne powstanie wodoru",
+      "domain": "COSMOLOGY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Wodór jest najlżejszym i najpowszechniejszym pierwiastkiem; jego jądra powstały we wczesnym Wszechświecie, a neutralne atomy uformowały się po rekombinacji.",
+      "caveat": "Dokładne proporcje izotopów i szczegóły nukleosyntezy wymagają wersjonowanych źródeł kosmologicznych.",
+      "source_refs": [
+        "project_conversation:hydrogen-cosmic-cycle"
+      ],
+      "source_review": "PRIMARY_COSMOLOGY_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "HYDROGEN-PHASES",
+      "title": "Stany i fazy wodoru",
+      "domain": "PHYSICS_CHEMISTRY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Wodór występuje jako atomowy H, cząsteczkowy H2, jon H+, plazma oraz w skrajnych warunkach jako gęsta faza przewodząca lub metaliczna.",
+      "caveat": "Nie jest to jeden obowiązkowy cykl fazowy; stan zależy od temperatury, ciśnienia, gęstości, promieniowania i składu środowiska.",
+      "source_refs": [
+        "project_conversation:hydrogen-phases"
+      ],
+      "source_review": "PRIMARY_PHYSICS_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "SOLAR-MAGNETIC-CYCLE",
+      "title": "Magnetyczny cykl Słońca",
+      "domain": "ASTROPHYSICS",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Cykl plam słonecznych trwa średnio około 11 lat; pełny cykl magnetyczny z odwróceniem i powrotem polaryzacji ma około 22 lata.",
+      "caveat": "Cykle aktywności nie tworzą pierścieni materii na orbicie Pasa Planetoid.",
+      "source_refs": [
+        "project_conversation:solar-activity"
+      ],
+      "source_review": "PRIMARY_SOLAR_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "SOLAR-CME-HELIO",
+      "title": "Rozbłyski, CME i heliosfera",
+      "domain": "ASTROPHYSICS",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Koronalne wyrzuty masy przenoszą plazmę i pole magnetyczne; wiatr słoneczny współtworzy heliosferę.",
+      "caveat": "Nie ma podstaw, by utożsamiać orbitę Pasa Planetoid z granicą CME lub heliosfery.",
+      "source_refs": [
+        "project_conversation:solar-cme-heliosphere"
+      ],
+      "source_review": "PRIMARY_SOLAR_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "PROTO-SOLAR-DISK",
+      "title": "Dysk protoplanetarny Słońca",
+      "domain": "PLANETARY_SCIENCE",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Słońce i planety powstały z tego samego zapadającego się obłoku i otaczającego młodą gwiazdę dysku gazowo-pyłowego.",
+      "caveat": "Planety olbrzymy nie są wcześniejszymi cyklami Słońca; są współpowstałymi składnikami układu.",
+      "source_refs": [
+        "project_conversation:solar-system-origin"
+      ],
+      "source_review": "PRIMARY_PLANETARY_SCIENCE_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "SNOW-LINE",
+      "title": "Linia śniegu w dysku protoplanetarnym",
+      "domain": "PLANETARY_SCIENCE",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Linia śniegu jest zależnym od czasu i warunków obszarem dysku, poza którym woda może skuteczniej kondensować jako lód.",
+      "caveat": "Nie jest stałą, ostrą granicą i nie pokrywa się automatycznie z dzisiejszym Pasem Planetoid.",
+      "source_refs": [
+        "project_conversation:snow-line"
+      ],
+      "source_review": "PRIMARY_PLANETARY_SCIENCE_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "ASTEROID-BELT",
+      "title": "Pas Planetoid",
+      "domain": "PLANETARY_SCIENCE",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Pas Planetoid jest populacją ciał skalistych, metalicznych i węglowych; część obiektów zawiera minerały uwodnione i związki lotne.",
+      "caveat": "Nie jest jednolitym pasem lodowym ani granicą wybuchów Słońca.",
+      "source_refs": [
+        "project_conversation:asteroid-belt-composition"
+      ],
+      "source_review": "PRIMARY_PLANETARY_SCIENCE_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "KUIPER-BELT",
+      "title": "Pas Kuipera",
+      "domain": "PLANETARY_SCIENCE",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Pas Kuipera zawiera liczne lodowe i skaliste małe ciała za orbitą Neptuna.",
+      "caveat": "To odrębna populacja dynamiczna, a nie fizyczna powłoka wodoru.",
+      "source_refs": [
+        "project_conversation:kuiper-belt"
+      ],
+      "source_review": "PRIMARY_PLANETARY_SCIENCE_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "OORT-CLOUD",
+      "title": "Obłok Oorta",
+      "domain": "PLANETARY_SCIENCE",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Obłok Oorta jest hipotetycznym, bardzo odległym rezerwuarem ciał kometarnych, którego formowanie wiąże się z rozpraszaniem planetozymali przez planety olbrzymy i późniejszymi perturbacjami galaktycznymi.",
+      "caveat": "Nie jest dowiedzionym wcześniejszym cyklem Słońca; jest pozostałością dynamiki wczesnego Układu Słonecznego.",
+      "source_refs": [
+        "project_conversation:oort-cloud-origin"
+      ],
+      "source_review": "PRIMARY_PLANETARY_SCIENCE_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "GIANT-PLANET-DYNAMICS",
+      "title": "Jowisz i Saturn w migracji planetarnej",
+      "domain": "PLANETARY_SCIENCE",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Oddziaływania grawitacyjne planet olbrzymów kształtowały orbity i rozkład wielu małych ciał w Układzie Słonecznym.",
+      "caveat": "Szczegóły migracji, chronologii i modeli pozostają przedmiotem badań; należy zapisywać wariant modelu.",
+      "source_refs": [
+        "project_conversation:giant-planets-migration"
+      ],
+      "source_review": "PRIMARY_PLANETARY_SCIENCE_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "SATURN-METALLIC-HYDROGEN",
+      "title": "Wodór w głębi Saturna",
+      "domain": "PLANETARY_PHYSICS",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "W głębokim wnętrzu Saturna wodór pod wysokim ciśnieniem występuje w gęstych fazach, w tym przewodzących, związanych z generowaniem pola magnetycznego.",
+      "caveat": "Nie utożsamiać wodoru metalicznego we wnętrzu z lodem wodnym pierścieni.",
+      "source_refs": [
+        "project_conversation:saturn-interior"
+      ],
+      "source_review": "PRIMARY_PLANETARY_PHYSICS_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "SATURN-PARTICULATE-RINGS",
+      "title": "Pierścienie materialne Saturna",
+      "domain": "PLANETARY_PHYSICS",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Główne pierścienie Saturna składają się przede wszystkim z cząstek lodu wodnego o szerokim rozkładzie rozmiarów.",
+      "caveat": "Pierścienie nie są strukturą złożoną z gazowego wodoru i nie tworzą samej przestrzeni.",
+      "source_refs": [
+        "project_conversation:saturn-rings"
+      ],
+      "source_review": "PRIMARY_PLANETARY_PHYSICS_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "ENCELADUS-E-RING",
+      "title": "Enceladus i pierścień E",
+      "domain": "PLANETARY_PHYSICS",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Gejzery Enceladusa dostarczają wodę, lód i związki chemiczne, które zasilają otoczenie Saturna i jego pierścień E.",
+      "caveat": "Należy rozdzielać transport cząstek lodu, pary wodnej i produktów jonizacji.",
+      "source_refs": [
+        "project_conversation:enceladus-e-ring"
+      ],
+      "source_review": "PRIMARY_PLANETARY_PHYSICS_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "MAGNETOSPHERIC-PLASMA",
+      "title": "Magnetosfery i plazmowe torusy",
+      "domain": "SPACE_PHYSICS",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Pole magnetyczne planety organizuje ruch naładowanych cząstek; w magnetosferach mogą powstawać populacje plazmy i prądy pierścieniowe.",
+      "caveat": "Prąd pierścieniowy plazmy nie jest tym samym co materialny pierścień lodowy.",
+      "source_refs": [
+        "project_conversation:magnetosphere-ring-current"
+      ],
+      "source_review": "PRIMARY_SPACE_PHYSICS_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "PLANETARY-FAMILIES",
+      "title": "Rodziny planetarne",
+      "domain": "PLANETARY_SCIENCE",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Planety można klasyfikować według budowy na skaliste, gazowe olbrzymy i lodowe olbrzymy, z osobnym uwzględnieniem planet karłowatych i małych ciał.",
+      "caveat": "Klasyfikacje składu, struktury i dynamiki są różnymi osiami i nie powinny być mieszane.",
+      "source_refs": [
+        "project_conversation:planetary-families"
+      ],
+      "source_review": "PRIMARY_PLANETARY_SCIENCE_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "ELEMENTS-118",
+      "title": "Układ okresowy 118 pierwiastków",
+      "domain": "CHEMISTRY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Współczesny układ okresowy obejmuje 118 uznanych pierwiastków chemicznych, uporządkowanych według liczby atomowej.",
+      "caveat": "Konfiguracje elektronowe i własności najcięższych pierwiastków mogą być przewidywane, a nie bezpośrednio zmierzone.",
+      "source_refs": [
+        "PR #16: Periodic Structure Atlas"
+      ],
+      "source_review": "OPEN_PR_VALIDATION_AND_PRIMARY_REFERENCES"
+    },
+    {
+      "id": "REE-FAMILY",
+      "title": "Lantanowce i pierwiastki ziem rzadkich",
+      "domain": "CHEMISTRY_GEOCHEMISTRY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Lantanowce tworzą serię pierwiastków bloku f; pojęcie REE bywa szersze i obejmuje także skand oraz itr.",
+      "caveat": "Lantanowce i REE nie są pojęciami całkowicie tożsamymi.",
+      "source_refs": [
+        "project_conversation:lanthanides-REE"
+      ],
+      "source_review": "PRIMARY_CHEMISTRY_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "GEOCHEM-HYDROGEN",
+      "title": "Wodór w obiegu geochemicznym Ziemi",
+      "domain": "EARTH_SCIENCE",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "statement": "Wodór występuje w wodzie, minerałach uwodnionych, związkach organicznych, gazach i głębokich rezerwuarach Ziemi; jego obieg obejmuje reakcje woda–skała i procesy biologiczne.",
+      "caveat": "Wielkość i rozkład rezerwuarów głębokiego wnętrza, w tym jądra, pozostają niepewne.",
+      "source_refs": [
+        "project_conversation:geochemical-hydrogen"
+      ],
+      "source_review": "PRIMARY_GEOCHEMISTRY_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "CHALDEAN-ORDER",
+      "title": "Porządek chaldejski planet",
+      "domain": "HISTORY_OF_ASTRONOMY",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Tradycyjna kolejność planetarnych sfer geocentrycznych to Saturn, Jowisz, Mars, Słońce, Wenus, Merkury i Księżyc.",
+      "caveat": "To historyczny porządek kosmologiczny, nie współczesna klasyfikacja fizyczna ani kolejność odległości heliocentrycznych.",
+      "source_refs": [
+        "project_conversation:chaldean-order"
+      ],
+      "source_review": "PRIMARY_HISTORICAL_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "SEPHIROTIC-TREE",
+      "title": "Drzewo sefirot",
+      "domain": "HISTORY_OF_RELIGION",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Drzewo sefirot jest historycznym modelem teozoficznym i mistycznym w tradycjach kabały, z licznymi wariantami interpretacji i diagramów.",
+      "caveat": "Nie jest fizyczną mapą planet ani strukturą anatomiczną.",
+      "source_refs": [
+        "project_conversation:qabalah-tree"
+      ],
+      "source_review": "PRIMARY_HISTORICAL_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "HERMETIC-CORRESPONDENCES",
+      "title": "Korespondencje kabały hermetycznej",
+      "domain": "HISTORY_OF_ESOTERICISM",
+      "epistemic_status": "TRADITIONAL_CLAIM",
+      "statement": "Szkoły hermetyczne rozwijały własne tabele korespondencji między literami, tarotem, planetami, znakami i sefirotami.",
+      "caveat": "Warianty Golden Dawn, B.O.T.A., Thelemy i innych szkół muszą pozostać odrębne; nie istnieje jedna uniwersalna tabela.",
+      "source_refs": [
+        "app/src/main/assets/syntax/hermetic-knowledge-pack.json",
+        "PR #17"
+      ],
+      "source_review": "SCHOOL_SPECIFIC_SOURCE_REVIEW"
+    },
+    {
+      "id": "LETTER-NUMBER-SYSTEMS",
+      "title": "Gematria, izopsefia i abżad",
+      "domain": "LANGUAGES_SEMIOTICS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Różne tradycje przypisywały wartości liczbowe literom; systemy hebrajski, grecki i arabski mają własne zasady, warianty i chronologie.",
+      "caveat": "Nie wolno traktować ich jako jednego uniwersalnego szyfru ani zakładać identycznych wartości między alfabetami.",
+      "source_refs": [
+        "app/src/main/assets/syntax/corpus-registry.json"
+      ],
+      "source_review": "PRIMARY_LINGUISTIC_AND_HISTORICAL_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "BALANCED-TERNARY",
+      "title": "System ternarny zrównoważony",
+      "domain": "MATHEMATICS_COMPUTATION",
+      "epistemic_status": "MATHEMATICAL_DEFINITION",
+      "statement": "System pozycyjny o podstawie 3 wykorzystujący cyfry -1, 0 i +1; każda liczba całkowita ma skończoną reprezentację.",
+      "caveat": "Kodowanie liczb nie oznacza, że wszystkie procesy fizyczne są ternarne.",
+      "source_refs": [
+        "app/src/main/assets/syntax/knowledge-seed.json",
+        "PR #8"
+      ],
+      "source_review": "IMPLEMENTATION_AND_MATHEMATICAL_REFERENCE_REVIEW"
+    },
+    {
+      "id": "CHINESE-CLASSICAL-SYSTEMS",
+      "title": "I Ching, Luoshu i Wu Xing",
+      "domain": "HISTORY_OF_IDEAS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "I Ching, Luoshu, yin-yang i Wu Xing to odrębne, historycznie rozwijane systemy klasyfikacji i interpretacji.",
+      "caveat": "Podobieństwa liczbowe lub geometryczne do systemów mezopotamskich nie dowodzą wspólnego pochodzenia.",
+      "source_refs": [
+        "app/src/main/assets/syntax/corpus-registry.json",
+        "project_conversation:chinese-classical-systems"
+      ],
+      "source_review": "PRIMARY_HISTORICAL_REFERENCES_TO_CURATE"
+    }
+  ],
+  "relations": [
+    {
+      "id": "REL-HYDROGEN-STAR",
+      "from_id": "HYDROGEN-COSMIC-ORIGIN",
+      "to_id": "PROTO-SOLAR-DISK",
+      "relation_type": "PHY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "Wodór stanowi podstawowy składnik materii, z której powstał dysk protoplanetarny.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-SOLAR-CME",
+      "from_id": "SOLAR-MAGNETIC-CYCLE",
+      "to_id": "SOLAR-CME-HELIO",
+      "relation_type": "PHY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "Aktywność magnetyczna Słońca wiąże się z rozbłyskami i koronalnymi wyrzutami masy.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-DISK-SNOWLINE",
+      "from_id": "PROTO-SOLAR-DISK",
+      "to_id": "SNOW-LINE",
+      "relation_type": "STR",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "Warunki termiczne dysku wyznaczają położenie linii kondensacji lodu.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-SNOW-ASTEROIDS",
+      "from_id": "SNOW-LINE",
+      "to_id": "ASTEROID-BELT",
+      "relation_type": "PHY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "Ewolucja linii śniegu jest istotna dla interpretacji składu materiału w wewnętrznym i środkowym dysku; nie wyznacza dzisiejszej ostrej granicy pasa.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-GIANTS-OORT",
+      "from_id": "GIANT-PLANET-DYNAMICS",
+      "to_id": "OORT-CLOUD",
+      "relation_type": "PHY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "Rozpraszanie małych ciał przez planety olbrzymy jest jednym z mechanizmów formowania odległego rezerwuaru kometarnego.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-GIANTS-ASTEROIDS",
+      "from_id": "GIANT-PLANET-DYNAMICS",
+      "to_id": "ASTEROID-BELT",
+      "relation_type": "PHY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "Oddziaływania grawitacyjne Jowisza i innych planet wpływają na dynamikę pasa planetoid.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-SATURN-HYDROGEN-MAG",
+      "from_id": "SATURN-METALLIC-HYDROGEN",
+      "to_id": "MAGNETOSPHERIC-PLASMA",
+      "relation_type": "PHY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "Przewodzące warstwy wnętrza planety uczestniczą w mechanizmie dynama i generowaniu pola magnetycznego.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-SATURN-RINGS-ENCELADUS",
+      "from_id": "ENCELADUS-E-RING",
+      "to_id": "SATURN-PARTICULATE-RINGS",
+      "relation_type": "PHY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "Materiał wyrzucany przez Enceladusa zasila pierścień E Saturna.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-SATURN-RING-PLASMA",
+      "from_id": "SATURN-PARTICULATE-RINGS",
+      "to_id": "MAGNETOSPHERIC-PLASMA",
+      "relation_type": "PHY",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "Materiał pierścieni i środowisko plazmowe oddziałują poprzez jonizację, wymianę cząstek i opadanie materii.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-ZODIAC-DAO-GEOM",
+      "from_id": "ZODIAC-TROPICAL-RING",
+      "to_id": "DAO-RING-12",
+      "relation_type": "GEO",
+      "epistemic_status": "ANALOGY",
+      "claim": "Oba modele mogą być reprezentowane jako dwanaście sektorów lub węzłów na okręgu; wspólna geometria nie oznacza wspólnego mechanizmu fizycznego.",
+      "source_review": "PROJECT_MODEL"
+    },
+    {
+      "id": "REL-CHALDEAN-PLANETARY",
+      "from_id": "CHALDEAN-ORDER",
+      "to_id": "PLANETARY-FAMILIES",
+      "relation_type": "ANA",
+      "epistemic_status": "ANALOGY",
+      "claim": "Historyczny porządek planetarny może być zestawiany ze współczesną klasyfikacją planet, ale nie jest jej odpowiednikiem.",
+      "source_review": "HISTORICAL_COMPARISON_REQUIRED"
+    },
+    {
+      "id": "REL-HERMETIC-SEPHIROT",
+      "from_id": "SEPHIROTIC-TREE",
+      "to_id": "HERMETIC-CORRESPONDENCES",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Kabała hermetyczna historycznie adaptuje i przekształca elementy tradycji sefirotycznej.",
+      "source_review": "SCHOOL_SPECIFIC_SOURCE_REVIEW"
+    },
+    {
+      "id": "REL-REE-ELEMENTS",
+      "from_id": "ELEMENTS-118",
+      "to_id": "REE-FAMILY",
+      "relation_type": "STR",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "Lantanowce i REE są wydzielonymi grupami w obrębie klasyfikacji pierwiastków.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-GEO-HYDROGEN",
+      "from_id": "HYDROGEN-PHASES",
+      "to_id": "GEOCHEM-HYDROGEN",
+      "relation_type": "TRN",
+      "epistemic_status": "SCIENTIFIC_MODEL",
+      "claim": "Postacie chemiczne wodoru zależą od warunków środowiska i reakcji geochemicznych.",
+      "source_review": "SOURCE_REVIEW_REQUIRED"
+    }
+  ],
+  "research_tracks": [
+    {
+      "id": "TRACK-COSMIC-HYDROGEN",
+      "name": "Od pierwotnego wodoru do materii planetarnej",
+      "node_ids": [
+        "HYDROGEN-COSMIC-ORIGIN",
+        "HYDROGEN-PHASES",
+        "PROTO-SOLAR-DISK",
+        "SNOW-LINE",
+        "GEOCHEM-HYDROGEN"
+      ],
+      "questions": [
+        "Jak zmienia się stan wodoru wraz z temperaturą, ciśnieniem i gęstością?",
+        "Jak rozdzielić nukleosyntezę, chemię międzygwiazdową i geochemię?"
+      ]
+    },
+    {
+      "id": "TRACK-SOLAR-ARCHITECTURE",
+      "name": "Słońce, olbrzymy i rezerwuary małych ciał",
+      "node_ids": [
+        "SOLAR-MAGNETIC-CYCLE",
+        "SOLAR-CME-HELIO",
+        "PROTO-SOLAR-DISK",
+        "ASTEROID-BELT",
+        "KUIPER-BELT",
+        "OORT-CLOUD",
+        "GIANT-PLANET-DYNAMICS"
+      ],
+      "questions": [
+        "Jak oddzielić cykl magnetyczny Słońca od długotrwałej ewolucji układu?",
+        "Jakie mechanizmy grawitacyjne kształtują pasy i obłoki małych ciał?"
+      ]
+    },
+    {
+      "id": "TRACK-PLANETARY-RINGS",
+      "name": "Pierścienie, wodór i magnetosfery",
+      "node_ids": [
+        "SATURN-METALLIC-HYDROGEN",
+        "SATURN-PARTICULATE-RINGS",
+        "ENCELADUS-E-RING",
+        "MAGNETOSPHERIC-PLASMA"
+      ],
+      "questions": [
+        "Jak rozdzielić pierścień cząstek od torusa plazmowego?",
+        "Jakie sprzężenia zachodzą między wnętrzem planety, magnetosferą, pierścieniami i księżycami?"
+      ]
+    },
+    {
+      "id": "TRACK-CELESTIAL-MAPPING",
+      "name": "Pierścień zodiakalny i rzeczywiste niebo",
+      "node_ids": [
+        "ZODIAC-TROPICAL-RING",
+        "PLANETARY-FAMILIES",
+        "CHALDEAN-ORDER"
+      ],
+      "questions": [
+        "Jak przejść od sektora tropikalnego do współrzędnych obserwacyjnych?",
+        "Jak oddzielić konstelacje, znaki tropikalne i tradycyjne korespondencje?"
+      ]
+    },
+    {
+      "id": "TRACK-MATTER-ATLAS",
+      "name": "Pierwiastki, rodziny chemiczne i geochemia",
+      "node_ids": [
+        "ELEMENTS-118",
+        "REE-FAMILY",
+        "GEOCHEM-HYDROGEN"
+      ],
+      "questions": [
+        "Jak połączyć konfigurację elektronową, izotopy, minerały i obieg pierwiastków?",
+        "Jak opisać niepewność danych dla pierwiastków superciężkich i głębokich rezerwuarów?"
+      ]
+    },
+    {
+      "id": "TRACK-HISTORY-SYMBOLS",
+      "name": "Źródła historyczne i systemy symboliczne",
+      "node_ids": [
+        "CHALDEAN-ORDER",
+        "SEPHIROTIC-TREE",
+        "HERMETIC-CORRESPONDENCES",
+        "LETTER-NUMBER-SYSTEMS",
+        "CHINESE-CLASSICAL-SYSTEMS"
+      ],
+      "questions": [
+        "Jak odtwarzać chronologię i warianty bez zlewania tradycji?",
+        "Które relacje są udokumentowaną transmisją, a które tylko analogią?"
+      ]
+    }
+  ]
+}
