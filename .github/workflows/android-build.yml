@@ -41,6 +41,8 @@ jobs:
         run: node scripts/check-webview.mjs
       - name: Test DAO node dynamics engine
         run: node scripts/test-dao-node-dynamics.mjs
+      - name: Test integrated DAO knowledge registry
+        run: node scripts/test-dao-knowledge-integration.mjs
       - name: Validate independent corpus registry
         run: node scripts/check-corpora.mjs
       - name: Validate mathematics and knowledge seed
