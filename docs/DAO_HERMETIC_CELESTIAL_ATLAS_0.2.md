@@ -127,3 +127,21 @@ Sylwetka Gawarrgrgy jest odczytywana z ciemnych obszarów Drogi Mlecznej: Coalsa
 Źródła opisują regionalny kalendarz: kwiecień–maj — łączenie par i składanie jaj; czerwiec–lipiec — samiec wysiaduje; sierpień–wrzesień — wykluwanie i opieka nad pisklętami; październik–listopad — obraz ptaka przy niebiańskim wodopoju. To lokalny system wiedzy, nie uniwersalny kalendarz wszystkich ludów rdzennych Australii.
 
 Źródła: Fuller, Anderson, Norris & Trudgett (2014), https://opus.lib.uts.edu.au/handle/10453/115981; Ngarrngga, https://www.ngarrngga.org/case-study/case-study-1-the-celestial-emu. Wszelkie terminy i treści należy zachowywać z proweniencją językową i poszanowaniem zasad społeczności.
+
+
+## 12. Dwa znaczenia Ogdoady — ważne rozróżnienie
+
+W DAO rozdzielamy dwa byty, których nie wolno utożsamiać:
+
+1. **Hermopolitańska Ósemka** — egipska grupa ośmiu pierwotnych bóstw w czterech parach. Pary personifikują praocean (Nun/Naunet), bezkres (Heh/Hauhet), ciemność (Kek/Kauket) oraz czwarty aspekt, którego nazwy zmieniają się w źródłach: m.in. Tenem/Tenemet, a w późniejszych wariantach Amun/Amaunet. W kosmogonii pojawia się prapagórek, jajo lub lotos i narodziny bóstwa słonecznego.
+2. **Hermetyczna Ogdoad** — Ósmy poziom kosmiczny ponad siedmioma sferami wstępowania duszy. W Dyskursie o Ósmym i Dziewiątym stanowi poziom inicjacyjnego doświadczenia, po którym pojawia się Ennead.
+
+Wspólna nazwa i egipski kontekst nie dowodzą, że są to te same byty ani że jedna struktura została wprost skopiowana do drugiej. Rejestr przechowuje ich porównanie jako analogię wymagającą dalszej analizy.
+
+Źródła: University of Munich, https://www.hermopolis.gwi.uni-muenchen.de/the-ogdoad-of-hermopolis/; UCL Digital Egypt, https://www.ucl.ac.uk/museums-static/digitalegypt/religion/deitiescreation.html.
+
+## 13. Synkretyzm i transmisja hermetyzmu
+
+Rozróżniamy synkretyzm kultowy (Hermes–Thot), synkretyzm literacko-filozoficzny traktatów greckich powstałych w Egipcie rzymskim, średniowieczne przekazy hermetyczne oraz renesansową i nowoczesną recepcję. Corpus Hermeticum to zbiór traktatów, nie jedna księga jednego autora ani nieprzerwana instytucja inicjacyjna. Współczesne szkoły (Golden Dawn, B.O.T.A., Thelema, OHM) mają osobne historie i nie mogą być automatycznie uznane za bezpośrednią kontynuację starożytnej wspólnoty.
+
+Źródło przeglądowe: Brill, „Beginning with Hermes”, https://brill.com/display/book/9789004500433/BP000014.pdf; Cambridge Handbook of Western Mysticism and Esotericism, „Renaissance Hermetism”, https://www.cambridge.org/core/books/abs/cambridge-handbook-of-western-mysticism-and-esotericism/renaissance-hermetism/1157C1288F0DE7091BDC8B7B4E7FEAF9.
