@@ -40,10 +40,10 @@ assert.equal(experiment.interpretation.angularOrderPreserved, true);
 assert.equal(experiment.interpretation.closurePreserved, true);
 assert.equal(experiment.interpretation.physicalStabilityEvaluated, false);
 
-assert.throws(() => E.createRing({ count: 2 }), RangeError);
-assert.throws(() => E.createRing({ count: 12, radius: 0 }), RangeError);
-assert.throws(() => E.applyAngularPerturbation(base, { nodeIndex: 12, deltaRadians: 0.1 }), RangeError);
-assert.throws(() => E.applyAngularPerturbation(base, { nodeIndex: 0, deltaRadians: NaN }), TypeError);
-assert.throws(() => E.measureRing({ nodes: [] }), TypeError);
+assert.throws(() => E.createRing({ count: 2 }), error => error && error.name === "RangeError");
+assert.throws(() => E.createRing({ count: 12, radius: 0 }), error => error && error.name === "RangeError");
+assert.throws(() => E.applyAngularPerturbation(base, { nodeIndex: 12, deltaRadians: 0.1 }), error => error && error.name === "RangeError");
+assert.throws(() => E.applyAngularPerturbation(base, { nodeIndex: 0, deltaRadians: NaN }), error => error && error.name === "TypeError");
+assert.throws(() => E.measureRing({ nodes: [] }), error => error && error.name === "TypeError");
 
 console.log("DAO_NODE_DYNAMICS_ENGINE 0.1.0: wszystkie testy poprawne.");
