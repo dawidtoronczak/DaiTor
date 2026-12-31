@@ -266,6 +266,24 @@
         "HERMETIC-KNOWLEDGE"
       ],
       "note": "Gematria, izopsefia, abżad, I Ching, Luoshu, Wu Xing i tradycje religijne pozostają osobnymi zbiorami."
+    },
+    {
+      "id": "HERMETIC-CELESTIAL-ATLAS",
+      "name": "Hermetic & Celestial Knowledge Atlas",
+      "state": "SPECIFICATION",
+      "version": "0.2.0",
+      "entry_points": [
+        "app/src/main/assets/syntax/dao-hermetic-celestial-atlas.json",
+        "docs/DAO_HERMETIC_CELESTIAL_ATLAS_0.2.md",
+        "scripts/test-dao-hermetic-celestial-atlas.mjs"
+      ],
+      "depends_on": [
+        "HERMETIC-KNOWLEDGE",
+        "CELESTIAL-COORDINATES",
+        "CORPUS-REGISTRY",
+        "COMPARATIVE-SYMBOLIC"
+      ],
+      "note": "Seed badawczy Heimarmenē/Ogdoad/Ennead/Anthropos, wędrówki duszy, synkretyzmu hermetycznego, 48 konstelacji Ptolemeusza i atlasu Heweliusza; dane rozdzielone od astronomii współczesnej."
     }
   ],
   "knowledge_nodes": [
@@ -583,6 +601,151 @@
         "project_conversation:chinese-classical-systems"
       ],
       "source_review": "PRIMARY_HISTORICAL_REFERENCES_TO_CURATE"
+    },
+    {
+      "id": "HEIMARMENE",
+      "title": "Heimarmenē — los i kosmiczna konieczność",
+      "domain": "HISTORY_OF_RELIGION",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Greckie pojęcie losu i konieczności w kosmologii hermetycznej, wiązane z porządkiem siedmiu Władców i życiem w świecie cielesnym.",
+      "caveat": "Nie jest współczesnym determinizmem fizycznym ani dowodem wpływu planet na osobowość.",
+      "source_refs": [
+        "SRC-CH-I",
+        "SRC-HERMETIC-HISTORY"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "OGDOAD",
+      "title": "Ogdoad — Ósmy poziom",
+      "domain": "HISTORY_OF_RELIGION",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "W Poimandresie poziom przekraczający siedem sfer; cel wstępowania duszy po oddaniu wpływów siedmiu stref.",
+      "caveat": "Nie utożsamiać ze wszystkimi gnostyckimi koncepcjami Ogdoady ani z Enneadą.",
+      "source_refs": [
+        "SRC-CH-I",
+        "SRC-NHC-VI6"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "ENNEAD",
+      "title": "Ennead — Dziewiąty poziom",
+      "domain": "HISTORY_OF_RELIGION",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Dziewiąty poziom wyraźny w Dyskursie o Ósmym i Dziewiątym, związany z doświadczeniem Boskiego Nous.",
+      "caveat": "Nie dopisywać do każdego wariantu kosmologii Poimandresa.",
+      "source_refs": [
+        "SRC-NHC-VI6"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "ANTHROPOS",
+      "title": "Anthropos — Człowiek archetypowy",
+      "domain": "HISTORY_OF_RELIGION",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Pierwotny boski Człowiek w Poimandresie, którego wejście w Naturę wyjaśnia podwójną kondycję człowieka.",
+      "caveat": "Mit antropogoniczny, nie biologia człowieka.",
+      "source_refs": [
+        "SRC-CH-I",
+        "SRC-HERMETIC-HISTORY"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "SOUL-ASCENT",
+      "title": "Wędrówka duszy przez siedem sfer",
+      "domain": "HISTORY_OF_RELIGION",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Soteriologiczny opis przejścia przez siedem stref, oddawania ich wpływów i wejścia do Ogdoad.",
+      "caveat": "Religijna mapa przemiany, nie empiryczny opis pośmiertnej podróży.",
+      "source_refs": [
+        "SRC-CH-I",
+        "SRC-NHC-VI6"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "HERMETIC-SYNCRETISM",
+      "title": "Synkretyzm hermetyczny",
+      "domain": "HISTORY_OF_RELIGION",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Greckojęzyczne środowisko Egiptu łączyło egipskie autorytety Thota i tradycje pisma z greckimi formami dialogu oraz terminologią filozoficzną.",
+      "caveat": "Nie jest jedną niezmienną szkołą; wpływy żydowskie i irańskie wymagają osobnych dowodów.",
+      "source_refs": [
+        "SRC-HERMETIC-HISTORY",
+        "SRC-CH-I"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "PTOLEMAIC-48",
+      "title": "48 konstelacji katalogu Ptolemeusza",
+      "domain": "HISTORY_OF_ASTRONOMY",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Almagest VII–VIII porządkuje 48 tradycyjnych figur: 21 północnych, 12 zodiakalnych i 15 południowych.",
+      "caveat": "Figury Ptolemeusza nie mają granic IAU i nie są 88 współczesnymi konstelacjami.",
+      "source_refs": [
+        "SRC-PTOLEMY-UMICH",
+        "SRC-PTOLEMY-CATALOG-STUDY",
+        "SRC-ALMAGEST-TRANSLATION"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "HEVELIUS-ATLAS",
+      "title": "Jan Heweliusz — Firmamentum Sobiescianum",
+      "domain": "HISTORY_OF_ASTRONOMY",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Pośmiertny atlas z 1690 r. opracowany po pracy obserwacyjnej Heweliusza; edycję i publikację doprowadziła Elisabetha Koopman-Hevelius.",
+      "caveat": "Daty 1687/1690 i liczba plansz różnią się w opisach bibliograficznych; zachować kontekst wydania.",
+      "source_refs": [
+        "SRC-HEVELIUS-UNESCO",
+        "SRC-HEVELIUS-HAO",
+        "SRC-HEVELIUS-OU",
+        "SRC-ELISABETHA-BIO"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "CERBERUS-HEVELIUS",
+      "title": "Cerberus — historyczna figura Heweliusza",
+      "domain": "HISTORY_OF_ASTRONOMY",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Nieoficjalna figura umieszczona przez Heweliusza w dłoni Herkulesa; nie należy do współczesnego zestawu 88 konstelacji.",
+      "caveat": "Gwiazdy tej figury są obecnie przypisane do Herkulesa.",
+      "source_refs": [
+        "SRC-HEVELIUS-UNESCO",
+        "SRC-HEVELIUS-OU"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "GAMILARAAY-EMU-SKY",
+      "title": "Gawarrgay — Niebiański Emu",
+      "domain": "CULTURAL_ASTRONOMY",
+      "epistemic_status": "TRADITIONAL_CLAIM",
+      "statement": "Regionalna tradycja astronomiczna Kamilaroi/Gamilaraay i Euahlayi odczytuje sylwetkę emu z ciemnych obszarów Drogi Mlecznej.",
+      "caveat": "Nazwy, warianty, kalendarze i dostępność wiedzy muszą zachować lokalną proweniencję i konsultację społeczności.",
+      "source_refs": [
+        "FULLER_2014",
+        "NGARRNGGA_EMU"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
+    },
+    {
+      "id": "PTOLEMAIC-ARGO",
+      "title": "Argo Navis — historyczna konstelacja",
+      "domain": "HISTORY_OF_ASTRONOMY",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "statement": "Argo Navis była jedną z 48 figur Ptolemeusza; w XVIII w. jej obszar rozdzielono na Carina, Puppis i Vela.",
+      "caveat": "Pyxis nie jest jedną z trzech części Argo Navis.",
+      "source_refs": [
+        "SRC-PTOLEMY-UMICH",
+        "SRC-HEVELIUS-OU"
+      ],
+      "source_review": "CURATED_SEED_SOURCE_LINKED"
     }
   ],
   "relations": [
@@ -711,6 +874,96 @@
       "epistemic_status": "SCIENTIFIC_MODEL",
       "claim": "Postacie chemiczne wodoru zależą od warunków środowiska i reakcji geochemicznych.",
       "source_review": "SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "REL-HEIMARMENE-SEVEN",
+      "from_id": "HEIMARMENE",
+      "to_id": "OGDOAD",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "W hermetycznej kosmologii porządek losu i siedmiu stref stanowi tło, które dusza przekracza w drodze ku Ogdoad.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-ANTHROPOS-ASCENT",
+      "from_id": "ANTHROPOS",
+      "to_id": "SOUL-ASCENT",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Antropogonia Anthroposa i wstępowanie duszy są odrębnymi częściami soteriologii Poimandresa.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-ASCENT-OGDOAD",
+      "from_id": "SOUL-ASCENT",
+      "to_id": "OGDOAD",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "W Poimandresie przejście przez siedem stref prowadzi do Natury Ósmej.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-OGDOAD-ENNEAD",
+      "from_id": "OGDOAD",
+      "to_id": "ENNEAD",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Dyskurs o Ósmym i Dziewiątym zestawia poziom ósmy i dziewiąty; nie jest to automatycznie schemat każdego traktatu.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-HERMETIC-SYNTHESIS",
+      "from_id": "HERMETIC-SYNCRETISM",
+      "to_id": "ANTHROPOS",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Motyw Anthroposa jest poświadczony w hermetycznym korpusie powstałym w środowisku greckojęzycznego Egiptu.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-PTOLEMY-ARGO",
+      "from_id": "PTOLEMAIC-48",
+      "to_id": "PTOLEMAIC-ARGO",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Argo Navis należy do tradycyjnych 48 figur katalogu Ptolemeusza.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-HEVELIUS-CERBER",
+      "from_id": "HEVELIUS-ATLAS",
+      "to_id": "CERBERUS-HEVELIUS",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Atlas Heweliusza dokumentuje historyczną figurę Cerberusa.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-EMU-DARK-SKY",
+      "from_id": "GAMILARAAY-EMU-SKY",
+      "to_id": "PTOLEMAIC-48",
+      "relation_type": "ANA",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Porównanie odczytywania ciemnych mgławic z tradycją figur gwiezdnych jest analogią metod mapowania, nie genealogią.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-ARGO-MODERN-SPLIT",
+      "from_id": "PTOLEMAIC-ARGO",
+      "to_id": "HEVELIUS-ATLAS",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Dawne atlasowe przedstawienia Argo Navis należą do historii kartografii nieba, odrębnej od podziału Lacaille'a.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
+    },
+    {
+      "id": "REL-SYNCRETISM-HERMETIC-CORPUS",
+      "from_id": "HERMETIC-SYNCRETISM",
+      "to_id": "HEIMARMENE",
+      "relation_type": "HIS",
+      "epistemic_status": "HISTORICAL_DESCRIPTION",
+      "claim": "Pojęcie heimarmenē należy analizować w greckojęzycznym i egipskim kontekście późnoantycznych tekstów hermetycznych.",
+      "source_review": "SOURCE_LINKED_RESEARCH_SEED"
     }
   ],
   "research_tracks": [
@@ -799,6 +1052,51 @@
       "questions": [
         "Jak odtwarzać chronologię i warianty bez zlewania tradycji?",
         "Które relacje są udokumentowaną transmisją, a które tylko analogią?"
+      ]
+    },
+    {
+      "id": "TRACK-HERMETIC-COSMOLOGY",
+      "name": "Hermetyczna kosmologia, los i wstępowanie duszy",
+      "node_ids": [
+        "HEIMARMENE",
+        "OGDOAD",
+        "ENNEAD",
+        "ANTHROPOS",
+        "SOUL-ASCENT",
+        "HERMETIC-SYNCRETISM"
+      ],
+      "questions": [
+        "Jak różnią się funkcje heimarmenē w Poimandresie i pozostałych traktatach?",
+        "Jak rozdzielić Ogdoadę i Enneadę między odrębne teksty hermetyczne i gnostyckie?",
+        "Jakie konkretne terminy i motywy można przypisać egipskiemu kontekstowi, a jakie greckiej filozofii?"
+      ]
+    },
+    {
+      "id": "TRACK-PTOLEMY-HEVELIUS",
+      "name": "Od 48 figur Ptolemeusza do atlasu Heweliusza",
+      "node_ids": [
+        "PTOLEMAIC-48",
+        "PTOLEMAIC-ARGO",
+        "HEVELIUS-ATLAS",
+        "CERBERUS-HEVELIUS"
+      ],
+      "questions": [
+        "Jak zmieniały się nazwy i granice figur w rękopisach, globusach i atlasach?",
+        "Które gwiazdy historycznej figury Cerberus należą dziś do Herkulesa?",
+        "Jakie różnice wynikają z widoku zewnętrznego globu i widoku obserwatora z Ziemi?"
+      ]
+    },
+    {
+      "id": "TRACK-INDIGENOUS-DARK-SKY",
+      "name": "Astronomia ciemnego nieba i tradycje regionalne",
+      "node_ids": [
+        "GAMILARAAY-EMU-SKY",
+        "PTOLEMAIC-48"
+      ],
+      "questions": [
+        "Jak modelować ciemne mgławice jako obiekty obserwacyjne?",
+        "Jak zapisywać regionalne nazwy, warianty językowe i cykle ekologiczne bez uogólniania?",
+        "Jak oddzielić porównanie metod mapowania od twierdzeń o wspólnym pochodzeniu?"
       ]
     }
   ]
