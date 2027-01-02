@@ -21,6 +21,24 @@ assert.equal(JSON.stringify(E.applySquareSymmetry("R90",[0,0])),JSON.stringify([
 assert.equal(JSON.stringify(E.applySquareSymmetry("R90",[1,0])),JSON.stringify([1,1]));
 assert.equal(E.squareSymmetries().length,8);
 assert.ok(E.squareSymmetries().every(s=>Math.abs(s.determinant)===1));
+ 
+// Geometry invariants: each D4 transform maps the unit-square corners onto
+// the same corner set and preserves pairwise Euclidean distances.
+const cornerKey=p=>p.map(v=>Object.is(v,-0)?0:v).join(",");
+const corners=[[0,0],[1,0],[0,1],[1,1]];
+const cornerSet=new Set(corners.map(cornerKey));
+for(const symmetry of E.squareSymmetries()){
+  const mapped=corners.map(point=>E.applySquareSymmetry(symmetry.id,point));
+  assert.equal(new Set(mapped.map(cornerKey)).size,4,`${symmetry.id} must be bijective on square corners`);
+  for(const point of mapped)assert.ok(cornerSet.has(cornerKey(point)),`${symmetry.id} must preserve the unit-square corner set`);
+  for(let i=0;i<corners.length;i++)for(let j=0;j<corners.length;j++){
+    const distance=p=>Math.hypot(p[0],p[1]);
+    const before=distance([corners[i][0]-corners[j][0],corners[i][1]-corners[j][1]]);
+    const after=distance([mapped[i][0]-mapped[j][0],mapped[i][1]-mapped[j][1]]);
+    assert.ok(Math.abs(before-after)<1e-12,`${symmetry.id} must preserve distances`);
+  }
+}
+
 assert.equal(JSON.stringify(E.multiply2x2([[1,2],[3,4]],[[5,6],[7,8]])),JSON.stringify([[19,22],[43,50]]));
 assert.equal(E.determinant2x2([[1,2],[3,4]]),-2);
 assert.equal(E.correlationParity(1,1),0);
